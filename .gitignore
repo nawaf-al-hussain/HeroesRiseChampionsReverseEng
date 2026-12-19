@@ -8,3 +8,7 @@
 !assets/**
 !code/**
 !logs/**
+
+# scene-hierarchy bulk (GameObject/Transform/particle JSONs): deliberately not committed
+assets/other/misc/*
+!assets/other/misc/NavMeshData_*.json

@@ -108,12 +108,17 @@ Additional reconciled quirks (verified, not failures):
 - **`White1px.png`** — 1×1 all-white utility texture (name is its spec),
   allowlisted in the verifier.
 
-## 4. What was deliberately not exported
+## 4. What was deliberately not committed
 
-`other/misc` GameObject/Transform/particle JSON bulk (~191 MB, the prior
-session's decision) — scene hierarchy noise with no asset-type value; not part
-of the requested asset set. `NavMeshData_*` (32 MB + 12 MB JSON) **is** kept
-under `other/misc/` as evidence of the dedicated police-vehicle navigation mesh.
+`other/misc` GameObject/Transform/particle scene-hierarchy JSON bulk
+(62,440 files, ~191 MB — leftovers of the killed first-run extraction) is
+excluded from the repository via `.gitignore`: scene-hierarchy noise with no
+asset-type value, and the resume pass deliberately stopped writing it
+(`--exclude other`). The two `NavMeshData_*` JSONs **are** committed as
+evidence of the dedicated police-vehicle navigation mesh
+(`NavMesh-PoliceVehicleNavigation`, 12.3 MB + the surface navmesh, 32.2 MB).
+The bulk remains on the working disk only; re-deriving it is reproducible from
+the committed extractor (`scripts/extract_assets.py`, lane `other`).
 
 ## 5. Directory map
 
