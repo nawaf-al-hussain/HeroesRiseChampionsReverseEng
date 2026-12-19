@@ -82,8 +82,11 @@ decryptor is needed or provided.
 ## 6. Address spaces (for native analysis)
 
 ELF `libil2cpp.so` (48,113,120 B): PT_LOAD[1] has **`p_vaddr == 0`**, so
-Ghidra loads at its default base (0x10000). All addresses in this repo
-(script.json, symbols, Ghidra targets) are **ELF virtual addresses**;
-`ImportIl2CppSymbols.java` translates by the Ghidra image base internally.
-File offset ≈ VA − 0x4000 in the main code segment (vaddr 0x10b4750,
-file offset 0x10b0750).
+Ghidra loads at its PIE default image base (**0x100000**). All addresses in
+this repo (script.json, symbols, targets) are **ELF virtual addresses**
+(module base 0); `ImportIl2CppSymbols.java` adds the Ghidra image base
+internally. File offset = **VA − 0x4000** in the main code segment
+(vaddr 0x10b4750, file offset 0x10b0750) — verified programmatically against
+all four PT_LOAD headers by `scripts/verify_elf_delta.py`
+("ELF DELTA VERIFIED OK"), and used by the capstone pipeline
+(`scripts/disasm_targets.py` asserts it before disassembling anything).

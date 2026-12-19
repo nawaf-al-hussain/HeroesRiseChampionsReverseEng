@@ -44,9 +44,50 @@ apkeep -a com.sgames.heroes.rise.champions@1.1.0 -d apk-pure -o acknowledge_dang
 # 3. extract assets (see scripts/extract_assets.py header; DummyDll typetrees,
 #    C-boost disabled, array-root fixup)
 # 4. verify (scripts/verify_assets.py) + dedup (scripts/dedup_inventory.py)
-# 5. native analysis (code/ghidra_project/README.md; ELF VA == file VA, Ghidra
-#    image-base translation handled by ImportIl2CppSymbols.java)
+# 5. native analysis — two committed paths:
+#    a. capstone disassembly (used, see code/ghidra_project/README.md):
+#       python3 scripts/verify_elf_delta.py && python3 scripts/disasm_targets.py
+#       -> code/ghidra_project/disasm/ (3,692 .asm files)
+#    b. Ghidra decompile (scripts ready, needs a multi-hour session):
+#       the four analyzeHeadless invocations in code/ghidra_project/README.md
 ```
+
+## Restoring assets from git (LFS)
+
+Assets are **git-lfs objects**, so the prior projects' "delete local, restore
+from git" pattern does **not** work: a plain `git checkout` restores ~130-byte
+pointer files, not content. The restore is `git lfs pull`:
+
+```bash
+# clone without materializing LFS content first (avoids checkout dying on a
+# partial-clone/partial-smudge), then pull only what you need:
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/nawaf-al-hussain/HeroesRiseChampionsReverseEng.git
+cd HeroesRiseChampionsReverseEng && git lfs install --local
+git lfs pull --include='assets/animations/**'   # NOTE: '**' — '*' does not cross '/'
+```
+
+**Verified 2026-12-19, two ways:**
+1. **LFS batch-API restore** — requested the OID of
+   `assets/animations/clips/09_Frank_Moves_Guard.json` from the repo's
+   `/info/lfs/objects/batch` endpoint (HTTP 200), downloaded the object
+   (147,483 B) and its **sha256 matched the LFS OID** exactly; content is the
+   real JSON clip. Test script: `scripts/lfs_batch_test.sh` (token never
+   printed).
+2. **git-native `git lfs pull`** — the sandbox's PolarFS checkout is slow
+   enough that a full-clone pull didn't complete inside one command budget;
+   the working pattern (skip-smudge clone → `git lfs install --local` →
+   `git lfs pull --include='assets/animations/**'`) is documented above for
+   normal machines. Two gotchas found the hard way: the include glob must be
+   `**` (`*` does not cross `/`), and a clone without
+   `GIT_LFS_SKIP_SMUDGE=1` can die mid-smudge with an unwritten index.
+
+**Bandwidth/storage budget (GitHub free tier):** the committed subset is
+~950 MB of the 1 GiB LFS **storage** quota (the `other/misc` scene-hierarchy
+bulk, 62,440 files / ~191 MB, is deliberately *not* committed — see
+docs/ASSETS.md §4; `NavMeshData_*` is committed as evidence). The 1 GiB/month
+**bandwidth** quota is consumed by downloads, so a full `git lfs pull`
+(~950 MB) may exhaust it — restore per-type (`assets/<type>/**`) instead,
+or defer to the next billing cycle if a pull fails with a bandwidth error.
 
 ## Key findings
 
@@ -58,7 +99,12 @@ apkeep -a com.sgames.heroes.rise.champions@1.1.0 -d apk-pure -o acknowledge_dang
   the biggest class at 460 methods); SwingMechanics exposes a full
   wall-run/dive state machine via its property surface.
 - No native protection and **no asset encryption** — both verified, not assumed.
-- (5b decompile-confirmed findings land in docs/GAMEPLAY_LOGIC.md as [D] items.)
+- Native disassembly pass complete (capstone fallback — see Limitations):
+  3,692 gameplay methods disassembled with symbol/field annotations; highlights
+  in docs/GAMEPLAY_LOGIC.md §9 — helicopter-kill wanted escalation is hard-coded
+  level 3 (first kill) / 5 (repeat kill) pushed into
+  `TrafficHeatRuntime$$SetWantedLevel`; ACTk's `ObscuredInt` obfuscation is the
+  3-instruction `(v ^ k) + k`; IAP restore is platform-gated.
 
 ## Limitations
 
@@ -67,3 +113,14 @@ apkeep -a com.sgames.heroes.rise.champions@1.1.0 -d apk-pure -o acknowledge_dang
 - `il2cpp.h` and the 23 MB `DummyDll/` are regenerable; full DummyDll set is
   committed (small), `il2cpp.h` omitted.
 - Analysis was performed on the arm64-v8a build only (the only ABI shipped).
+- **Native analysis used a capstone disassembly fallback, not Ghidra
+  decompilation**: three sessions could not fit the full auto-analysis of the
+  48 MB `libil2cpp.so` in one sandbox session (analysis state does not survive
+  process death). Claims are therefore marked `[D-disasm]` in
+  GAMEPLAY_LOGIC.md (control-flow shape less certain than a decompiler pass).
+  The Ghidra pipeline scripts are committed and ready
+  (`code/ghidra_project/README.md`); swing-physics constants and combat damage
+  formulas remain unextracted.
+- Dispatcher fields used by the escalation path (`+0xb8`/`+0xbc`/`+0xc0`/
+  `+0xc8`) are unnamed in dump.cs; their roles are inferred from use sites
+  (`incidentHeliLives` @ `+0xd0` is named and exact).
