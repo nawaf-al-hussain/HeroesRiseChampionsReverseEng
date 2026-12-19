@@ -119,8 +119,15 @@ or defer to the next billing cycle if a pull fails with a bandwidth error.
   process death). Claims are therefore marked `[D-disasm]` in
   GAMEPLAY_LOGIC.md (control-flow shape less certain than a decompiler pass).
   The Ghidra pipeline scripts are committed and ready
-  (`code/ghidra_project/README.md`); swing-physics constants and combat damage
-  formulas remain unextracted.
+  (`code/ghidra_project/README.md`).
+- **Swing-physics constants: extracted** (closed 2026-12-20) — the full
+  serialized tuning is in GAMEPLAY_LOGIC.md §10.1 (`SwingForce` 45,
+  `SwingMaxDistance` 85, wall-jump velocities, curves; all 10 character
+  prefabs identical). **Combat damage constants: largely extracted** (§10.4
+  — per-hit damage ladder 0/5/10/15/25/30, enemy health tiers 100/1000,
+  combo/hit-feel timings); the damage *application* code (`Attack`/`HitBox`/
+  `CharacterHealth`) was not in the disasm target list, so any multiplier
+  step in code remains unverified (see GAMEPLAY_LOGIC.md §8.3, §10.4).
 - Dispatcher fields used by the escalation path (`+0xb8`/`+0xbc`/`+0xc0`/
   `+0xc8`) are unnamed in dump.cs; their roles are inferred from use sites
   (`incidentHeliLives` @ `+0xd0` is named and exact).
