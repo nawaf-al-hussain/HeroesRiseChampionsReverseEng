@@ -1,0 +1,231 @@
+; disassembled by scripts/disasm_targets.py (capstone 5.0.7, CS_ARCH_ARM64)
+; class:  GameSettingsManager
+; method: <HookUi>b__80_14
+; entry va (script.json / targets file): 0x1487f4c
+; file offset: 0x1483f4c (exec segment delta 0x4000, PT_LOAD p_vaddr==0)
+; ghidra address if PIE base 0x100000: 0x1587f4c (not used by this pipeline)
+; bytes: 892   instructions: 223
+
+  0x1487f4c  stp      x30, x23, [sp, #-0x30]!
+  0x1487f50  stp      x22, x21, [sp, #0x10]
+  0x1487f54  stp      x20, x19, [sp, #0x20]
+  0x1487f58  adrp     x21, #0x2dee000
+  0x1487f5c  adrp     x22, #0x2af1000
+  0x1487f60  mov      w20, w1
+  0x1487f64  ldrb     w8, [x21, #0x9e4]
+  0x1487f68  ldr      x22, [x22, #0x550]
+  0x1487f6c  mov      x19, x0
+  0x1487f70  tbnz     w8, #0, #0x1487fac
+  0x1487f74  adrp     x0, #0x2ae5000
+  0x1487f78  ldr      x0, [x0, #0xdf8]
+  0x1487f7c  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x1487f80  adrp     x0, #0x2af1000
+  0x1487f84  ldr      x0, [x0, #0x558]
+  0x1487f88  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x1487f8c  adrp     x0, #0x2af1000
+  0x1487f90  ldr      x0, [x0, #0x550]
+  0x1487f94  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x1487f98  adrp     x0, #0x2af1000
+  0x1487f9c  ldr      x0, [x0, #0x448]
+  0x1487fa0  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x1487fa4  mov      w8, #1
+  0x1487fa8  strb     w8, [x21, #0x9e4]
+  0x1487fac  ldr      x0, [x22]
+  0x1487fb0  bl       #0x11e556c    ; -> sub_11e556c
+  0x1487fb4  mov      x1, xzr
+  0x1487fb8  mov      x21, x0
+  0x1487fbc  bl       #0x148837c    ; -> SuperHeroSimulator.GameSettingsManager.<>c__DisplayClass80_10$$.ctor
+  0x1487fc0  cbz      x21, #0x148801c
+  0x1487fc4  adrp     x8, #0x2ae5000
+  0x1487fc8  adrp     x22, #0x2af1000
+  0x1487fcc  adrp     x23, #0x2af1000
+  0x1487fd0  ldr      x8, [x8, #0xdf8]
+  0x1487fd4  ldr      x22, [x22, #0x558]
+  0x1487fd8  ldr      x23, [x23, #0x448]
+  0x1487fdc  and      w9, w20, #1
+  0x1487fe0  ldr      x0, [x8]
+  0x1487fe4  strb     w9, [x21, #0x10]
+  0x1487fe8  bl       #0x11e556c    ; -> sub_11e556c
+  0x1487fec  ldr      x2, [x22]
+  0x1487ff0  mov      x1, x21
+  0x1487ff4  mov      x3, xzr
+  0x1487ff8  mov      x20, x0
+  0x1487ffc  bl       #0x1c315ac    ; -> System.Action$$.ctor
+  0x1488000  mov      x0, x19
+  0x1488004  mov      x2, x20
+  0x1488008  ldr      x1, [x23]
+  0x148800c  ldp      x20, x19, [sp, #0x20]
+  0x1488010  ldp      x22, x21, [sp, #0x10]
+  0x1488014  ldp      x30, x23, [sp], #0x30
+  0x1488018  b        #0x1485f48
+  0x148801c  bl       #0x11e557c    ; -> sub_11e557c
+  0x1488020  stp      x30, x23, [sp, #-0x30]!
+  0x1488024  stp      x22, x21, [sp, #0x10]
+  0x1488028  stp      x20, x19, [sp, #0x20]
+  0x148802c  adrp     x21, #0x2dee000
+  0x1488030  adrp     x22, #0x2af1000
+  0x1488034  mov      w20, w1
+  0x1488038  ldrb     w8, [x21, #0x9e5]
+  0x148803c  ldr      x22, [x22, #0x560]
+  0x1488040  mov      x19, x0
+  0x1488044  tbnz     w8, #0, #0x1488080
+  0x1488048  adrp     x0, #0x2ae5000
+  0x148804c  ldr      x0, [x0, #0xdf8]
+  0x1488050  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x1488054  adrp     x0, #0x2af1000
+  0x1488058  ldr      x0, [x0, #0x568]
+  0x148805c  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x1488060  adrp     x0, #0x2af1000
+  0x1488064  ldr      x0, [x0, #0x560]
+  0x1488068  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x148806c  adrp     x0, #0x2af1000
+  0x1488070  ldr      x0, [x0, #0x490]
+  0x1488074  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x1488078  mov      w8, #1
+  0x148807c  strb     w8, [x21, #0x9e5]
+  0x1488080  ldr      x0, [x22]
+  0x1488084  bl       #0x11e556c    ; -> sub_11e556c
+  0x1488088  mov      x1, xzr
+  0x148808c  mov      x21, x0
+  0x1488090  bl       #0x1488390    ; -> SuperHeroSimulator.GameSettingsManager.<>c__DisplayClass80_11$$.ctor
+  0x1488094  cbz      x21, #0x14880f0
+  0x1488098  adrp     x8, #0x2ae5000
+  0x148809c  adrp     x22, #0x2af1000
+  0x14880a0  adrp     x23, #0x2af1000
+  0x14880a4  ldr      x8, [x8, #0xdf8]
+  0x14880a8  ldr      x22, [x22, #0x568]
+  0x14880ac  ldr      x23, [x23, #0x490]
+  0x14880b0  and      w9, w20, #1
+  0x14880b4  ldr      x0, [x8]
+  0x14880b8  strb     w9, [x21, #0x10]
+  0x14880bc  bl       #0x11e556c    ; -> sub_11e556c
+  0x14880c0  ldr      x2, [x22]
+  0x14880c4  mov      x1, x21
+  0x14880c8  mov      x3, xzr
+  0x14880cc  mov      x20, x0
+  0x14880d0  bl       #0x1c315ac    ; -> System.Action$$.ctor
+  0x14880d4  mov      x0, x19
+  0x14880d8  mov      x2, x20
+  0x14880dc  ldr      x1, [x23]
+  0x14880e0  ldp      x20, x19, [sp, #0x20]
+  0x14880e4  ldp      x22, x21, [sp, #0x10]
+  0x14880e8  ldp      x30, x23, [sp], #0x30
+  0x14880ec  b        #0x1485f48
+  0x14880f0  bl       #0x11e557c    ; -> sub_11e557c
+  0x14880f4  str      x30, [sp, #-0x20]!
+  0x14880f8  stp      x20, x19, [sp, #0x10]
+  0x14880fc  adrp     x19, #0x2dee000
+  0x1488100  adrp     x20, #0x2af1000
+  0x1488104  ldrb     w8, [x19, #0x9e7]
+  0x1488108  ldr      x20, [x20, #0x190]
+  0x148810c  tbnz     w8, #0, #0x1488124
+  0x1488110  adrp     x0, #0x2af1000
+  0x1488114  ldr      x0, [x0, #0x190]
+  0x1488118  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x148811c  mov      w8, #1
+  0x1488120  strb     w8, [x19, #0x9e7]
+  0x1488124  ldr      x0, [x20]
+  0x1488128  bl       #0x11e556c    ; -> sub_11e556c
+  0x148812c  mov      x1, xzr
+  0x1488130  mov      x19, x0
+  0x1488134  bl       #0x1cdfa4c    ; -> System.Object$$.ctor
+  0x1488138  ldr      x8, [x20]
+  0x148813c  mov      x1, x19
+  0x1488140  ldr      x8, [x8, #0xb8]
+  0x1488144  str      x19, [x8]
+  0x1488148  ldr      x8, [x20]
+  0x148814c  ldp      x20, x19, [sp, #0x10]
+  0x1488150  ldr      x0, [x8, #0xb8]
+  0x1488154  ldr      x30, [sp], #0x20
+  0x1488158  b        #0x11e5274
+  0x148815c  mov      x1, xzr
+  0x1488160  b        #0x1cdfa4c
+  0x1488164  stp      x30, x21, [sp, #-0x20]!
+  0x1488168  stp      x20, x19, [sp, #0x10]
+  0x148816c  adrp     x20, #0x2dee000
+  0x1488170  adrp     x21, #0x2af0000
+  0x1488174  mov      w19, w1
+  0x1488178  ldrb     w8, [x20, #0x9e8]
+  0x148817c  ldr      x21, [x21, #0x598]
+  0x1488180  tbnz     w8, #0, #0x1488198
+  0x1488184  adrp     x0, #0x2af0000
+  0x1488188  ldr      x0, [x0, #0x598]
+  0x148818c  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x1488190  mov      w8, #1
+  0x1488194  strb     w8, [x20, #0x9e8]
+  0x1488198  ldr      x0, [x21]
+  0x148819c  ldr      w8, [x0, #0xe4]
+  0x14881a0  cbnz     w8, #0x14881a8
+  0x14881a4  bl       #0x11e5450    ; -> sub_11e5450
+  0x14881a8  mov      w0, w19
+  0x14881ac  ldp      x20, x19, [sp, #0x10]
+  0x14881b0  mov      x1, xzr
+  0x14881b4  ldp      x30, x21, [sp], #0x20
+  0x14881b8  b        #0x14ab648
+  0x14881bc  stp      x30, x21, [sp, #-0x20]!
+  0x14881c0  stp      x20, x19, [sp, #0x10]
+  0x14881c4  adrp     x21, #0x2dee000
+  0x14881c8  adrp     x20, #0x2af0000
+  0x14881cc  mov      w19, w1
+  0x14881d0  ldrb     w8, [x21, #0x9e9]
+  0x14881d4  ldr      x20, [x20, #0x598]
+  0x14881d8  tbnz     w8, #0, #0x14881fc
+  0x14881dc  adrp     x0, #0x2af1000
+  0x14881e0  ldr      x0, [x0, #0x570]
+  0x14881e4  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x14881e8  adrp     x0, #0x2af0000
+  0x14881ec  ldr      x0, [x0, #0x598]
+  0x14881f0  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x14881f4  mov      w8, #1
+  0x14881f8  strb     w8, [x21, #0x9e9]
+  0x14881fc  ldr      x0, [x20]
+  0x1488200  adrp     x20, #0x2af1000
+  0x1488204  ldr      w8, [x0, #0xe4]
+  0x1488208  ldr      x20, [x20, #0x570]
+  0x148820c  cbnz     w8, #0x1488214
+  0x1488210  bl       #0x11e5450    ; -> sub_11e5450
+  0x1488214  and      w0, w19, #1
+  0x1488218  mov      x1, xzr
+  0x148821c  bl       #0x14ab35c    ; -> SuperHeroSimulator.GameSettingsStore$$set_ShowFps
+  0x1488220  ldr      x0, [x20]
+  0x1488224  ldr      w8, [x0, #0xe4]
+  0x1488228  cbnz     w8, #0x1488230
+  0x148822c  bl       #0x11e5450    ; -> sub_11e5450
+  0x1488230  ldp      x20, x19, [sp, #0x10]
+  0x1488234  mov      x0, xzr
+  0x1488238  ldp      x30, x21, [sp], #0x20
+  0x148823c  b        #0x14a7878
+  0x1488240  stp      x30, x21, [sp, #-0x20]!
+  0x1488244  stp      x20, x19, [sp, #0x10]
+  0x1488248  adrp     x20, #0x2dee000
+  0x148824c  adrp     x21, #0x2af0000
+  0x1488250  mov      w19, w1
+  0x1488254  ldrb     w8, [x20, #0x9ea]
+  0x1488258  ldr      x21, [x21, #0x598]
+  0x148825c  tbnz     w8, #0, #0x1488274
+  0x1488260  adrp     x0, #0x2af0000
+  0x1488264  ldr      x0, [x0, #0x598]
+  0x1488268  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x148826c  mov      w8, #1
+  0x1488270  strb     w8, [x20, #0x9ea]
+  0x1488274  ldr      x0, [x21]
+  0x1488278  ldr      w8, [x0, #0xe4]
+  0x148827c  cbnz     w8, #0x1488284
+  0x1488280  bl       #0x11e5450    ; -> sub_11e5450
+  0x1488284  and      w0, w19, #1
+  0x1488288  ldp      x20, x19, [sp, #0x10]
+  0x148828c  mov      x1, xzr
+  0x1488290  ldp      x30, x21, [sp], #0x20
+  0x1488294  b        #0x14ab288
+  0x1488298  mov      x0, xzr
+  0x148829c  b        #0x2631898
+  0x14882a0  mov      x1, xzr
+  0x14882a4  b        #0x1cdfa4c
+  0x14882a8  mov      x8, x0
+  0x14882ac  ldr      x0, [x0, #0x18]
+  0x14882b0  cbz      x0, #0x14882d4
+  0x14882b4  ldr      w1, [x8, #0x10]
+  0x14882b8  ldr      w8, [x0, #0x1e8]
+  0x14882bc  cmp      w1, w8
+  0x14882c0  b.ne     #0x14882c8
+  0x14882c4  ret      

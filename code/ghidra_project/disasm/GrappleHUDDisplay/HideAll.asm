@@ -1,0 +1,56 @@
+; disassembled by scripts/disasm_targets.py (capstone 5.0.7, CS_ARCH_ARM64)
+; class:  GrappleHUDDisplay
+; method: HideAll
+; entry va (script.json / targets file): 0x1436130
+; file offset: 0x1432130 (exec segment delta 0x4000, PT_LOAD p_vaddr==0)
+; ghidra address if PIE base 0x100000: 0x1536130 (not used by this pipeline)
+; bytes: 192   instructions: 48
+
+  0x1436130  stp      x30, x21, [sp, #-0x20]!
+  0x1436134  stp      x20, x19, [sp, #0x10]
+  0x1436138  adrp     x20, #0x2dee000
+  0x143613c  adrp     x21, #0x2ae5000
+  0x1436140  mov      x19, x0
+  0x1436144  ldrb     w8, [x20, #0x749]
+  0x1436148  ldr      x21, [x21, #0xb58]
+  0x143614c  tbnz     w8, #0, #0x1436164
+  0x1436150  adrp     x0, #0x2ae5000
+  0x1436154  ldr      x0, [x0, #0xb58]
+  0x1436158  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x143615c  mov      w8, #1
+  0x1436160  strb     w8, [x20, #0x749]
+  0x1436164  ldr      x0, [x21]
+  0x1436168  ldr      x20, [x19, #0x20]
+  0x143616c  ldr      w8, [x0, #0xe4]
+  0x1436170  cbnz     w8, #0x1436178
+  0x1436174  bl       #0x11e5450    ; -> sub_11e5450
+  0x1436178  mov      x0, x20
+  0x143617c  mov      x1, xzr
+  0x1436180  mov      x2, xzr
+  0x1436184  bl       #0x263986c    ; -> UnityEngine.Object$$op_Inequality
+  0x1436188  tbz      w0, #0, #0x14361a0
+  0x143618c  ldr      x0, [x19, #0x20]
+  0x1436190  cbz      x0, #0x14361f0
+  0x1436194  mov      w1, wzr
+  0x1436198  mov      x2, xzr
+  0x143619c  bl       #0x2636258    ; -> UnityEngine.Behaviour$$set_enabled
+  0x14361a0  ldr      x0, [x21]
+  0x14361a4  ldr      x20, [x19, #0x28]
+  0x14361a8  ldr      w8, [x0, #0xe4]
+  0x14361ac  cbnz     w8, #0x14361b4
+  0x14361b0  bl       #0x11e5450    ; -> sub_11e5450
+  0x14361b4  mov      x0, x20
+  0x14361b8  mov      x1, xzr
+  0x14361bc  mov      x2, xzr
+  0x14361c0  bl       #0x263986c    ; -> UnityEngine.Object$$op_Inequality
+  0x14361c4  tbz      w0, #0, #0x14361e4
+  0x14361c8  ldr      x0, [x19, #0x28]
+  0x14361cc  cbz      x0, #0x14361f0
+  0x14361d0  ldp      x20, x19, [sp, #0x10]
+  0x14361d4  mov      w1, wzr
+  0x14361d8  mov      x2, xzr
+  0x14361dc  ldp      x30, x21, [sp], #0x20
+  0x14361e0  b        #0x2636258
+  0x14361e4  ldp      x20, x19, [sp, #0x10]
+  0x14361e8  ldp      x30, x21, [sp], #0x20
+  0x14361ec  ret      

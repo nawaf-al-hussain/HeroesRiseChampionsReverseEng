@@ -1,0 +1,191 @@
+; disassembled by scripts/disasm_targets.py (capstone 5.0.7, CS_ARCH_ARM64)
+; class:  AdsManager
+; method: OpenPrivacyPolicy
+; entry va (script.json / targets file): 0x13c80cc
+; file offset: 0x13c40cc (exec segment delta 0x4000, PT_LOAD p_vaddr==0)
+; ghidra address if PIE base 0x100000: 0x14c80cc (not used by this pipeline)
+; bytes: 732   instructions: 183
+
+  0x13c80cc  str      x30, [sp, #-0x20]!
+  0x13c80d0  stp      x20, x19, [sp, #0x10]
+  0x13c80d4  adrp     x20, #0x2dee000
+  0x13c80d8  mov      x19, x0
+  0x13c80dc  ldrb     w8, [x20, #0x4d3]
+  0x13c80e0  tbnz     w8, #0, #0x13c80f8
+  0x13c80e4  adrp     x0, #0x2ae5000
+  0x13c80e8  ldr      x0, [x0, #0x4e0]
+  0x13c80ec  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x13c80f0  mov      w8, #1
+  0x13c80f4  strb     w8, [x20, #0x4d3]
+  0x13c80f8  mov      x0, x19
+  0x13c80fc  bl       #0x13d70bc    ; -> AdsMediation.AdsManager$$SuppressAppOpenForExternalScreen
+  0x13c8100  mov      x0, xzr
+  0x13c8104  bl       #0x13903d8    ; -> AdsMediation.AdsConfigLoader$$get_Instance
+  0x13c8108  cbz      x0, #0x13c8144
+  0x13c810c  ldr      x8, [x0, #0x28]
+  0x13c8110  cbz      x8, #0x13c8144
+  0x13c8114  adrp     x9, #0x2ae5000
+  0x13c8118  ldr      x9, [x9, #0x4e0]
+  0x13c811c  ldr      x19, [x8, #0xf8]
+  0x13c8120  ldr      x0, [x9]
+  0x13c8124  ldr      w9, [x0, #0xe4]
+  0x13c8128  cbnz     w9, #0x13c8130
+  0x13c812c  bl       #0x11e5450    ; -> sub_11e5450
+  0x13c8130  mov      x0, x19
+  0x13c8134  ldp      x20, x19, [sp, #0x10]
+  0x13c8138  mov      x1, xzr
+  0x13c813c  ldr      x30, [sp], #0x20
+  0x13c8140  b        #0x25eb9a0
+  0x13c8144  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c8148  str      x30, [sp, #-0x20]!
+  0x13c814c  stp      x20, x19, [sp, #0x10]
+  0x13c8150  adrp     x20, #0x2dee000
+  0x13c8154  adrp     x19, #0x2aed000
+  0x13c8158  ldrb     w8, [x20, #0x448]
+  0x13c815c  ldr      x19, [x19, #0xa50]
+  0x13c8160  tbnz     w8, #0, #0x13c8184
+  0x13c8164  adrp     x0, #0x2aed000
+  0x13c8168  ldr      x0, [x0, #0xb40]
+  0x13c816c  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x13c8170  adrp     x0, #0x2aed000
+  0x13c8174  ldr      x0, [x0, #0xa50]
+  0x13c8178  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x13c817c  mov      w8, #1
+  0x13c8180  strb     w8, [x20, #0x448]
+  0x13c8184  ldr      x0, [x19]
+  0x13c8188  adrp     x19, #0x2aed000
+  0x13c818c  ldr      w8, [x0, #0xe4]
+  0x13c8190  ldr      x19, [x19, #0xb40]
+  0x13c8194  cbnz     w8, #0x13c819c
+  0x13c8198  bl       #0x11e5450    ; -> sub_11e5450
+  0x13c819c  ldr      x0, [x19]
+  0x13c81a0  bl       #0x18da430    ; -> AdsMediation.Singleton<object>$$get_Instance
+  0x13c81a4  cbz      x0, #0x13c81b8
+  0x13c81a8  ldp      x20, x19, [sp, #0x10]
+  0x13c81ac  mov      x1, xzr
+  0x13c81b0  ldr      x30, [sp], #0x20
+  0x13c81b4  b        #0x13c6140
+  0x13c81b8  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c81bc  str      x30, [sp, #-0x10]!
+  0x13c81c0  mov      x0, xzr
+  0x13c81c4  bl       #0x1392bc8    ; -> AdsMediation.GoogleAdsManager$$get_Instance
+  0x13c81c8  cbz      x0, #0x13c81d8
+  0x13c81cc  mov      x1, xzr
+  0x13c81d0  ldr      x30, [sp], #0x10
+  0x13c81d4  b        #0x1398508
+  0x13c81d8  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c81dc  str      x30, [sp, #-0x10]!
+  0x13c81e0  mov      x0, xzr
+  0x13c81e4  bl       #0x1392bc8    ; -> AdsMediation.GoogleAdsManager$$get_Instance
+  0x13c81e8  cbz      x0, #0x13c81f8
+  0x13c81ec  mov      x1, xzr
+  0x13c81f0  ldr      x30, [sp], #0x10
+  0x13c81f4  b        #0x1398370
+  0x13c81f8  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c81fc  str      x30, [sp, #-0x10]!
+  0x13c8200  mov      x0, xzr
+  0x13c8204  bl       #0x1392bc8    ; -> AdsMediation.GoogleAdsManager$$get_Instance
+  0x13c8208  cbz      x0, #0x13c821c
+  0x13c820c  mov      x1, xzr
+  0x13c8210  mov      x2, xzr
+  0x13c8214  ldr      x30, [sp], #0x10
+  0x13c8218  b        #0x1398790
+  0x13c821c  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c8220  str      x30, [sp, #-0x10]!
+  0x13c8224  mov      x0, xzr
+  0x13c8228  bl       #0x1392bc8    ; -> AdsMediation.GoogleAdsManager$$get_Instance
+  0x13c822c  cbz      x0, #0x13c823c
+  0x13c8230  mov      x1, xzr
+  0x13c8234  ldr      x30, [sp], #0x10
+  0x13c8238  b        #0x13985f0
+  0x13c823c  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c8240  str      x30, [sp, #-0x10]!
+  0x13c8244  mov      x0, xzr
+  0x13c8248  bl       #0x1392bc8    ; -> AdsMediation.GoogleAdsManager$$get_Instance
+  0x13c824c  cbz      x0, #0x13c8260
+  0x13c8250  mov      x1, xzr
+  0x13c8254  mov      x2, xzr
+  0x13c8258  ldr      x30, [sp], #0x10
+  0x13c825c  b        #0x1398abc
+  0x13c8260  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c8264  str      x30, [sp, #-0x10]!
+  0x13c8268  mov      x0, xzr
+  0x13c826c  bl       #0x1392bc8    ; -> AdsMediation.GoogleAdsManager$$get_Instance
+  0x13c8270  cbz      x0, #0x13c8280
+  0x13c8274  mov      x1, xzr
+  0x13c8278  ldr      x30, [sp], #0x10
+  0x13c827c  b        #0x139891c
+  0x13c8280  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c8284  str      x30, [sp, #-0x10]!
+  0x13c8288  mov      x0, xzr
+  0x13c828c  bl       #0x1392bc8    ; -> AdsMediation.GoogleAdsManager$$get_Instance
+  0x13c8290  cbz      x0, #0x13c82a0
+  0x13c8294  mov      x1, xzr
+  0x13c8298  ldr      x30, [sp], #0x10
+  0x13c829c  b        #0x1398244
+  0x13c82a0  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c82a4  str      x30, [sp, #-0x10]!
+  0x13c82a8  mov      x0, xzr
+  0x13c82ac  bl       #0x1392bc8    ; -> AdsMediation.GoogleAdsManager$$get_Instance
+  0x13c82b0  cbz      x0, #0x13c82c0
+  0x13c82b4  mov      x1, xzr
+  0x13c82b8  ldr      x30, [sp], #0x10
+  0x13c82bc  b        #0x1398328
+  0x13c82c0  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c82c4  str      x30, [sp, #-0x10]!
+  0x13c82c8  mov      x0, xzr
+  0x13c82cc  bl       #0x1392bc8    ; -> AdsMediation.GoogleAdsManager$$get_Instance
+  0x13c82d0  cbz      x0, #0x13c82e0
+  0x13c82d4  mov      x1, xzr
+  0x13c82d8  ldr      x30, [sp], #0x10
+  0x13c82dc  b        #0x1398f44
+  0x13c82e0  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c82e4  str      x30, [sp, #-0x10]!
+  0x13c82e8  mov      x0, xzr
+  0x13c82ec  bl       #0x1392bc8    ; -> AdsMediation.GoogleAdsManager$$get_Instance
+  0x13c82f0  cbz      x0, #0x13c8300
+  0x13c82f4  mov      x1, xzr
+  0x13c82f8  ldr      x30, [sp], #0x10
+  0x13c82fc  b        #0x1398df4
+  0x13c8300  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c8304  str      x30, [sp, #-0x10]!
+  0x13c8308  bl       #0x13b8acc    ; -> AdsMediation.LevelPlayAdsManager$$get_Instance
+  0x13c830c  cbz      x0, #0x13c8318
+  0x13c8310  ldr      x30, [sp], #0x10
+  0x13c8314  b        #0x13bbf08
+  0x13c8318  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c831c  str      x30, [sp, #-0x10]!
+  0x13c8320  bl       #0x13b8acc    ; -> AdsMediation.LevelPlayAdsManager$$get_Instance
+  0x13c8324  cbz      x0, #0x13c8330
+  0x13c8328  ldr      x30, [sp], #0x10
+  0x13c832c  b        #0x13bbe14
+  0x13c8330  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c8334  str      x30, [sp, #-0x10]!
+  0x13c8338  bl       #0x13b8acc    ; -> AdsMediation.LevelPlayAdsManager$$get_Instance
+  0x13c833c  cbz      x0, #0x13c834c
+  0x13c8340  mov      x1, xzr
+  0x13c8344  ldr      x30, [sp], #0x10
+  0x13c8348  b        #0x13bd3c8
+  0x13c834c  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c8350  str      x30, [sp, #-0x10]!
+  0x13c8354  bl       #0x13b8acc    ; -> AdsMediation.LevelPlayAdsManager$$get_Instance
+  0x13c8358  cbz      x0, #0x13c8364
+  0x13c835c  ldr      x30, [sp], #0x10
+  0x13c8360  b        #0x13bd2d4
+  0x13c8364  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c8368  str      x30, [sp, #-0x10]!
+  0x13c836c  bl       #0x13b8acc    ; -> AdsMediation.LevelPlayAdsManager$$get_Instance
+  0x13c8370  cbz      x0, #0x13c837c
+  0x13c8374  ldr      x30, [sp], #0x10
+  0x13c8378  b        #0x13bb668
+  0x13c837c  bl       #0x11e557c    ; -> sub_11e557c
+  0x13c8380  str      x30, [sp, #-0x10]!
+  0x13c8384  bl       #0x13b8acc    ; -> AdsMediation.LevelPlayAdsManager$$get_Instance
+  0x13c8388  cbz      x0, #0x13c83a8
+  0x13c838c  ldr      x0, [x0, #0x60]
+  0x13c8390  cbz      x0, #0x13c83a0
+  0x13c8394  mov      x1, xzr
+  0x13c8398  ldr      x30, [sp], #0x10
+  0x13c839c  b        #0x2294438
+  0x13c83a0  ldr      x30, [sp], #0x10
+  0x13c83a4  ret      

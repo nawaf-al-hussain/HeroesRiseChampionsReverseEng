@@ -1,0 +1,136 @@
+; disassembled by scripts/disasm_targets.py (capstone 5.0.7, CS_ARCH_ARM64)
+; class:  PoliceHelicopterUnit
+; method: Spawn
+; entry va (script.json / targets file): 0x1544aa4
+; file offset: 0x1540aa4 (exec segment delta 0x4000, PT_LOAD p_vaddr==0)
+; ghidra address if PIE base 0x100000: 0x1644aa4 (not used by this pipeline)
+; bytes: 512   instructions: 128
+
+  0x1544aa4  sub      sp, sp, #0x70
+  0x1544aa8  stp      d15, d14, [sp, #0x10]
+  0x1544aac  stp      d13, d12, [sp, #0x20]
+  0x1544ab0  stp      d11, d10, [sp, #0x30]
+  0x1544ab4  stp      d9, d8, [sp, #0x40]
+  0x1544ab8  stp      x30, x21, [sp, #0x50]
+  0x1544abc  stp      x20, x19, [sp, #0x60]
+  0x1544ac0  fmov     s11, s3
+  0x1544ac4  fmov     s8, s2
+  0x1544ac8  adrp     x20, #0x2dee000
+  0x1544acc  fmov     s9, s1
+  0x1544ad0  fmov     s10, s0
+  0x1544ad4  ldrb     w8, [x20, #0xf6a]
+  0x1544ad8  mov      x19, x0
+  0x1544adc  tbnz     w8, #0, #0x1544af4
+  0x1544ae0  adrp     x0, #0x2af4000
+  0x1544ae4  ldr      x0, [x0, #0x500]
+  0x1544ae8  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x1544aec  mov      w8, #1
+  0x1544af0  strb     w8, [x20, #0xf6a]
+  0x1544af4  mov      x0, x19
+  0x1544af8  mov      x1, xzr
+  0x1544afc  bl       #0x2636b60    ; -> UnityEngine.Component$$get_gameObject
+  0x1544b00  cbz      x0, #0x1544ca4
+  0x1544b04  mov      w1, #1
+  0x1544b08  mov      x2, xzr
+  0x1544b0c  mov      w20, #1
+  0x1544b10  bl       #0x2639d38    ; -> UnityEngine.GameObject$$SetActive
+  0x1544b14  mov      x0, x19
+  0x1544b18  bl       #0x153789c    ; -> SuperHeroSimulator.Police.PoliceHelicopterUnit$$ResetForReuse
+  0x1544b1c  adrp     x8, #0x8f3000
+  0x1544b20  movi     d0, #0000000000000000
+  0x1544b24  mov      x0, sp
+  0x1544b28  ldr      s15, [x8, #0x848]
+  0x1544b2c  mov      x1, xzr
+  0x1544b30  str      s11, [x19, #0x6a4]
+  0x1544b34  str      wzr, [x19, #0x6b0]
+  0x1544b38  fmul     s1, s11, s15
+  0x1544b3c  str      xzr, [sp]
+  0x1544b40  str      d0, [x19, #0x6a8]
+  0x1544b44  str      wzr, [sp, #8]
+  0x1544b48  str      s1, [sp, #4]
+  0x1544b4c  bl       #0x262968c    ; -> UnityEngine.Quaternion$$Internal_FromEulerRad
+  0x1544b50  fmov     s11, s0
+  0x1544b54  fmov     s12, s1
+  0x1544b58  adrp     x21, #0x2ded000
+  0x1544b5c  fmov     s13, s2
+  0x1544b60  fmov     s14, s3
+  0x1544b64  ldrb     w8, [x21, #0xe35]
+  0x1544b68  cbnz     w8, #0x1544b7c
+  0x1544b6c  adrp     x0, #0x2ae5000
+  0x1544b70  ldr      x0, [x0, #0x650]
+  0x1544b74  bl       #0x11e52d0    ; -> sub_11e52d0
+  0x1544b78  strb     w20, [x21, #0xe35]
+  0x1544b7c  adrp     x8, #0x2ae5000
+  0x1544b80  fmov     s0, s11
+  0x1544b84  fmov     s1, s12
+  0x1544b88  ldr      x8, [x8, #0x650]
+  0x1544b8c  fmov     s2, s13
+  0x1544b90  fmov     s3, s14
+  0x1544b94  mov      x0, xzr
+  0x1544b98  ldr      x8, [x8]
+  0x1544b9c  ldr      x8, [x8, #0xb8]
+  0x1544ba0  ldp      s4, s5, [x8, #0x48]
+  0x1544ba4  ldr      s6, [x8, #0x50]
+  0x1544ba8  bl       #0x2629b1c    ; -> UnityEngine.Quaternion$$op_Multiply
+  0x1544bac  mov      w8, #0xcccd
+  0x1544bb0  mov      x0, x19
+  0x1544bb4  mov      x1, xzr
+  0x1544bb8  mov      v0.s[1], v1.s[0]
+  0x1544bbc  ldr      s1, [x19, #0x528]
+  0x1544bc0  movk     w8, #0x3f4c, lsl #16
+  0x1544bc4  dup      v3.2s, w8
+  0x1544bc8  adrp     x8, #0x8f3000
+  0x1544bcc  fmul     v0.2s, v0.2s, v1.s[0]
+  0x1544bd0  fmul     s1, s2, s1
+  0x1544bd4  ldr      s2, [x8, #0x194]
+  0x1544bd8  fmul     v0.2s, v0.2s, v3.2s
+  0x1544bdc  fmul     s1, s1, s2
+  0x1544be0  str      d0, [x19, #0x680]
+  0x1544be4  str      s1, [x19, #0x688]
+  0x1544be8  bl       #0x2636a90    ; -> UnityEngine.Component$$get_transform
+  0x1544bec  ldr      s0, [x19, #0x6a4]
+  0x1544bf0  mov      x20, x0
+  0x1544bf4  mov      x0, sp
+  0x1544bf8  mov      x1, xzr
+  0x1544bfc  str      xzr, [sp]
+  0x1544c00  fmul     s0, s0, s15
+  0x1544c04  str      wzr, [sp, #8]
+  0x1544c08  str      s0, [sp, #4]
+  0x1544c0c  bl       #0x262968c    ; -> UnityEngine.Quaternion$$Internal_FromEulerRad
+  0x1544c10  cbz      x20, #0x1544ca4
+  0x1544c14  fmov     s4, s0
+  0x1544c18  fmov     s5, s1
+  0x1544c1c  adrp     x21, #0x2af4000
+  0x1544c20  fmov     s6, s2
+  0x1544c24  fmov     s7, s3
+  0x1544c28  ldr      x21, [x21, #0x500]
+  0x1544c2c  fmov     s0, s10
+  0x1544c30  fmov     s1, s9
+  0x1544c34  mov      x0, x20
+  0x1544c38  fmov     s2, s8
+  0x1544c3c  mov      x1, xzr
+  0x1544c40  fmov     s3, s4
+  0x1544c44  fmov     s4, s5
+  0x1544c48  fmov     s5, s6
+  0x1544c4c  fmov     s6, s7
+  0x1544c50  bl       #0x2649aac    ; -> UnityEngine.Transform$$SetPositionAndRotation
+  0x1544c54  ldr      x2, [x21]
+  0x1544c58  add      x8, x19, #0x6b4
+  0x1544c5c  mov      x9, #0x3f8000003f800000
+  0x1544c60  mov      x0, x19
+  0x1544c64  mov      w1, #1
+  0x1544c68  str      x9, [x8]
+  0x1544c6c  strb     wzr, [x19, #0x630]
+  0x1544c70  bl       #0x153a7ec    ; -> SuperHeroSimulator.Police.PoliceHelicopterUnit$$SetState
+  0x1544c74  mov      x0, x19
+  0x1544c78  strb     wzr, [x19, #0x700]
+  0x1544c7c  str      wzr, [x19, #0x6cc]
+  0x1544c80  bl       #0x1544ca8    ; -> SuperHeroSimulator.Police.PoliceHelicopterUnit$$StartLoops
+  0x1544c84  ldp      x20, x19, [sp, #0x60]
+  0x1544c88  ldp      x30, x21, [sp, #0x50]
+  0x1544c8c  ldp      d9, d8, [sp, #0x40]
+  0x1544c90  ldp      d11, d10, [sp, #0x30]
+  0x1544c94  ldp      d13, d12, [sp, #0x20]
+  0x1544c98  ldp      d15, d14, [sp, #0x10]
+  0x1544c9c  add      sp, sp, #0x70
+  0x1544ca0  ret      
