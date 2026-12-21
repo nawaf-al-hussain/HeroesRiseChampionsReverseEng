@@ -26,12 +26,16 @@ different games.
 │   ├── ASSETS.md                   counts by type, notable assets, verified failures
 │   ├── ANIMATIONS.md               animator controller state machines
 │   ├── GAMEPLAY_LOGIC.md           class surface [I] + decompile-confirmed [D]
+│   ├── PORT_DATA.md                port data reference + damage-chain closure
+│   ├── BROWSER_PORT.md             web-port stack + module map + fidelity notes
 │   └── FILE_FORMATS.md             containers, metadata v39 layout, crypto (none)
-├── scripts/                        runnable pipeline (acquire → dump → extract → verify)
+├── scripts/                        runnable pipeline (acquire → dump → extract → verify → port kit)
 ├── assets/                         extracted assets by type (+ inventory.jsonl, summary.json)
+│   └── web/                        web conversion kit (GLB/OGG/WebP + index + verify report + browser)
+├── port_data/                      distilled machine-readable port data (see docs/PORT_DATA.md)
 ├── code/
 │   ├── il2cpp_dump/                dump.cs, script.json, symbols, DummyDll/, v39 patch
-│   └── ghidra_project/             decompiled gameplay functions + reproduction README
+│   └── ghidra_project/             gameplay disasm + damage-chain addendum + reproduction README
 └── logs/progress.log               full action log
 ```
 
@@ -50,6 +54,11 @@ apkeep -a com.sgames.heroes.rise.champions@1.1.0 -d apk-pure -o acknowledge_dang
 #       -> code/ghidra_project/disasm/ (3,692 .asm files)
 #    b. Ghidra decompile (scripts ready, needs a multi-hour session):
 #       the four analyzeHeadless invocations in code/ghidra_project/README.md
+# 6. damage-chain closure (2026-12-21): python3 scripts/hr_damage_targets.py
+#    && python3 scripts/disasm_targets.py code/ghidra_project/ghidra_targets_damage_chain.txt
+# 7. web-port kit (LFS content required):
+#    python3 scripts/op_portdata_distill.py && python3 scripts/convert_to_web.py
+#    python3 scripts/verify_web_kit.py && python3 scripts/make_web_viewer.py
 ```
 
 ## Restoring assets from git (LFS)
@@ -108,8 +117,9 @@ or defer to the next billing cycle if a pull fails with a bandwidth error.
 
 ## Limitations
 
-- Raw APK/XAPK is **not committed** (GitHub 100 MB blob limit; no git-lfs) —
-  hashes + acquire script provided instead (same policy as prior projects).
+- Raw APK/XAPK is **not committed** (GitHub 100 MB blob limit) — hashes +
+  acquire script provided instead (same policy as prior projects). Extracted
+  assets ARE committed via git-lfs (see "Restoring assets from git").
 - `il2cpp.h` and the 23 MB `DummyDll/` are regenerable; full DummyDll set is
   committed (small), `il2cpp.h` omitted.
 - Analysis was performed on the arm64-v8a build only (the only ABI shipped).
@@ -123,11 +133,12 @@ or defer to the next billing cycle if a pull fails with a bandwidth error.
 - **Swing-physics constants: extracted** (closed 2026-12-20) — the full
   serialized tuning is in GAMEPLAY_LOGIC.md §10.1 (`SwingForce` 45,
   `SwingMaxDistance` 85, wall-jump velocities, curves; all 10 character
-  prefabs identical). **Combat damage constants: largely extracted** (§10.4
-  — per-hit damage ladder 0/5/10/15/25/30, enemy health tiers 100/1000,
-  combo/hit-feel timings); the damage *application* code (`Attack`/`HitBox`/
-  `CharacterHealth`) was not in the disasm target list, so any multiplier
-  step in code remains unverified (see GAMEPLAY_LOGIC.md §8.3, §10.4).
+  prefabs identical). **Combat damage: fully closed** (2026-12-21) — the
+  application chain (`Attack`/`HitBox`/`CharacterHealth`/`EnemyHealth`,
+  77-target disasm addendum) confirms `HitData.Damage` is applied **verbatim**
+  (no armor/multiplier step; formula `CurrentHealth -= HitData.Damage`,
+  clamp `MinHealth`) — GAMEPLAY_LOGIC.md §8.3 answered, §10.4 [D-disasm],
+  docs/PORT_DATA.md.
 - Dispatcher fields used by the escalation path (`+0xb8`/`+0xbc`/`+0xc0`/
   `+0xc8`) are unnamed in dump.cs; their roles are inferred from use sites
   (`incidentHeliLives` @ `+0xd0` is named and exact).

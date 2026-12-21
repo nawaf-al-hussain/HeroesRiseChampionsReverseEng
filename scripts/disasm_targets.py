@@ -23,11 +23,12 @@ import sys
 from elftools.elf.elffile import ELFFile
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN
 
-REPO = "/tmp/my-project/work/heroes/HeroesRiseChampionsReverseEng"
-SO = "/tmp/my-project/work/heroes/dl/merged/config.arm64_v8a/lib/arm64-v8a/libil2cpp.so"
-TARGETS = os.path.join(REPO, "code/ghidra_project/ghidra_targets_gameplay.txt")
+REPO = "/home/z/my-project/work/heroes"
+SO = os.path.join(REPO, "xapk/merged/lib/arm64-v8a/libil2cpp.so")
+TARGETS = sys.argv[1] if len(sys.argv) > 1 else \
+    os.path.join(REPO, "code/ghidra_project/ghidra_targets_gameplay.txt")
 SYMBOLS = os.path.join(REPO, "code/ghidra_project/ghidra_symbols_full.txt")
-DUMPCS = "/tmp/my-project/work/heroes/il2cpp_out/dump.cs"
+DUMPCS = os.path.join(REPO, "code/il2cpp_dump/dump.cs")
 OUTDIR = os.path.join(REPO, "code/ghidra_project/disasm")
 MAX_INSTR = 500
 MAX_THUNK_HOPS = 1
@@ -217,7 +218,9 @@ def main():
         manifest.append(f"{va:#x}\t{cls}\t{meth}\t{rel}\t{st['ninstr']}")
         if ok % 500 == 0:
             print(f"  {ok} written ({i}/{len(targets)} processed)")
-    with open(os.path.join(OUTDIR, "_manifest.tsv"), "w", encoding="ascii") as w:
+    stem = os.path.basename(TARGETS).replace("ghidra_targets_", "").replace(".txt", "")
+    with open(os.path.join(OUTDIR, f"_manifest{'_' + stem if stem else ''}.tsv"),
+              "w", encoding="ascii") as w:
         w.write("va\tclass\tmethod\tfile\tinstructions\n")
         w.write("\n".join(manifest) + "\n")
     print(f"DONE: ok={ok} failed={failed}")

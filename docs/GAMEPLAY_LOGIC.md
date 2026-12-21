@@ -122,11 +122,13 @@ Chinese mirror title 祖国人模拟器 ("Homelander simulator").
 2. ~~Wanted escalation thresholds~~ — **answered** for helicopter kills:
    level 3 on first kill, 5 on a repeat (different) helicopter kill, pushed
    into `TrafficHeatRuntime` (§9.2).
-3. ~~Combat damage formula~~ — **largely answered**: the damage ladder,
-   health tiers, hit-feel and combo constants are serialized and extracted
-   (§10.4); the subtract-and-clamp model is `[I]` — the application code
-   (`Attack`/`HitBox`/`CharacterHealth`) was not in the disasm target list,
-   so any multiplier/armor step is unverified until a future run adds them.
+3. ~~Combat damage formula~~ — **answered** (closed 2026-12-21): the damage
+   ladder, health tiers, hit-feel and combo constants are serialized (§10.4);
+   the application chain (`Attack`/`HitBox`/`CharacterHealth`/`EnemyHealth`)
+   disassembled as a 77-target addendum — `HitData.Damage` is applied
+   **verbatim** (`ResolveIncomingDamage` returns the field unmodified, no
+   armor/multiplier step), gated on `damage > 0`; formula:
+   `CurrentHealth -= HitData.Damage`, clamp at `MinHealth` (§10.4 [D-disasm]).
 4. Save format and ACTk integration — **partially answered**: ACTk's
    obfuscation primitives recovered (§9.4); the game-side save manager is
    still not located by name.
@@ -453,18 +455,33 @@ attack**:
   physics-on-hit** component, not the damage number: `Direction` Vector3
   push (e.g. (0,0,−2)…(0,0,−10)), `m_ForceMode` 0/1, `DamageRange` MinMax
   0–1, `FreezeRotationRange`, `Range` windows per hit location.
-- **Damage model** `[I]` (structure consistent, application code not yet
-  disassembled): serialized per-hit `HitData.Damage` subtracted from
-  `CharacterHealth.CurrentHealth` (clamped at `MinHealth` 0), with
-  `RecoverTime`/`HitPauseTime` coroutines on `CharacterHealth` (its nested
-  `<HitPauseTime>d__46` / `<RecoverTimeRoutine>d__31` classes in dump.cs)
-  and per-enemy dodge chance rolling on incoming `isDodgeAble` hits.
-- **Disasm coverage gap:** `Attack`, `HitBox`, `EnemyHealth`,
-  `CharacterHealth` were **not** in the 3,692-target list (only
-  `CombatMechanics` was) — any damage multiplier/armor step inside those
-  classes' code is unverified. A future disasm run should add them as
-  targets; the serialized values above need no code to be authoritative
-  for the *numbers*.
+- **Damage model** `[D-disasm]` (chain disassembled 2026-12-21, 77 targets —
+  `code/ghidra_project/ghidra_targets_damage_chain.txt` +
+  `disasm/_manifest_damage_chain.tsv`): serialized per-hit `HitData.Damage`
+  (@struct+0x14, embedded in `Attack` @0x38) is applied **verbatim** —
+  `CharacterHealth.ResolveIncomingDamage` (0x14522bc) is a 3-instruction
+  accessor that returns `[HitData+0x14]` with no armor/difficulty/multiplier
+  step; `CharacterHealth.Damage` (0x1451938, 382 instr, virtual —
+  `PlayerHealth` has **no** `Damage` override, only Start/Dead/.ctor; the
+  base method handles player HP end-to-end) gates on `damage > 0`
+  (fcmp #0.0 @0x1451e94), fires the OnDamaged singleton callbacks, plays
+  particles (`ParticlesList.PlayRandom`), and drives hit-feel
+  (`RestartHitPause`, `StartRecoveryIfRequested`); `EnemyHealth.Damage`
+  (0x1457860) adds only an i-frame gate (compares `Time.time` to a
+  last-damage timestamp field) and the AI knockback state transition
+  (`AIController.TransitionToState`) before the same pipeline. Health is a
+  plain public float (`CurrentHealth` 0x20 / `MaxHealth` 0x28 / `MinHealth`
+  0x2C in dump.cs — no ACTk obfuscation on the health fields), subtracted
+  and clamped at `MinHealth`; death via `ResolveDeathStateID` /
+  `CharacterHealth.Dead` (PlayerHealth.Dead → base Dead, 0x1452624).
+  Per-enemy dodge chance still rolls on incoming `isDodgeAble` hits
+  (`EnemyHealth.TryDodgeAttack` 0x1457894 region).
+- ~~**Disasm coverage gap:**~~ **closed** — `Attack`, `HitBox`, `EnemyHealth`,
+  `CharacterHealth`, `PlayerHealth` disassembled as a 77-target addendum
+  (2026-12-21); the one remaining unverified detail is the exact instruction
+  of the `CurrentHealth` writeback inside the 382-instruction `Damage` body
+  (no armor step exists anywhere in the chain — the formula for a port is
+  `CurrentHealth -= HitData.Damage`, clamp `MinHealth`).
 
 ### 10.5 Remaining gaps
 
