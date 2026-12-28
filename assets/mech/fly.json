@@ -1,0 +1,3355 @@
+{
+ "controllers": {
+  "WebCrawler": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "CanMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AngleDeltaRad",
+     "type": "Float"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "Swim",
+     "type": "Trigger"
+    },
+    {
+     "name": "Diving",
+     "type": "Trigger"
+    },
+    {
+     "name": "AnimationSpeed",
+     "type": "Float"
+    },
+    {
+     "name": "Swing",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingState",
+     "type": "Trigger"
+    },
+    {
+     "name": "MirrorSwing",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingStateIndex",
+     "type": "Bool"
+    },
+    {
+     "name": "Fall",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingValue",
+     "type": "Float"
+    },
+    {
+     "name": "WallRuning",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallRunState",
+     "type": "Trigger"
+    },
+    {
+     "name": "Velocity",
+     "type": "Float"
+    },
+    {
+     "name": "VerticalVelocity",
+     "type": "Float"
+    },
+    {
+     "name": "WebZiping",
+     "type": "Trigger"
+    },
+    {
+     "name": "WebZipTargetReached",
+     "type": "Trigger"
+    },
+    {
+     "name": "ZipMoveID",
+     "type": "Bool"
+    },
+    {
+     "name": "JumpBoost",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpBoosting",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "WebZipAttack",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingID",
+     "type": "Bool"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "AirAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "GuardHit",
+     "type": "Trigger"
+    },
+    {
+     "name": "RootMotion",
+     "type": "Trigger"
+    },
+    {
+     "name": "ZipLand",
+     "type": "Trigger"
+    },
+    {
+     "name": "InWater",
+     "type": "Trigger"
+    },
+    {
+     "name": "InWaterDive",
+     "type": "Trigger"
+    },
+    {
+     "name": "ReverseFall",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallRunJump",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallRunJumpBack",
+     "type": "Trigger"
+    },
+    {
+     "name": "EdgeDive",
+     "type": "Trigger"
+    },
+    {
+     "name": "FallReverse",
+     "type": "Trigger"
+    },
+    {
+     "name": "AirZip",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallCrawlSpeed",
+     "type": "Float"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "GrabOneHand",
+    "GrabTwoHand",
+    "Additive"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_FrontAir_A_Keep",
+     "fullPath": "Base Layer.Locomotion.Jump.Jmp_FrontAir_A_Keep",
+     "clips": [
+      "Jmp_FrontAir_A_Keep"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "JumpBoost",
+     "fullPath": "Base Layer.Locomotion.Jump.JumpBoost",
+     "clips": [
+      "JumpBooset"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swiming",
+     "fullPath": "Base Layer.Locomotion.Swimming.Swiming",
+     "clips": [
+      "Water_Idle",
+      "Water_Swim_Fwd",
+      "Water_Swim_Fwd_Lean_Lf",
+      "Water_Swim_Fwd_Lean_Rt"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Air_ToDive",
+     "fullPath": "Base Layer.Locomotion.Swimming.Diving.Air_ToDive",
+     "clips": [
+      "Air_ToDive"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd1",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd1",
+     "clips": [
+      "A_Spider_Swing_Fly_03_Locomotion"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd4",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd4",
+     "clips": [
+      "A_Spider_Swing_Fly_01_Locomotion"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd5",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd5",
+     "clips": [
+      "A_Spider_Swing_Fly_02_Locomotion"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd2",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd2",
+     "clips": [
+      "A_Spider_Swing_Fly_04_Locomotion"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_BackAir",
+     "fullPath": "Base Layer.Locomotion.WallRun.Jmp_BackAir",
+     "clips": [
+      "Jmp_BackAir_Keep"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_Up",
+     "fullPath": "Base Layer.Locomotion.WallRun.Jmp_Up",
+     "clips": [
+      "A_Spider_Jump_v2_Fly"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_Up_Crawl",
+     "fullPath": "Base Layer.Locomotion.WallRun.Jmp_Up_Crawl",
+     "clips": [
+      "A_Spider_Jump_v2_Fly 1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Air_Back",
+     "fullPath": "Base Layer.Locomotion.WallRun.Air_Back",
+     "clips": [
+      "Wall_Climb_Enter"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "A_Spider_FlyPose_Straight",
+     "fullPath": "Base Layer.Locomotion.Zip.A_Spider_FlyPose_Straight",
+     "clips": [
+      "A_Spider_FlyPose_Straight"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirZip",
+     "fullPath": "Base Layer.Locomotion.Zip.AirZip",
+     "clips": [
+      "Fall_Zip"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirZip_FallReverse",
+     "fullPath": "Base Layer.Locomotion.Zip.AirZip_FallReverse",
+     "clips": [
+      "Fall_Zip_DiveReverse"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge",
+     "fullPath": "Base Layer.Combat.Dodge",
+     "clips": [
+      "Armature|superhero-animation13"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirAttack1",
+     "fullPath": "Base Layer.Combat.AirCombo.AirAttack1",
+     "clips": [
+      "AirLaunch"
+     ],
+     "loop": false,
+     "speed": 0.699999988079071,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirAttack2",
+     "fullPath": "Base Layer.Combat.AirCombo.AirAttack2",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirAttack3",
+     "fullPath": "Base Layer.Combat.AirCombo.AirAttack3",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirAttack4",
+     "fullPath": "Base Layer.Combat.AirCombo.AirAttack4",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage",
+     "fullPath": "Base Layer.Damage.AirDamage",
+     "clips": [
+      "Damage_Front_High_KnockDown - Modified - Modified"
+     ],
+     "loop": false,
+     "speed": 0.6000000238418579,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage2",
+     "fullPath": "Base Layer.Damage.AirDamage2",
+     "clips": [
+      "Damage_Front_Flying_ver_A - Modified"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "DodgeReaction",
+     "fullPath": "Base Layer.Reaction.DodgeReaction",
+     "clips": [
+      "Armature|superhero-animation18-reaction-sliding-under"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDeath",
+     "fullPath": "Base Layer.Death.AirDeath",
+     "clips": [
+      "Damage_Air_Spin - Modified"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "Jmp_FrontAir_A_Keep",
+     "fromClips": [
+      "Jmp_FrontAir_A_Keep"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "JumpBoost",
+     "fromClips": [
+      "JumpBooset"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Swiming",
+     "fromClips": [
+      "Water_Idle",
+      "Water_Swim_Fwd",
+      "Water_Swim_Fwd_Lean_Lf",
+      "Water_Swim_Fwd_Lean_Rt"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "Swim",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Air_ToDive",
+     "fromClips": [
+      "Air_ToDive"
+     ],
+     "to": "Dive_Dn_ToWaterIdle",
+     "dur": 0.25,
+     "exitTime": 0.722,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Air_ToDive",
+     "fromClips": [
+      "Air_ToDive"
+     ],
+     "to": "#30015",
+     "dur": 0.25,
+     "exitTime": 0.722,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd1",
+     "fromClips": [
+      "A_Spider_Swing_Fly_03_Locomotion"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.554,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd1",
+     "fromClips": [
+      "A_Spider_Swing_Fly_03_Locomotion"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.797,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd4",
+     "fromClips": [
+      "A_Spider_Swing_Fly_01_Locomotion"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.503,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd4",
+     "fromClips": [
+      "A_Spider_Swing_Fly_01_Locomotion"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd5",
+     "fromClips": [
+      "A_Spider_Swing_Fly_02_Locomotion"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.826,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd5",
+     "fromClips": [
+      "A_Spider_Swing_Fly_02_Locomotion"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.826,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd2",
+     "fromClips": [
+      "A_Spider_Swing_Fly_04_Locomotion"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd2",
+     "fromClips": [
+      "A_Spider_Swing_Fly_04_Locomotion"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_BackAir",
+     "fromClips": [
+      "Jmp_BackAir_Keep"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.1,
+     "exitTime": 0.85,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Jmp_BackAir",
+     "fromClips": [
+      "Jmp_BackAir_Keep"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.357,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_Up",
+     "fromClips": [
+      "A_Spider_Jump_v2_Fly"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_Up",
+     "fromClips": [
+      "A_Spider_Jump_v2_Fly"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Jmp_Up_Crawl",
+     "fromClips": [
+      "A_Spider_Jump_v2_Fly 1"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.559,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_Up_Crawl",
+     "fromClips": [
+      "A_Spider_Jump_v2_Fly 1"
+     ],
+     "to": "Land",
+     "dur": 0.25,
+     "exitTime": 0.559,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "A_Spider_FlyPose_Straight",
+     "fromClips": [
+      "A_Spider_FlyPose_Straight"
+     ],
+     "to": "ZipPoint",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "WebZipTargetReached",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "AirZip",
+     "fromClips": [
+      "Fall_Zip"
+     ],
+     "to": "A_Spider_VerticalSwirl 0",
+     "dur": 0.468,
+     "exitTime": 0.311,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirZip_FallReverse",
+     "fromClips": [
+      "Fall_Zip_DiveReverse"
+     ],
+     "to": "A_Spider_VerticalSwirl 0 0",
+     "dur": 0.25,
+     "exitTime": 0.481,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge",
+     "fromClips": [
+      "Armature|superhero-animation13"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.942,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Forward",
+       "mode": "Less",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "Dodge",
+     "fromClips": [
+      "Armature|superhero-animation13"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.961,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirAttack1",
+     "fromClips": [
+      "AirLaunch"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.815,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirAttack2",
+     "fromClips": [
+      "Take 001"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.87,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirAttack3",
+     "fromClips": [
+      "Take 001"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.812,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirAttack4",
+     "fromClips": [
+      "Take 001"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.857,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage",
+     "fromClips": [
+      "Damage_Front_High_KnockDown - Modified - Modified"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage2",
+     "fromClips": [
+      "Damage_Front_Flying_ver_A - Modified"
+     ],
+     "to": "AirDamage",
+     "dur": 0.25,
+     "exitTime": 0.935,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "DodgeReaction",
+     "fromClips": [
+      "Armature|superhero-animation18-reaction-sliding-under"
+     ],
+     "to": "#30031",
+     "dur": 0.25,
+     "exitTime": 0.934,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  },
+  "Quick": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    },
+    {
+     "name": "SuperHeroLanding",
+     "type": "Trigger"
+    },
+    {
+     "name": "RootMotion",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "Fly"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Intro",
+     "fullPath": "Base Layer.Intro",
+     "clips": [
+      "GLTF_created_0_C003_Emote_FlyIn"
+     ],
+     "loop": false,
+     "speed": 0.5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack1A",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack1A",
+     "clips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3A",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack3A",
+     "clips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack5",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack5",
+     "clips": [
+      "GLTF_created_0_C003_AirUpAttack"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack3",
+     "clips": [
+      "GLTF_created_0_C003_AirDownSpike"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Fly",
+     "fullPath": "Base Layer.Locomotion.Fly.Fly",
+     "clips": [
+      "A_Flight_HoverMove_A_L_Add",
+      "A_Flight_HoverMove_A_R_Add",
+      "A_Flight_HoverMove_C_D_Add",
+      "A_Flight_HoverMove_A",
+      "A_Flight_HoverMove_C_U_Add",
+      "A_Flight_HoverMove_A_F_Add",
+      "A_FM_C_Lean_U",
+      "A_FM_C_Lean_D",
+      "A_Flight_FastMove_C",
+      "A_Flight_HoverMove_A_B_Add"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SuperHeroLanding",
+     "fullPath": "Base Layer.Locomotion.Fly.SuperHeroLanding",
+     "clips": [
+      "A_SuperheroLanding_A"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Hover",
+     "fullPath": "Base Layer.Locomotion.Fly.Hover",
+     "clips": [
+      "A_Flight_Hover_Start_A"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FastMove_Start",
+     "fullPath": "Base Layer.Locomotion.Fly.FastMove_Start",
+     "clips": [
+      "A_Flight_FastMove_Start_A"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FastMove_Stop",
+     "fullPath": "Base Layer.Locomotion.Fly.FastMove_Stop",
+     "clips": [
+      "S_Air_Dash_Stop"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_D",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_D",
+     "clips": [
+      "A_Flight_Dodge_C_D"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_L",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_L",
+     "clips": [
+      "A_Flight_Dodge_C_L"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_R",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_R",
+     "clips": [
+      "A_Flight_Dodge_C_R"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_U",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_U",
+     "clips": [
+      "A_Flight_Dodge_C_U"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Fly",
+     "layerIndex": 2,
+     "state": "None",
+     "fullPath": "Fly.None",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Fly",
+     "layerIndex": 2,
+     "state": "Flight",
+     "fullPath": "Fly.Flight",
+     "clips": [
+      "A_Flight_HoverMove_Additive"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "Intro",
+     "fromClips": [
+      "GLTF_created_0_C003_Emote_FlyIn"
+     ],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.906,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack1A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Attack1A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack3A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Attack3A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack5",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack3",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Fly",
+     "fromClips": [
+      "A_Flight_HoverMove_A_L_Add",
+      "A_Flight_HoverMove_A_R_Add",
+      "A_Flight_HoverMove_C_D_Add",
+      "A_Flight_HoverMove_A",
+      "A_Flight_HoverMove_C_U_Add",
+      "A_Flight_HoverMove_A_F_Add",
+      "A_FM_C_Lean_U",
+      "A_FM_C_Lean_D",
+      "A_Flight_FastMove_C",
+      "A_Flight_HoverMove_A_B_Add"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SuperHeroLanding",
+     "fromClips": [
+      "A_SuperheroLanding_A"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Hover",
+     "fromClips": [
+      "A_Flight_Hover_Start_A"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.833,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FastMove_Start",
+     "fromClips": [
+      "A_Flight_FastMove_Start_A"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FastMove_Stop",
+     "fromClips": [
+      "S_Air_Dash_Stop"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.866,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_D",
+     "fromClips": [
+      "A_Flight_Dodge_C_D"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_L",
+     "fromClips": [
+      "A_Flight_Dodge_C_L"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_R",
+     "fromClips": [
+      "A_Flight_Dodge_C_R"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_U",
+     "fromClips": [
+      "A_Flight_Dodge_C_U"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "None",
+     "fromClips": [],
+     "to": "Flight",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Flight",
+     "fromClips": [
+      "A_Flight_HoverMove_Additive"
+     ],
+     "to": "None",
+     "dur": 0.25,
+     "exitTime": 0.917,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  "StarGuardian": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    },
+    {
+     "name": "SuperHeroLanding",
+     "type": "Trigger"
+    },
+    {
+     "name": "TimelineActive",
+     "type": "Trigger"
+    },
+    {
+     "name": "AnimationSpeed",
+     "type": "Float"
+    },
+    {
+     "name": "RootMotion",
+     "type": "Trigger"
+    },
+    {
+     "name": "CameraTurn",
+     "type": "Float"
+    },
+    {
+     "name": "CameraUp",
+     "type": "Float"
+    },
+    {
+     "name": "AirDamage",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "GrabOneHand",
+    "GrabTwoHand",
+    "Fly",
+    "Additive"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Intro",
+     "fullPath": "Base Layer.Intro",
+     "clips": [
+      "GLTF_created_0_C003_Emote_FlyIn"
+     ],
+     "loop": false,
+     "speed": 0.5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack1A",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack1A",
+     "clips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3A",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack3A",
+     "clips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack5",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack5",
+     "clips": [
+      "GLTF_created_0_C003_AirUpAttack"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack3",
+     "clips": [
+      "GLTF_created_0_C003_AirDownSpike"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AIrDamageBackFlip",
+     "fullPath": "Base Layer.Locomotion.Damage.AIrDamageBackFlip",
+     "clips": [
+      "AIrDamageBackFlip"
+     ],
+     "loop": false,
+     "speed": 0.699999988079071,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Fly",
+     "fullPath": "Base Layer.Locomotion.Fly.Fly",
+     "clips": [
+      "A_Flight_HoverMove_A_L_Add",
+      "A_Flight_HoverMove_A_R_Add",
+      "A_Flight_HoverMove_C_D_Add",
+      "A_Flight_HoverMove_A",
+      "A_Flight_HoverMove_C_U_Add",
+      "A_Flight_HoverMove_A_F_Add",
+      "A_FM_C_Lean_U",
+      "A_FM_C_Lean_D",
+      "A_Flight_FastMove_C",
+      "A_FM_C_Lean_L",
+      "A_FM_C_Lean_R",
+      "A_Flight_HoverMove_A_B_Add"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SuperHeroLanding",
+     "fullPath": "Base Layer.Locomotion.Fly.SuperHeroLanding",
+     "clips": [
+      "A_SuperheroLanding_A"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Hover",
+     "fullPath": "Base Layer.Locomotion.Fly.Hover",
+     "clips": [
+      "A_Flight_Hover_Start_A"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FastMove_Start",
+     "fullPath": "Base Layer.Locomotion.Fly.FastMove_Start",
+     "clips": [
+      "A_Flight_FastMove_Start_A"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FastMove_Stop",
+     "fullPath": "Base Layer.Locomotion.Fly.FastMove_Stop",
+     "clips": [
+      "S_Air_Dash_Stop"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_D",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_D",
+     "clips": [
+      "A_Flight_Dodge_C_D"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_L",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_L",
+     "clips": [
+      "A_Flight_Dodge_C_L"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_R",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_R",
+     "clips": [
+      "A_Flight_Dodge_C_R"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_U",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_U",
+     "clips": [
+      "A_Flight_Dodge_C_U"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "BeamStart",
+     "fullPath": "Base Layer.AbilitiyLaser.BeamStart",
+     "clips": [
+      "GLTF_created_0|C003_Laser_AirStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "BeamLoop",
+     "fullPath": "Base Layer.AbilitiyLaser.BeamLoop",
+     "clips": [
+      "GLTF_created_0|C003_Laser_Air Loop"
+     ],
+     "loop": true,
+     "speed": 0.5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "BeamStop",
+     "fullPath": "Base Layer.AbilitiyLaser.BeamStop",
+     "clips": [
+      "GLTF_created_0|C003_Laser_AirEnd"
+     ],
+     "loop": false,
+     "speed": -1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Fly",
+     "layerIndex": 4,
+     "state": "None",
+     "fullPath": "Fly.None",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Fly",
+     "layerIndex": 4,
+     "state": "Flight",
+     "fullPath": "Fly.Flight",
+     "clips": [
+      "A_Flight_HoverMove_Additive"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "Intro",
+     "fromClips": [
+      "GLTF_created_0_C003_Emote_FlyIn"
+     ],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.906,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack1A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Attack1A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack3A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Attack3A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack5",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack3",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AIrDamageBackFlip",
+     "fromClips": [
+      "AIrDamageBackFlip"
+     ],
+     "to": "Hover",
+     "dur": 0.25,
+     "exitTime": 1,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "AIrDamageBackFlip",
+     "fromClips": [
+      "AIrDamageBackFlip"
+     ],
+     "to": "#30011",
+     "dur": 0.25,
+     "exitTime": 1,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Fly",
+     "fromClips": [
+      "A_Flight_HoverMove_A_L_Add",
+      "A_Flight_HoverMove_A_R_Add",
+      "A_Flight_HoverMove_C_D_Add",
+      "A_Flight_HoverMove_A",
+      "A_Flight_HoverMove_C_U_Add",
+      "A_Flight_HoverMove_A_F_Add",
+      "A_FM_C_Lean_U",
+      "A_FM_C_Lean_D",
+      "A_Flight_FastMove_C",
+      "A_FM_C_Lean_L",
+      "A_FM_C_Lean_R",
+      "A_Flight_HoverMove_A_B_Add"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SuperHeroLanding",
+     "fromClips": [
+      "A_SuperheroLanding_A"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Hover",
+     "fromClips": [
+      "A_Flight_Hover_Start_A"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.833,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FastMove_Start",
+     "fromClips": [
+      "A_Flight_FastMove_Start_A"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FastMove_Stop",
+     "fromClips": [
+      "S_Air_Dash_Stop"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.866,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_D",
+     "fromClips": [
+      "A_Flight_Dodge_C_D"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_L",
+     "fromClips": [
+      "A_Flight_Dodge_C_L"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_R",
+     "fromClips": [
+      "A_Flight_Dodge_C_R"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_U",
+     "fromClips": [
+      "A_Flight_Dodge_C_U"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "BeamStart",
+     "fromClips": [
+      "GLTF_created_0|C003_Laser_AirStart"
+     ],
+     "to": "BeamLoop",
+     "dur": 0.25,
+     "exitTime": 0.583,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "BeamLoop",
+     "fromClips": [
+      "GLTF_created_0|C003_Laser_Air Loop"
+     ],
+     "to": "BeamStop",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Ability",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "BeamStop",
+     "fromClips": [
+      "GLTF_created_0|C003_Laser_AirEnd"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.25,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "BeamStop",
+     "fromClips": [
+      "GLTF_created_0|C003_Laser_AirEnd"
+     ],
+     "to": "#30019",
+     "dur": 0.25,
+     "exitTime": 0.25,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "None",
+     "fromClips": [],
+     "to": "Flight",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Flight",
+     "fromClips": [
+      "A_Flight_HoverMove_Additive"
+     ],
+     "to": "None",
+     "dur": 0.25,
+     "exitTime": 0.917,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  "GreenMonster": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "Fly"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "StandDodge_Right",
+     "fullPath": "Base Layer.Locomotion.Combat.StandDodge_Right",
+     "clips": [
+      "SK_1035_1035001_103571_Devouring_Start"
+     ],
+     "loop": false,
+     "speed": -1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "StandDodge_Left",
+     "fullPath": "Base Layer.Locomotion.Combat.StandDodge_Left",
+     "clips": [
+      "SK_1035_1035001_103571_Devouring_Start"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.AirDamage",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage2",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.AirDamage2",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Fly",
+     "fullPath": "Base Layer.Locomotion.Fly.Fly",
+     "clips": [
+      "A_Flight_HoverMove_A_L_Add",
+      "A_Flight_HoverMove_A_R_Add",
+      "A_Flight_HoverMove_C_D_Add",
+      "A_Flight_HoverMove_A",
+      "A_Flight_HoverMove_C_U_Add",
+      "A_Flight_HoverMove_A_F_Add",
+      "A_FM_C_Lean_U",
+      "A_FM_C_Lean_D",
+      "A_Flight_FastMove_C",
+      "A_Flight_HoverMove_A_B_Add"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SuperHeroLanding",
+     "fullPath": "Base Layer.Locomotion.Fly.SuperHeroLanding",
+     "clips": [
+      "A_SuperheroLanding_A"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Hover",
+     "fullPath": "Base Layer.Locomotion.Fly.Hover",
+     "clips": [
+      "A_Flight_Hover_Start_A"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FastMove_Start",
+     "fullPath": "Base Layer.Locomotion.Fly.FastMove_Start",
+     "clips": [
+      "A_Flight_FastMove_Start_A"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FastMove_Stop",
+     "fullPath": "Base Layer.Locomotion.Fly.FastMove_Stop",
+     "clips": [
+      "S_Air_Dash_Stop"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_D",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_D",
+     "clips": [
+      "A_Flight_Dodge_C_D"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_L",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_L",
+     "clips": [
+      "A_Flight_Dodge_C_L"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_R",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_R",
+     "clips": [
+      "A_Flight_Dodge_C_R"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_U",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_U",
+     "clips": [
+      "A_Flight_Dodge_C_U"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Fly",
+     "layerIndex": 2,
+     "state": "None",
+     "fullPath": "Fly.None",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Fly",
+     "layerIndex": 2,
+     "state": "Flight",
+     "fullPath": "Fly.Flight",
+     "clips": [
+      "A_Flight_HoverMove_A"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "StandDodge_Right",
+     "fromClips": [
+      "SK_1035_1035001_103571_Devouring_Start"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.625,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "StandDodge_Left",
+     "fromClips": [
+      "SK_1035_1035001_103571_Devouring_Start"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.625,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage2",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "AirDamage",
+     "dur": 0.25,
+     "exitTime": 0.935,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SuperHeroLanding",
+     "fromClips": [
+      "A_SuperheroLanding_A"
+     ],
+     "to": "#30015",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Hover",
+     "fromClips": [
+      "A_Flight_Hover_Start_A"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.833,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FastMove_Start",
+     "fromClips": [
+      "A_Flight_FastMove_Start_A"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FastMove_Stop",
+     "fromClips": [
+      "S_Air_Dash_Stop"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.866,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_D",
+     "fromClips": [
+      "A_Flight_Dodge_C_D"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_L",
+     "fromClips": [
+      "A_Flight_Dodge_C_L"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_R",
+     "fromClips": [
+      "A_Flight_Dodge_C_R"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_U",
+     "fromClips": [
+      "A_Flight_Dodge_C_U"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "None",
+     "fromClips": [],
+     "to": "Flight",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Flight",
+     "fromClips": [
+      "A_Flight_HoverMove_A"
+     ],
+     "to": "None",
+     "dur": 0.25,
+     "exitTime": 0.917,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  },
+  "Thugs": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "Fly"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "StandDodge_Left",
+     "fullPath": "Base Layer.Locomotion.Combat.StandDodge_Left",
+     "clips": [
+      "TwinDaggers_Dodge_L_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "StandDodge_Right",
+     "fullPath": "Base Layer.Locomotion.Combat.StandDodge_Right",
+     "clips": [
+      "TwinDaggers_Dodge_R_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "KnockBack",
+     "fullPath": "Base Layer.Locomotion.Damage.KnockBack",
+     "clips": [
+      "Damage_Air_Screw"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.AirDamage",
+     "clips": [
+      "Damage_Front_High_KnockDown - Modified - Modified"
+     ],
+     "loop": false,
+     "speed": 0.6000000238418579,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage2",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.AirDamage2",
+     "clips": [
+      "Damage_Front_Flying_ver_A - Modified"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Fly",
+     "fullPath": "Base Layer.Locomotion.Fly.Fly",
+     "clips": [
+      "A_Flight_HoverMove_A_L_Add",
+      "A_Flight_HoverMove_A_R_Add",
+      "A_Flight_HoverMove_C_D_Add",
+      "A_Flight_HoverMove_A",
+      "A_Flight_HoverMove_C_U_Add",
+      "A_Flight_HoverMove_A_F_Add",
+      "A_FM_C_Lean_U",
+      "A_FM_C_Lean_D",
+      "A_Flight_FastMove_C",
+      "A_Flight_HoverMove_A_B_Add"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SuperHeroLanding",
+     "fullPath": "Base Layer.Locomotion.Fly.SuperHeroLanding",
+     "clips": [
+      "A_SuperheroLanding_A"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Hover",
+     "fullPath": "Base Layer.Locomotion.Fly.Hover",
+     "clips": [
+      "A_Flight_Hover_Start_A"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FastMove_Start",
+     "fullPath": "Base Layer.Locomotion.Fly.FastMove_Start",
+     "clips": [
+      "A_Flight_FastMove_Start_A"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FastMove_Stop",
+     "fullPath": "Base Layer.Locomotion.Fly.FastMove_Stop",
+     "clips": [
+      "S_Air_Dash_Stop"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_D",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_D",
+     "clips": [
+      "A_Flight_Dodge_C_D"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_L",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_L",
+     "clips": [
+      "A_Flight_Dodge_C_L"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_R",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_R",
+     "clips": [
+      "A_Flight_Dodge_C_R"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge_U",
+     "fullPath": "Base Layer.Locomotion.Fly.FlyDodge.Dodge_U",
+     "clips": [
+      "A_Flight_Dodge_C_U"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Fly",
+     "layerIndex": 2,
+     "state": "None",
+     "fullPath": "Fly.None",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Fly",
+     "layerIndex": 2,
+     "state": "Flight",
+     "fullPath": "Fly.Flight",
+     "clips": [
+      "A_Flight_HoverMove_A"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "StandDodge_Left",
+     "fromClips": [
+      "TwinDaggers_Dodge_L_Root"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.766,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "StandDodge_Right",
+     "fromClips": [
+      "TwinDaggers_Dodge_R_Root"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "KnockBack",
+     "fromClips": [
+      "Damage_Air_Screw"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.805,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage",
+     "fromClips": [
+      "Damage_Front_High_KnockDown - Modified - Modified"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage2",
+     "fromClips": [
+      "Damage_Front_Flying_ver_A - Modified"
+     ],
+     "to": "AirDamage",
+     "dur": 0.25,
+     "exitTime": 0.935,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SuperHeroLanding",
+     "fromClips": [
+      "A_SuperheroLanding_A"
+     ],
+     "to": "#30015",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Hover",
+     "fromClips": [
+      "A_Flight_Hover_Start_A"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.833,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FastMove_Start",
+     "fromClips": [
+      "A_Flight_FastMove_Start_A"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FastMove_Stop",
+     "fromClips": [
+      "S_Air_Dash_Stop"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.866,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_D",
+     "fromClips": [
+      "A_Flight_Dodge_C_D"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_L",
+     "fromClips": [
+      "A_Flight_Dodge_C_L"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_R",
+     "fromClips": [
+      "A_Flight_Dodge_C_R"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge_U",
+     "fromClips": [
+      "A_Flight_Dodge_C_U"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.864,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "None",
+     "fromClips": [],
+     "to": "Flight",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Flight",
+     "fromClips": [
+      "A_Flight_HoverMove_A"
+     ],
+     "to": "None",
+     "dur": 0.25,
+     "exitTime": 0.917,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "endClips": [
+  "A_Flight_HoverMove_A",
+  "A_Flight_HoverMove_Additive",
+  "A_Flight_Hover_Start_A"
+ ],
+ "label": "RECREATION",
+ "source": "AnimatorController state\u2192clip\u2192transition bindings (unity-asset-reader), same build 1.1.0 (10)",
+ "summary": {
+  "WebCrawler": {
+   "states": 24,
+   "edges": 31,
+   "clips": [
+    "A_Spider_FlyPose_Straight",
+    "A_Spider_Jump_v2_Fly",
+    "A_Spider_Jump_v2_Fly 1",
+    "A_Spider_Swing_Fly_01_Locomotion",
+    "A_Spider_Swing_Fly_02_Locomotion",
+    "A_Spider_Swing_Fly_03_Locomotion",
+    "A_Spider_Swing_Fly_04_Locomotion",
+    "AirLaunch",
+    "Air_ToDive",
+    "Armature|superhero-animation13",
+    "Armature|superhero-animation18-reaction-sliding-under",
+    "Damage_Air_Spin - Modified",
+    "Damage_Front_Flying_ver_A - Modified",
+    "Damage_Front_High_KnockDown - Modified - Modified",
+    "Fall_Zip",
+    "Fall_Zip_DiveReverse",
+    "Jmp_BackAir_Keep",
+    "Jmp_FrontAir_A_Keep",
+    "JumpBooset",
+    "Take 001",
+    "Wall_Climb_Enter",
+    "Water_Idle",
+    "Water_Swim_Fwd",
+    "Water_Swim_Fwd_Lean_Lf",
+    "Water_Swim_Fwd_Lean_Rt"
+   ]
+  },
+  "Quick": {
+   "states": 16,
+   "edges": 18,
+   "clips": [
+    "A_FM_C_Lean_D",
+    "A_FM_C_Lean_U",
+    "A_Flight_Dodge_C_D",
+    "A_Flight_Dodge_C_L",
+    "A_Flight_Dodge_C_R",
+    "A_Flight_Dodge_C_U",
+    "A_Flight_FastMove_C",
+    "A_Flight_FastMove_Start_A",
+    "A_Flight_HoverMove_A",
+    "A_Flight_HoverMove_A_B_Add",
+    "A_Flight_HoverMove_A_F_Add",
+    "A_Flight_HoverMove_A_L_Add",
+    "A_Flight_HoverMove_A_R_Add",
+    "A_Flight_HoverMove_Additive",
+    "A_Flight_HoverMove_C_D_Add",
+    "A_Flight_HoverMove_C_U_Add",
+    "A_Flight_Hover_Start_A",
+    "A_SuperheroLanding_A",
+    "GLTF_created_0_C003_AirDownSpike",
+    "GLTF_created_0_C003_AirDownSpike 1",
+    "GLTF_created_0_C003_AirUpAttack",
+    "GLTF_created_0_C003_AirUpAttack 1",
+    "GLTF_created_0_C003_Emote_FlyIn",
+    "S_Air_Dash_Stop"
+   ]
+  },
+  "StarGuardian": {
+   "states": 20,
+   "edges": 24,
+   "clips": [
+    "AIrDamageBackFlip",
+    "A_FM_C_Lean_D",
+    "A_FM_C_Lean_L",
+    "A_FM_C_Lean_R",
+    "A_FM_C_Lean_U",
+    "A_Flight_Dodge_C_D",
+    "A_Flight_Dodge_C_L",
+    "A_Flight_Dodge_C_R",
+    "A_Flight_Dodge_C_U",
+    "A_Flight_FastMove_C",
+    "A_Flight_FastMove_Start_A",
+    "A_Flight_HoverMove_A",
+    "A_Flight_HoverMove_A_B_Add",
+    "A_Flight_HoverMove_A_F_Add",
+    "A_Flight_HoverMove_A_L_Add",
+    "A_Flight_HoverMove_A_R_Add",
+    "A_Flight_HoverMove_Additive",
+    "A_Flight_HoverMove_C_D_Add",
+    "A_Flight_HoverMove_C_U_Add",
+    "A_Flight_Hover_Start_A",
+    "A_SuperheroLanding_A",
+    "GLTF_created_0_C003_AirDownSpike",
+    "GLTF_created_0_C003_AirDownSpike 1",
+    "GLTF_created_0_C003_AirUpAttack",
+    "GLTF_created_0_C003_AirUpAttack 1",
+    "GLTF_created_0_C003_Emote_FlyIn",
+    "GLTF_created_0|C003_Laser_Air Loop",
+    "GLTF_created_0|C003_Laser_AirEnd",
+    "GLTF_created_0|C003_Laser_AirStart",
+    "S_Air_Dash_Stop"
+   ]
+  },
+  "GreenMonster": {
+   "states": 15,
+   "edges": 14,
+   "clips": [
+    "A_FM_C_Lean_D",
+    "A_FM_C_Lean_U",
+    "A_Flight_Dodge_C_D",
+    "A_Flight_Dodge_C_L",
+    "A_Flight_Dodge_C_R",
+    "A_Flight_Dodge_C_U",
+    "A_Flight_FastMove_C",
+    "A_Flight_FastMove_Start_A",
+    "A_Flight_HoverMove_A",
+    "A_Flight_HoverMove_A_B_Add",
+    "A_Flight_HoverMove_A_F_Add",
+    "A_Flight_HoverMove_A_L_Add",
+    "A_Flight_HoverMove_A_R_Add",
+    "A_Flight_HoverMove_C_D_Add",
+    "A_Flight_HoverMove_C_U_Add",
+    "A_Flight_Hover_Start_A",
+    "A_SuperheroLanding_A",
+    "SK_1035_1035001_103571_Devouring_Start",
+    "SK_1035_1035001_LieDownStart",
+    "S_Air_Dash_Stop"
+   ]
+  },
+  "Thugs": {
+   "states": 16,
+   "edges": 15,
+   "clips": [
+    "A_FM_C_Lean_D",
+    "A_FM_C_Lean_U",
+    "A_Flight_Dodge_C_D",
+    "A_Flight_Dodge_C_L",
+    "A_Flight_Dodge_C_R",
+    "A_Flight_Dodge_C_U",
+    "A_Flight_FastMove_C",
+    "A_Flight_FastMove_Start_A",
+    "A_Flight_HoverMove_A",
+    "A_Flight_HoverMove_A_B_Add",
+    "A_Flight_HoverMove_A_F_Add",
+    "A_Flight_HoverMove_A_L_Add",
+    "A_Flight_HoverMove_A_R_Add",
+    "A_Flight_HoverMove_C_D_Add",
+    "A_Flight_HoverMove_C_U_Add",
+    "A_Flight_Hover_Start_A",
+    "A_SuperheroLanding_A",
+    "Damage_Air_Screw",
+    "Damage_Front_Flying_ver_A - Modified",
+    "Damage_Front_High_KnockDown - Modified - Modified",
+    "S_Air_Dash_Stop",
+    "TwinDaggers_Dodge_L_Root",
+    "TwinDaggers_Dodge_R_Root"
+   ]
+  }
+ }
+}

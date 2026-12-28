@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heroes: Rise of Champions — Model &amp; Animation Viewer</title>
+<style>
+:root{--bg:#0f1420;--panel:#161d2e;--line:#263252;--txt:#dfe6f3;--dim:#8a97b0;--acc:#6ea8ff;--hero:#f6c177;--npc:#7ee0a3;--pose:#c792ea;--lib:#5b6b8c;--prop:#56b6c2;--cam:#ff6b6b;--rec:#ff8c42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:600}header .sub{color:var(--dim);font-size:12px}header .tag{margin-left:auto;color:var(--dim);font-size:11px;font-family:ui-monospace,monospace}
+main{flex:1;display:grid;grid-template-columns:minmax(280px,320px) 1fr minmax(300px,360px);min-height:0}
+@media (max-width:1000px){main{grid-template-columns:1fr;grid-template-rows:auto auto auto;overflow:auto;height:auto}body{height:auto}}
+.col{overflow:auto;border-right:1px solid var(--line);background:var(--panel)}#right{border-right:0;border-left:1px solid var(--line)}
+.section{padding:10px 12px;border-bottom:1px solid var(--line)}.section h2{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:600}
+select,input[type=text],button{font:inherit;color:var(--txt);background:#0d1322;border:1px solid #2a3858;border-radius:6px;padding:4px 8px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button.on{background:#1f2a44;border-color:var(--acc);color:#fff}
+select{width:100%;margin-bottom:6px}input[type=text]{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}.chips button{padding:2px 8px;font-size:11.5px}
+.list{list-style:none;margin:0;padding:0;max-height:100%;overflow:auto}.list li{display:flex;align-items:center;gap:6px;padding:4px 8px;border-bottom:1px solid #1b2438;cursor:pointer;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.list li:hover{background:#1a2438}.list li.sel{background:#1f2a44}.list li.dim{opacity:.45}.list li .n{overflow:hidden;text-overflow:ellipsis;flex:1}.list li .d{color:var(--dim);font-variant-numeric:tabular-nums;font-size:11px}
+.badge{display:inline-block;font-size:10px;line-height:14px;padding:0 5px;border-radius:4px;border:1px solid currentColor;font-weight:600;letter-spacing:.02em;vertical-align:middle}
+.badge.rm{color:var(--hero)}.badge.const{color:#9ad0ff}.badge.nrm{color:#6b7a99}.badge.recreation{color:var(--rec);background:#2a1a0d;font-weight:700}
+.cls{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.hero{background:var(--hero)}.npc{background:var(--npc)}.pose{background:var(--pose)}.library{background:var(--lib)}.prop{background:var(--prop)}.cam{background:var(--cam)}
+#stage{position:relative;background:#0b0f18;display:flex;flex-direction:column;min-height:0}#viewport{flex:1;min-height:0;position:relative}#viewport canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;left:10px;top:8px;color:#dfe6f3;font:12px ui-monospace,monospace;pointer-events:none;background:rgba(10,14,24,.65);padding:4px 8px;border-radius:6px;white-space:pre}
+#recreation-banner{display:none;position:absolute;left:0;right:0;top:0;background:var(--rec);color:#1a1206;font-weight:700;text-align:center;padding:6px}
+#controls{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+#timeline{flex:1;min-width:160px}#tlabel{font-variant-numeric:tabular-nums;color:var(--dim);font-size:12px;min-width:120px;text-align:center}
+#left .list{max-height:calc(100vh - 420px)}#right dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12px}#right dt{color:var(--dim)}#right dd{margin:0;word-break:break-word}#right dd code{font-size:11px;color:#ffd479}
+.warn{padding:8px 12px;background:#3a1a1a;color:#ffb3b3;border-bottom:1px solid var(--line);display:none}
+.hint{color:var(--dim);font-size:11.5px;margin:4px 0}
+.recnote{color:var(--rec);font-size:11.5px}
+a{color:var(--acc)}nav a{margin-right:10px}
+.small{font-size:11px;color:var(--dim)}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+</head><body>
+<header>
+  <h1>Heroes: Rise of Champions — Model &amp; Animation Viewer</h1>
+  <span class="sub">Unity 6000.3.14f1 · IL2CPP · APK 1.1.0 (10) · extracted with unity-asset-reader (npm)</span>
+  <nav><a href="swing.html">Swing</a><a href="fly.html">Fly</a><a href="combat.html">Combat</a></nav>
+  <span class="tag" id="buildtag">…</span>
+</header>
+<div class="warn" id="warn"></div>
+<main>
+  <aside class="col" id="left">
+    <div class="section"><h2>Model browser</h2>
+      <select id="champion" title="Champion"></select>
+      <select id="skin" title="Skin / outfit"></select>
+      <div class="hint" id="modelinfo"></div>
+    </div>
+    <div class="section"><h2>Clip catalog <span class="small" id="clipcount"></span></h2>
+      <input type="text" id="search" placeholder="search clip…" autocomplete="off">
+      <div class="chips" id="clsfilter"></div>
+      <div class="chips" id="famfilter"></div>
+      <label class="small"><input type="checkbox" id="onlychampion" checked> clips in this champion's GLB</label>
+      <ul class="list" id="cliplist"></ul>
+    </div>
+  </aside>
+  <section id="stage">
+    <div id="viewport"><div id="recreation-banner">RECREATION — not extracted game footage</div><div id="hud">loading…</div></div>
+    <div id="controls">
+      <button id="play" class="on">⏸ Pause</button>
+      <input type="range" id="timeline" min="0" max="1" step="0.001" value="0">
+      <span id="tlabel">0.00 / 0.00 s</span>
+      <label>speed <select id="speed"><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></label>
+      <label><input type="checkbox" id="loop" checked> loop</label>
+      <button id="front">Front</button><button id="side">Side</button><button id="persp" class="on">Persp</button>
+      <label class="small"><input type="checkbox" id="grid" checked> ground</label>
+      <button id="root" title="Root ordering: FK = hips on skeleton (in place); authored = hips follow the clip's RootT/RootQ relative to the first frame (Stage 4). COM<-RootT ordering was evaluated and rejected (idle feet -10..-44 mm vs hips<-RootT -7 mm).">Root: FK</button>
+      <label class="small"><input type="checkbox" id="follow" checked> follow cam</label>
+      <label class="small" title="Two-bone foot IK toward the clip's IK goals. Enabled per clip only where the Stage-4 retest showed the goals measurably better than FK (goalRMS < 15 mm and < 0.5·fkRMS)."><input type="checkbox" id="ik"> foot IK (evidence-gated)</label>
+    </div>
+  </section>
+  <aside class="col" id="right">
+    <div class="section"><h2>Clip</h2><dl id="clipinfo"></dl></div>
+    <div class="section"><h2>Root motion</h2><div id="rootbox"></div></div>
+    <div class="section"><h2>Controller binding</h2><div id="ctlbox" class="small"></div></div>
+    <div class="section"><h2>Notes</h2><div class="small" id="notes"></div></div>
+  </aside>
+</main>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/GLTFLoader.js";
+import { OrbitControls } from "three/addons/OrbitControls.js";
+const $ = (id) => document.getElementById(id);
+const fmt = (v, d = 2) => Number(v).toFixed(d);
+async function fetchJson(url, optional) { try { const r = await fetch(url); if (!r.ok) throw new Error(r.status + " " + url); return await r.json(); } catch (e) { if (!optional) $("warn").style.display = "block", $("warn").textContent = "Failed to load " + url + " — " + e.message; console.warn("fetch failed", url, e.message); return null; } }
+const DATA = await fetchJson("data.json");
+if (!DATA) throw new Error("data.json is required");
+const CLIPS = new Map(DATA.clips.map((c) => [c.name, c]));
+const MATS = new Map(DATA.materials.map((m) => [m.name, m]));
+$("buildtag").textContent = "build " + DATA.build + " · " + DATA.clips.length + " clips · " + DATA.champions.length + " champions";
+// ---- renderer
+const vp = $("viewport");
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+vp.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0f18);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.1)); const dl = new THREE.DirectionalLight(0xffffff, 1.7); dl.position.set(3, 6, 4); scene.add(dl); const dl2 = new THREE.DirectionalLight(0x88aaff, 0.6); dl2.position.set(-4, 3, -3); scene.add(dl2);
+const grid = new THREE.GridHelper(10, 20, 0x445566, 0x223344); scene.add(grid);
+const axes = new THREE.AxesHelper(0.5); axes.position.y = 0.001; scene.add(axes);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 300); const orbit = new OrbitControls(camera, renderer.domElement);
+function resize() { const w = vp.clientWidth, h = vp.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); } new ResizeObserver(resize).observe(vp); resize();
+let model = null, mixer = null, actions = new Map(), active = null, clips3 = [], root = null, playing = true, time = 0, duration = 1, speed = 1, box = new THREE.Box3(), view = "persp", rootMode = localStorage.getItem("hrc.root") || "com", curves = null, materials = {};
+const HUMAN_ORDER = ["Hips","LeftUpperLeg","RightUpperLeg","LeftLowerLeg","RightLowerLeg","LeftFoot","RightFoot","Spine","Chest","Neck","Head","LeftShoulder","RightShoulder","LeftUpperArm","RightUpperArm","LeftLowerArm","RightLowerArm","LeftHand","RightHand","LeftToes","RightToes","LeftEye","RightEye","Jaw"];
+let rig = null, curChampion = null, hsCal = 1, comNodes = [], toeNodes = [], toeVertList = [], soleVerts = [], groundY = 0, groundCut = 1e9;
+function evalKeys(keys, t) { if (!keys || !keys.length) return null; if (t <= keys[0][0]) return keys[0][1]; for (let i = 0; i < keys.length - 1; i++) { const a = keys[i], b = keys[i + 1]; if (t >= a[0] && t <= b[0]) return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } return keys[keys.length - 1][1]; }
+function ikAt(name, t, p) { if (!curves || !curves[name]) return null; const r = curves[name].root; const g = (k) => { const v = evalKeys(r[p + "." + k], t); return v === null || v === undefined ? null : v; }; return { x: g("x"), y: g("y"), z: g("z"), w: g("w") }; }
+function rootAt(name, t) { if (!curves || !curves[name]) return null; const r = curves[name].root; const g = (k) => evalKeys(r[k], t); const x = g("RootT.x"), y = g("RootT.y"), z = g("RootT.z"); if (x === null && y === null && z === null) return null; return { x: -(x || 0), y: y || 0, z: z || 0, has: !!(r["RootT.x"] || r["RootT.y"] || r["RootT.z"]) }; }
+function buildRig() { rig = null; comNodes = []; toeNodes = []; if (!curChampion) return; const av = (DATA.avatars || []).find((a) => a.name === curChampion.avatar); if (!av) return;
+  const norm = (n) => n.replace(/[^A-Za-z0-9]/g, ""); const byName = new Map(av.human.map((h) => [h.humanName, norm(h.boneName)])); const nodes = new Map(); model.traverse((o) => { if (o.isBone) nodes.set(norm(o.name), o); });
+  let wsum = 0; comNodes = HUMAN_ORDER.map((hn, i) => { const bn = byName.get(hn); const o = bn && nodes.get(bn); const w = o ? (av.humanMass[i] || 0) : 0; wsum += w; return { o, w, hn }; }).filter((x) => x.o);
+  comNodes.forEach((x) => x.w /= wsum); hsCal = (DATA.rootCalibration && DATA.rootCalibration[curChampion.id] || {}).hs ?? av.humanScale;
+  toeNodes = [...nodes.entries()].filter(([n]) => /Toe/i.test(n)).map(([, o]) => o);
+  soleVerts = []; const toeSet = new Set(toeNodes);
+  model.traverse((o) => { if (!o.isSkinnedMesh) return; const sk = o.skeleton, j = o.geometry.getAttribute("skinIndex") || o.geometry.getAttribute("JOINTS_0"), w = o.geometry.getAttribute("skinWeight") || o.geometry.getAttribute("WEIGHTS_0"); if (!j || !w) return; const toeIdx = [], sole = []; for (let i = 0; i < sk.bones.length; i++) if (toeSet.has(sk.bones[i])) toeIdx.push(i);
+    for (let v = 0; v < j.count; v++) { const k = j.getComponent(v, 0); if (toeIdx.includes(k) && w.getComponent(v, 0) > 0.5) toeVertList.push({ mesh: o, v });  } });
+  if (!toeVertList.length) model.traverse((o) => { if (o.isSkinnedMesh) { const c = o.geometry.getAttribute("position").count; for (let v = 0; v < c; v++) if (o.geometry.getAttribute("position").getY(v) < -0.6 * o.geometry.boundingBox.min.y) toeVertList.push({ mesh: o, v }); } });
+  groundY = fkGround(); grid.position.y = groundY; axes.position.y = groundY + 0.001; rig = { avatar: av, hs: hsCal, comBones: comNodes.length, toeBones: toeNodes.length, groundY, toeVerts: toeVertList.length }; }
+const _tv = new THREE.Vector3();
+function skinnedMinY(list) { let m = 1e9; let seen = null; for (const { mesh, v } of list) { if (seen !== mesh) { mesh.skeleton.update(); seen = mesh; } mesh.getVertexPosition(v, _tv); _tv.applyMatrix4(mesh.matrixWorld); if (_tv.y < m) m = _tv.y; } return m; }
+function fkGround() { model.position.set(0, 0, 0); model.updateMatrixWorld(true); return skinnedMinY(toeVertList); }
+function comOf() { const p = new THREE.Vector3(); const tmp = new THREE.Vector3(); model.position.set(0, 0, 0); model.updateMatrixWorld(true); for (const x of comNodes) { x.o.getWorldPosition(tmp); p.addScaledVector(tmp, x.w); } return p; }
+// Root ordering (Stage 4, evidence-based): the hips/body follow RootT relative to the clip's first frame
+// (keep first-frame Y: FK height at t=0 defines the ground; strip starting X/Z). Unity's "body position" sits
+// within ~1-2 cm of the hips on this rig (measured: FK hips above ground 0.975 vs RootT.y*hs 0.987 for idle_ground;
+// MM_Land 0.861 vs 0.860), so hips<-RootT is exact for the body and drifts planted feet far less than COM<-RootT.
+function setView(v) { view = v; if (!model) return; const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3()); const dist = Math.max(size.x, size.y, size.z) * 2.3;
+  if (v === "front") camera.position.set(c.x, c.y, c.z + dist); else if (v === "side") camera.position.set(c.x + dist, c.y, c.z); else camera.position.set(c.x + dist * .7, c.y + dist * .5, c.z + dist * .7); orbit.target.copy(c); orbit.update(); }
+for (const v of ["front", "side", "persp"]) $(v).onclick = () => { for (const u of ["front", "side", "persp"]) $(u).classList.toggle("on", u === v); setView(v); };
+$("grid").onchange = (e) => { grid.visible = axes.visible = e.target.checked; };
+const texCache = new Map(); const loader = new THREE.TextureLoader();
+function tex(file, srgb) { const k = file + (srgb ? ":s" : ""); if (!texCache.has(k)) { const t = loader.load(file); t.flipY = false; if (srgb) t.colorSpace = THREE.SRGBColorSpace; else t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; texCache.set(k, t); } return texCache.get(k); }
+function applyMaterials(skinName) {
+  if (!model) return; const ch = DATA.champions.find((c) => c.id === $("champion").value); if (!ch) return;
+  const skin = ch.skinList.find((s) => s.name === skinName) || ch.skinList[0];
+  const matFor = (meshName) => { const m = skin.meshes.find((x) => x.mesh === meshName); return m && m.materials[0]; };
+  model.traverse((o) => { if (!o.isMesh) return; const mn = matFor(o.name) || matFor(o.name.split("_")[0]); o.material = makeMaterial(mn && MATS.get(mn), o.name); });
+}
+function makeMaterial(md, name) {
+  const key = (md ? md.name : "neutral") + ":" + name; if (materials[key]) return materials[key];
+  const tint = md && md.colors && (md.colors._Color || md.colors._BaseColor);
+  const base = tint ? new THREE.Color(tint.r, tint.g, tint.b) : new THREE.Color(0xb8c0cc);
+  const p = { color: base, roughness: 0.75, metalness: 0.0, side: THREE.DoubleSide }; if (md && md.tex._MainTex && md.tex._MainTex.file) { p.map = tex(md.tex._MainTex.file, true); p.color = new THREE.Color(1, 1, 1); }
+  if (md && md.tex._Normal && md.tex._Normal.file) { p.normalMap = tex(md.tex._Normal.file, false); }
+  if (md && md.tex._Emission && md.tex._Emission.file) { const e = md.colors._EmissionColor || { r: 1, g: 1, b: 1 }; p.emissive = new THREE.Color(Math.min(1, e.r), Math.min(1, e.g), Math.min(1, e.b)); p.emissiveMap = tex(md.tex._Emission.file, true); p.emissiveIntensity = 0.6; }
+  if (md && md.colors && md.colors._EmissionColor && !md.tex._Emission && (md.colors._EmissionColor.r + md.colors._EmissionColor.g + md.colors._EmissionColor.b) > 0.05 && md.tex._MainTex && md.tex._MainTex.file) { const e = md.colors._EmissionColor; p.emissive = new THREE.Color(Math.min(1, e.r), Math.min(1, e.g), Math.min(1, e.b)); p.emissiveMap = p.map; p.emissiveIntensity = 0.15; }
+  if (md && md.colors && md.colors._MatCapColor) { p.roughness = 0.55; p.metalness = Math.min(0.6, Math.abs(md.colors._MatCapColor.r || 0)); }
+  materials[key] = new THREE.MeshStandardMaterial(p); return materials[key];
+}
+function comDisplacement(t) { if (!rig || !comNodes.length) return null; const r = rootAt(active.getClip().name, t); if (!r || !r.has) return null; const r0 = rootAt(active.getClip().name, 0); if (!r0 || !r0.has) return null; return new THREE.Vector3((r.x - r0.x) * hsCal, (r.y - r0.y) * hsCal, (r.z - r0.z) * hsCal); }
+// ---- Evidence-gated foot IK (Stage 4): two-bone (UpperLeg->LowerLeg) solve to the clip's IK goals,
+// relative to the first frame. Enabled per clip only when the retest shows goalRMS < 15 mm and goalRMS < 0.5*fkRMS
+// (work/root_validation.json -> DATA.rootValidation); otherwise the pass stays disabled and the numbers are shown.
+let ikOn = false; /* two-bone IK ships disabled: Stage-4 retest showed it worse than FK (see DATA.rootValidation) */ const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
+function ikEvidence(clipName) { const v = DATA.rootValidation || {}; for (const ch of Object.values(v.champions || {})) { const r = ch.clips && ch.clips[clipName]; if (r && r.fkRMS_mm != null) return r; } return null; }
+function ikAllowed(clipName) { const e = ikEvidence(clipName); return !!(e && e.goalRMS_mm != null && e.goalRMS_mm < 15 && e.goalRMS_mm < 0.5 * e.fkRMS_mm); }
+function ikAnkleTarget(clipName, t, side, ankle0) { const g = ikAt(clipName, t, side + "FootT"), g0 = ikAt(clipName, 0, side + "FootT"); const r = rootAt(clipName, t), r0 = rootAt(clipName, 0); if (!g || !g0 || g.y === null || g0.y === null || !r || !r0) return null; return ankle0.clone().add(new THREE.Vector3(-((g.x + r.x) - (g0.x + r0.x)) * hsCal, ((g.y + r.y) - (g0.y + r0.y)) * hsCal, ((g.z + r.z) - (g0.z + r0.z)) * hsCal)); }
+const _boneBy = (hn) => { const x = comNodes.find((c) => c.hn === hn); return x ? x.o : null; };
+function applyFootIK() { if (!ikOn || !active || !rig) return; const name = active.getClip().name; if (!ikAllowed(name) || !curves || !curves[name]) return; const t = active.time % (duration || 1); model.updateMatrixWorld(true); const modelInv = model.matrixWorld.clone().invert();
+  const wp = (o) => o.getWorldPosition(new THREE.Vector3()).applyMatrix4(modelInv), wq = (o) => o.getWorldQuaternion(new THREE.Quaternion());
+  for (const side of ["Left", "Right"]) { const up = _boneBy(side + "UpperLeg"), lo = _boneBy(side + "LowerLeg"), ft = _boneBy(side + "Foot"); if (!up || !lo || !ft) continue;
+    const key = name + ":" + side; const H = wp(up), K = wp(lo), A = wp(ft); const L1 = H.distanceTo(K), L2 = K.distanceTo(A); if (!ikRef[key]) ikRef[key] = { ankle0: A.clone() }; const ref = ikRef[key];
+    const target = ikAnkleTarget(name, t, side, ref.ankle0); if (!target) continue; const d = target.clone().sub(H); const dist = Math.min(Math.max(d.length(), Math.abs(L1 - L2) + 1e-3), L1 + L2 - 1e-3); d.normalize();
+    const pole = K.clone().sub(H).projectOnPlane(d); if (pole.lengthSq() < 1e-8) pole.set(0, 0, 1).projectOnPlane(d); pole.normalize();
+    const cosA = (L1 * L1 + dist * dist - L2 * L2) / (2 * L1 * dist); const alpha = Math.acos(Math.max(-1, Math.min(1, cosA)));
+    const n = d.clone().cross(pole).normalize(); const newThigh = d.clone().applyAxisAngle(n, alpha); const curThigh = K.clone().sub(H).normalize(); const q = new THREE.Quaternion().setFromUnitVectors(curThigh, newThigh);
+    const footWorldQ = wq(ft); // keep the foot's FK world orientation
+    up.parent.getWorldQuaternion(_q1); up.quaternion.copy(_q2.copy(_q1).invert().multiply(q.clone().multiply(wq(up)))); up.updateMatrixWorld(true);
+    const K2 = wp(lo), curShin = A.clone().sub(K2).normalize(), newShin = target.clone().sub(K2).normalize(); const q2 = new THREE.Quaternion().setFromUnitVectors(curShin, newShin);
+    lo.parent.getWorldQuaternion(_q1); lo.quaternion.copy(_q2.copy(_q1).invert().multiply(q2.clone().multiply(wq(lo)))); lo.updateMatrixWorld(true);
+    ft.parent.getWorldQuaternion(_q1); ft.quaternion.copy(_q2.copy(_q1).invert().multiply(footWorldQ)); ft.updateMatrixWorld(true); } }
+const ikRef = {};
+let com0 = new THREE.Vector3();
+function applyRoot() { if (rootMode !== "com" || !active) { model.position.set(0, 0, 0); return; } const t = active.time % (duration || 1); const d = comDisplacement(t); if (d) model.position.copy(d); else model.position.set(0, 0, 0); }
+function setRootMode(m) { rootMode = m; localStorage.setItem("hrc.root", m); $("root").textContent = m === "com" ? "Root: authored" : "Root: FK (in place)"; $("root").classList.toggle("on", m === "com"); if (active) { com0 = comOf(); applyRoot(); } updateHud(); }
+$("ik").checked = ikOn; $("ik").onchange = (e) => { ikOn = e.target.checked; localStorage.setItem("hrc.ik", ikOn ? "1" : "0"); for (const k of Object.keys(ikRef)) delete ikRef[k]; };
+$("root").onclick = () => setRootMode(rootMode === "com" ? "fk" : "com");
+function toeSeries(clipName, samples, hs, useIk) { const clip = clips3.find((c) => c.name === clipName); if (!clip || !toeVertList.length) return null;
+  const save = { active, playing, duration, hsCal, ikOn }; hsCal = hs; if (useIk !== undefined) ikOn = useIk;
+  mixer.stopAllAction(); const a = mixer.clipAction(clip); a.reset().play(); a.setLoop(THREE.LoopOnce, 1); a.timeScale = 1; active = a; duration = clip.duration; playing = false;
+  for (const k of Object.keys(ikRef)) delete ikRef[k]; a.time = 0; mixer.update(1e-4); model.position.set(0, 0, 0); model.updateMatrixWorld(true); com0 = comOf(); applyRoot(); applyFootIK(); model.updateMatrixWorld(true); const g0 = skinnedMinY(toeVertList); const out = [];
+  for (let i = 0; i <= samples; i++) { const t = clip.duration * i / samples; a.time = t; mixer.update(1e-4); model.position.set(0, 0, 0); model.updateMatrixWorld(true); applyRoot(); applyFootIK(); model.updateMatrixWorld(true); const minY = skinnedMinY(toeVertList); out.push({ t, toeMin: minY, toeRel: minY - g0, d: model.position.toArray(), rootY: (rootAt(clipName, t) || {}).y }); }
+  a.stop(); active = save.active; duration = save.duration; playing = save.playing; hsCal = save.hsCal; ikOn = save.ikOn; for (const k of Object.keys(ikRef)) delete ikRef[k];
+  if (active) { active.reset().play(); active.setLoop($("loop").checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity); active.timeScale = playing ? speed : 0; mixer.setTime(time); } applyRoot(); applyFootIK(); return out; }
+const rank = (name, ch) => (name === ch.id || name === ch.controller || name === ch.prefabRoot) ? 0 : (name.startsWith(ch.controller || "~") || name.startsWith(ch.id) ? 1 : 2);
+async function loadChampion(id) {
+  const ch = DATA.champions.find((c) => c.id === id); if (!ch) return; $("hud").textContent = "loading " + ch.glb + " …";
+  curves = await fetchJson(`assets/curves/${id}.json`, true);
+  const g = await new GLTFLoader().loadAsync(ch.glb); if (model) scene.remove(model);
+  model = g.scene; scene.add(model); clips3 = g.animations; mixer = new THREE.AnimationMixer(model); actions = new Map();
+  box.setFromObject(model); model.userData.box = box.clone();
+  root = model.children.find((c) => c.name === ch.exportGO) || model.children[0]; curChampion = ch;
+  const ordered = [...ch.skinList].sort((a, b) => rank(a.name, ch) - rank(b.name, ch)); ch.skinList = ordered;
+  $("skin").innerHTML = ""; for (const s of ch.skinList) { const o = document.createElement("option"); o.value = s.name; o.textContent = s.name + " (" + s.materials.join(", ") + ")"; $("skin").appendChild(o); }
+  applyMaterials($("skin").value);
+  $("modelinfo").textContent = `${ch.id} · avatar ${ch.avatar} (human scale ${fmt(ch.avatarScale, 4)}) · ${ch.animations} animations · joints ${ch.joints.join("+")} · ${(ch.bytes / 1e6).toFixed(2)} MB · validator ${ch.validatorErrors} errors / ${ch.validatorWarnings} warnings · sha256 ${ch.sha256.slice(0, 12)}… · controller ${ch.controller}`;
+  setView(view); buildRig(); setRootMode(rootMode); renderList();
+  const pickIdle = () => { const names = clips3.map((c) => c.name); let best = null; for (const x of CLIPS.values()) if (names.includes(x.name) && /idle/i.test(x.name) && x.loopTime && (!best || x.duration > best.duration)) best = x; return best ? best.name : names.find((n) => CLIPS.get(n) && CLIPS.get(n).loopTime) || names[0]; };
+  const first = pickIdle(); if (first) playClip(first); $("hud").textContent = ch.id + " ready";
+}
+function playClip(name) {
+  const clip = clips3.find((c) => c.name === name); if (!clip || !mixer) return; for (const k of Object.keys(ikRef)) delete ikRef[k];
+  if (active) active.stop(); mixer.stopAllAction();
+  active = mixer.clipAction(clip); active.setLoop($("loop").checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity); active.clampWhenFinished = true; active.reset().play(); time = 0; duration = clip.duration; speed = parseFloat($("speed").value); active.timeScale = speed;
+  $("timeline").max = duration; com0 = rig ? comOf() : new THREE.Vector3(); applyRoot(); renderInfo(name); renderList(); updateHud();
+}
+$("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "⏸ Pause" : "▶ Play"; $("play").classList.toggle("on", playing); };
+$("timeline").oninput = (e) => { time = parseFloat(e.target.value); if (mixer) { mixer.setTime(time); active.timeScale = 0; applyRoot(); } playing = false; $("play").textContent = "▶ Play"; $("play").classList.remove("on"); updateHud(); };
+$("speed").onchange = (e) => { speed = parseFloat(e.target.value); if (active) active.timeScale = speed; };
+$("loop").onchange = (e) => { if (active) active.setLoop(e.target.checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity); };
+$("champion").onchange = (e) => loadChampion(e.target.value); $("skin").onchange = (e) => applyMaterials(e.target.value);
+function updateHud() { $("tlabel").textContent = fmt(time) + " / " + fmt(duration) + " s"; $("timeline").value = time; if (active) $("hud").textContent = `${$("champion").value} / ${$("skin").value}\n${active.getClip().name}  t=${fmt(time)}s / ${fmt(duration)}s  ${$("loop").checked ? "loop" : "once"}  ×${speed}\nroot: ${rootMode === "fk" ? "FK (hips on skeleton)" : "hips<-RootT (authored, first-frame relative)"}`; }
+let last = performance.now();
+function animate(now) { requestAnimationFrame(animate); const dt = Math.min((now - last) / 1000, 0.1); last = now; if (mixer && active && playing) { mixer.update(dt); time = active.time % (duration || 1); $("timeline").value = time; $("tlabel").textContent = fmt(time) + " / " + fmt(duration) + " s"; } if (model) { applyRoot(); applyFootIK(); if ($("follow").checked && model.position.lengthSq() > 0) { orbit.target.copy(model.userData.box.getCenter(new THREE.Vector3())).add(model.position); } else if (model.userData.box) orbit.target.copy(model.userData.box.getCenter(new THREE.Vector3())); } renderer.render(scene, camera); }
+requestAnimationFrame(animate);
+// ---- catalog UI
+const CLASS = { hero: "hero", npc: "npc", pose: "pose", library: "library", "prop/ui": "prop", camera: "cam" };
+let clsFilter = new Set(), famFilter = new Set();
+function chip(box, key, label, color) { const b = document.createElement("button"); b.textContent = label; b.dataset.k = key; if (color) b.style.color = color; b.onclick = () => { const set = box === "cls" ? clsFilter : famFilter; if (set.has(key)) set.delete(key); else set.add(key); b.classList.toggle("on", set.has(key)); renderList(); }; $(box === "cls" ? "clsfilter" : "famfilter").appendChild(b); }
+{ const counts = {}; for (const c of DATA.clips) counts[c["class"]] = (counts[c["class"]] || 0) + 1; for (const k of ["hero", "npc", "pose", "library", "prop/ui", "camera"]) chip("cls", k, `${k} (${counts[k] || 0})`, `var(--${CLASS[k]})`);
+  const fams = {}; for (const c of DATA.clips) fams[c.family] = (fams[c.family] || 0) + 1; for (const [k, v] of Object.entries(fams).sort((a, b) => b[1] - a[1])) chip("fam", k, `${k} (${v})`); }
+$("search").oninput = () => renderList(); $("onlychampion").onchange = () => renderList();
+function renderList() {
+  const q = $("search").value.trim().toLowerCase(); const ch = DATA.champions.find((c) => c.id === $("champion").value); const inGlb = new Set(clips3.map((c) => c.name));
+  const rows = DATA.clips.filter((c) => { if (clsFilter.size && !clsFilter.has(c["class"])) return false; if (famFilter.size && !famFilter.has(c.family)) return false; if (q && !c.name.toLowerCase().includes(q) && !(c.states || []).some((s) => s.toLowerCase().includes(q))) return false; return true; });
+  const list = $("cliplist"); list.innerHTML = ""; let n = 0;
+  for (const c of rows) { const isIn = inGlb.has(c.name); if ($("onlychampion").checked && !isIn) continue; const li = document.createElement("li"); li.dataset.name = c.name; li.className = (active && active.getClip().name === c.name ? "sel " : "") + (isIn ? "" : "dim");
+    li.innerHTML = `<span class="cls ${CLASS[c["class"]] || "library"}"></span><span class="n" title="${c.name}">${c.name}</span>${c.recreation ? '<span class="badge recreation">RECREATION</span>' : ""}<span class="badge ${c.rootMotion === "authored" ? "rm" : c.rootMotion === "constant" ? "const" : "nrm"}">${c.rootMotion === "authored" ? "RM" : c.rootMotion === "constant" ? "RM·const" : "in-place"}</span><span class="d">${fmt(c.duration, 2)}s</span>`;
+    li.onclick = () => { if (isIn) playClip(c.name); else renderInfo(c.name); renderList(); }; list.appendChild(li); n++; }
+  $("clipcount").textContent = `${n} shown / ${DATA.clips.length}`; $("clipcount").title = "RM = authored RootT/RootQ; RM·const = RootT constant; in-place = no root curve";
+}
+function renderInfo(name) {
+  const c = CLIPS.get(name); const dl = $("clipinfo"); if (!c) { dl.innerHTML = "<dt>clip</dt><dd>not found</dd>"; return; }
+  const ik = c.ikGoals ? Object.keys(c.ikGoals).length : 0;
+  dl.innerHTML = `<dt>name</dt><dd>${c.name}</dd><dt>class</dt><dd><span class="cls ${CLASS[c["class"]]}" style="display:inline-block"></span> ${c["class"]} · ${c.family}</dd><dt>duration</dt><dd>${fmt(c.duration, 3)} s @ ${c.sampleRate} fps${c.loopTime ? " · loop" : ""}</dd><dt>played by</dt><dd>${c.playedBy.length ? c.playedBy.join(", ") : "<span class='small'>not in a hero GLB</span>"}</dd><dt>events</dt><dd>${c.events.length ? c.events.map((e) => `${fmt(e.time)}s ${e.fn}${e.data ? "(" + e.data + ")" : ""}`).join("; ") : "—"}</dd><dt>IK goals</dt><dd>${ik ? ik + " goal curves, " + c.ikKeyTimesTotal + " key-times (not applied; evidence-gated)" : "none"}</dd><dt>sha</dt><dd><code>${c.id}</code> (${c.file})</dd>`;
+  $("rootbox").innerHTML = `<dl><dt><span class="badge ${c.rootMotion === "authored" ? "rm" : c.rootMotion === "constant" ? "const" : "nrm"}">${c.rootMotion === "authored" ? "RM authored" : c.rootMotion === "constant" ? "RM constant" : "in-place"}</span></dt><dd>${c.rootNote}</dd><dt>rootCurve</dt><dd><code>${c.rootCurve ? c.rootCurve.join(", ") : "—"}</code></dd><dt>rootSource</dt><dd class="small">${c.rootSource}</dd><dt>RootT first → last</dt><dd class="small">${c.rootT_first ? `x ${c.rootT_first.x} y ${c.rootT_first.y} z ${c.rootT_first.z} → x ${c.rootT_last.x} y ${c.rootT_last.y} z ${c.rootT_last.z}` : "—"}</dd><dt>averageSpeed</dt><dd class="small">${c.avgSpeed ? `x ${fmt(c.avgSpeed.x, 3)} y ${fmt(c.avgSpeed.y, 3)} z ${fmt(c.avgSpeed.z, 3)} m/s` : "—"}</dd></dl>`;
+  const ctlBox = $("ctlbox"); const ctr = DATA.controllers.filter((x) => c.controllers.includes(x.name)); const states = (ctr.flatMap((x) => x.states.filter((s) => s.clips.includes(c.name)))).slice(0, 12);
+  ctlBox.innerHTML = (c.controllers.length ? `controllers: <b>${c.controllers.join(", ")}</b><br>layers: ${c.layers.join(", ")} (${c.layerKinds.join(", ")})<br>states (${c.stateCount}): ${states.map((s) => `<code>${s.layer.split(".").pop()}/${s.name.split(".").slice(-2).join("/")}</code>`).join(" ")}<br>${states.slice(0, 2).map((s) => "→ " + s.transitions.slice(0, 3).map((t) => `${t.to.split(".").pop()} [${t.conditions.map((q) => q.mode + " " + q.param + (q.threshold ? "=" + q.threshold : "")).join(", ")}]`).join("; ")).join("<br>")}` : "no controller references this clip");
+  const ev = ikEvidence(c.name); const ikLine = ev ? `<div class="small">Foot IK retest (this clip): FK RMS ${ev.fkRMS_mm} mm vs IK-goal RMS ${ev.goalRMS_mm} mm over ${ev.plantedFrames} planted frames → two-bone IK pass <b>disabled</b> (ships off: the implemented pass measured worse than FK on planted clips, e.g. idle_ground IK −6…+27 mm vs FK −4…+4 mm). Evidence-gated per clip.</div>` : `<div class="small">Foot IK: not retested for this clip → disabled.</div>`;
+  $("notes").innerHTML = ikLine + (c.recreation ? `<div class="recnote"><b>RECREATION</b>: ${c.rootNote_recreation || ""}</div>` : "") + `<div class="small">Extraction: ${DATA.pipeline}. RootT/RootQ live in the muscle clip (body space); the GLB holds bone rotations only — the hips displacement (hs·ΔRootT, first-frame relative, hs = Avatar humanScale) is applied in the viewer.</div>`;
+}
+// ---- boot
+for (const c of DATA.champions) { const o = document.createElement("option"); o.value = c.id; o.textContent = `${c.id} (${c.animations} clips, ${c.skinList.length} skins)`; $("champion").appendChild(o); }
+loadChampion($("champion").value).then(() => { window.__ready = true; window.__api = { DATA, playClip, setView, get time() { return time; }, get model() { return model; }, mixer: () => mixer, setPlaying: (p) => { playing = p; }, scrub: (t) => { time = t; mixer.setTime(t); active.timeScale = 0; applyRoot(); applyFootIK(); updateHud(); }, ik: { allowed: (n) => ikAllowed(n), evidence: (n) => ikEvidence(n), on: (v) => { ikOn = v; $("ik").checked = v; }, ref: () => ikRef }, setRootMode, rig: () => rig, toeSeries, comOf, rootAt: (n, t) => rootAt(n, t), modelPos: () => model.position.toArray(), hs: () => hsCal, nodes: () => { const o = []; model.traverse((x) => { if (x.isBone) o.push(x.name); }); return o; },
+  footProbe: (clipName, t) => { const clip = clips3.find((c) => c.name === clipName); if (!clip) return null; mixer.stopAllAction(); const a = mixer.clipAction(clip); a.reset().play(); a.timeScale = 0; a.time = t; mixer.update(1e-4); com0 = comOf(); model.position.set(0,0,0); model.updateMatrixWorld(true); const wp = (o) => { const v = new THREE.Vector3(); o.getWorldPosition(v); return [v.x, v.y, v.z]; }; const by = (hn) => comNodes.find((x) => x.hn === hn); const g = skinnedMinY(toeVertList); const out = { t, ground: g, hips: wp(by("Hips").o), lfoot: wp(by("LeftFoot").o), rfoot: wp(by("RightFoot").o), ltoes: by("LeftToes") ? wp(by("LeftToes").o) : null, rtoes: by("RightToes") ? wp(by("RightToes").o) : null, com: [com0.x, com0.y, com0.z], rootT: rootAt(clipName, t), rootQ: ikAt(clipName, t, "RootQ"), lgoal: ikAt(clipName, t, "LeftFootT"), rgoal: ikAt(clipName, t, "RightFootT") }; a.stop(); if (active) { active.reset().play(); active.setLoop($("loop").checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity); active.timeScale = playing ? speed : 0; mixer.setTime(time); } applyRoot(); return out; },
+  probe: (clipName, t) => { const clip = clips3.find((c) => c.name === clipName); if (!clip) return null; mixer.stopAllAction(); const a = mixer.clipAction(clip); a.reset().play(); a.timeScale = 0; a.time = t; mixer.update(1e-4); com0 = comOf(); const saveMode = rootMode; rootMode = "fk"; model.position.set(0,0,0); model.updateMatrixWorld(true); const wp = (o) => { const v = new THREE.Vector3(); o.getWorldPosition(v); return [v.x, v.y, v.z]; }; const hips = comNodes[0] && comNodes[0].o; const out = { t, hips: hips ? wp(hips).map((v) => +v.toFixed(4)) : null, toeMin: skinnedMinY(toeVertList), com: [com0.x, com0.y, com0.z].map((v) => +v.toFixed(4)), rootT: rootAt(clipName, t) }; a.stop(); if (active) { active.reset().play(); active.setLoop($("loop").checked ? THREE.LoopRepeat : THREE.LoopOnce, Infinity); active.timeScale = playing ? speed : 0; mixer.setTime(time); } rootMode = saveMode; applyRoot(); return out; } }; }).catch((e) => { $("hud").textContent = "error: " + e.message; console.error(e); });
+</script></body></html>

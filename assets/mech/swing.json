@@ -1,0 +1,8947 @@
+{
+ "controllers": {
+  "WebCrawler": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "CanMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AngleDeltaRad",
+     "type": "Float"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "Swim",
+     "type": "Trigger"
+    },
+    {
+     "name": "Diving",
+     "type": "Trigger"
+    },
+    {
+     "name": "AnimationSpeed",
+     "type": "Float"
+    },
+    {
+     "name": "Swing",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingState",
+     "type": "Trigger"
+    },
+    {
+     "name": "MirrorSwing",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingStateIndex",
+     "type": "Bool"
+    },
+    {
+     "name": "Fall",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingValue",
+     "type": "Float"
+    },
+    {
+     "name": "WallRuning",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallRunState",
+     "type": "Trigger"
+    },
+    {
+     "name": "Velocity",
+     "type": "Float"
+    },
+    {
+     "name": "VerticalVelocity",
+     "type": "Float"
+    },
+    {
+     "name": "WebZiping",
+     "type": "Trigger"
+    },
+    {
+     "name": "WebZipTargetReached",
+     "type": "Trigger"
+    },
+    {
+     "name": "ZipMoveID",
+     "type": "Bool"
+    },
+    {
+     "name": "JumpBoost",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpBoosting",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "WebZipAttack",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingID",
+     "type": "Bool"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "AirAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "GuardHit",
+     "type": "Trigger"
+    },
+    {
+     "name": "RootMotion",
+     "type": "Trigger"
+    },
+    {
+     "name": "ZipLand",
+     "type": "Trigger"
+    },
+    {
+     "name": "InWater",
+     "type": "Trigger"
+    },
+    {
+     "name": "InWaterDive",
+     "type": "Trigger"
+    },
+    {
+     "name": "ReverseFall",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallRunJump",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallRunJumpBack",
+     "type": "Trigger"
+    },
+    {
+     "name": "EdgeDive",
+     "type": "Trigger"
+    },
+    {
+     "name": "FallReverse",
+     "type": "Trigger"
+    },
+    {
+     "name": "AirZip",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallCrawlSpeed",
+     "type": "Float"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "GrabOneHand",
+    "GrabTwoHand",
+    "Additive"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dive",
+     "fullPath": "Base Layer.Locomotion.Grounded.InWater.Dive",
+     "clips": [
+      "jump_a_end_01_rm"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Land",
+     "fullPath": "Base Layer.Locomotion.Jump.Land",
+     "clips": [
+      "Land_Base_Wait_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jumping",
+     "fullPath": "Base Layer.Locomotion.Jump.Jumping",
+     "clips": [
+      "Jump_Front"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Wall_LLand",
+     "fullPath": "Base Layer.Locomotion.Jump.Wall_LLand",
+     "clips": [
+      "Land"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "RunLand",
+     "fullPath": "Base Layer.Locomotion.Jump.RunLand",
+     "clips": [
+      "Land_Roll_Move_Root"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_FrontAir_A_Keep",
+     "fullPath": "Base Layer.Locomotion.Jump.Jmp_FrontAir_A_Keep",
+     "clips": [
+      "Jmp_FrontAir_A_Keep"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "JumpBoost",
+     "fullPath": "Base Layer.Locomotion.Jump.JumpBoost",
+     "clips": [
+      "JumpBooset"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FallLoop",
+     "fullPath": "Base Layer.Locomotion.Jump.DiveFall.FallLoop",
+     "clips": [
+      "Armature|superhero-animation8.1",
+      "fallinfRight - Modified",
+      "fallinfLeft- Modified"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "DiveReverse",
+     "fullPath": "Base Layer.Locomotion.Jump.DiveFall.DiveReverse",
+     "clips": [
+      "DiveReverse"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FreeFall",
+     "fullPath": "Base Layer.Locomotion.Jump.DiveFall.FreeFall",
+     "clips": [
+      "Armature|superhero-animation7"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FreefallKite",
+     "fullPath": "Base Layer.Locomotion.Jump.DiveFall.FreefallKite",
+     "clips": [
+      "Freefall"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "EdgeDive",
+     "fullPath": "Base Layer.Locomotion.Jump.DiveFall.EdgeDive",
+     "clips": [
+      "EdgeDive"
+     ],
+     "loop": false,
+     "speed": 0.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Fall",
+     "fullPath": "Base Layer.Locomotion.Jump.DiveFall.Fall",
+     "clips": [
+      "Jmp_Base_B_Keep - Modified",
+      "Jmp_Base_B_Keep_Left - Modified",
+      "Jmp_Base_B_Keep_Right - Modified"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "CornerJump",
+     "fullPath": "Base Layer.Locomotion.Jump.DiveFall.CornerJump",
+     "clips": [
+      "CornerJump"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Air_ToDive",
+     "fullPath": "Base Layer.Locomotion.Swimming.Diving.Air_ToDive",
+     "clips": [
+      "Air_ToDive"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dive_Dn_ToWaterIdle",
+     "fullPath": "Base Layer.Locomotion.Swimming.Diving.Dive_Dn_ToWaterIdle",
+     "clips": [
+      "Dive_Dn_ToWaterIdle"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing",
+     "clips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing1",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing1",
+     "clips": [
+      "Armature|superhero-animation10"
+     ],
+     "loop": false,
+     "speed": 0.3499999940395355,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing2",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing2",
+     "clips": [
+      "Armature|superhero-animation12"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing3",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing3",
+     "clips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing4",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing4",
+     "clips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing 5",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing 5",
+     "clips": [
+      "NewSwing4_Fix"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing6",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing6",
+     "clips": [
+      "Swing3"
+     ],
+     "loop": false,
+     "speed": 1.2999999523162842,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing 7",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing 7",
+     "clips": [
+      "Swing6"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing8",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing8",
+     "clips": [
+      "Swing7"
+     ],
+     "loop": false,
+     "speed": 1.2000000476837158,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing9",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing9",
+     "clips": [
+      "Swing8"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing11R",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing11R",
+     "clips": [
+      "Swing8FallReverse"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Swing10Rout",
+     "fullPath": "Base Layer.Locomotion.Swing.Swing10Rout",
+     "clips": [
+      "Swing9"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingChill",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingChill",
+     "clips": [
+      "SwingChill"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "ChillTrick",
+     "fullPath": "Base Layer.Locomotion.Swing.ChillTrick",
+     "clips": [
+      "ChillTrick"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd0",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd0",
+     "clips": [
+      "SwingEnd1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd1",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd1",
+     "clips": [
+      "A_Spider_Swing_Fly_03_Locomotion"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd3",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd3",
+     "clips": [
+      "Armature|superhero-animation1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd4",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd4",
+     "clips": [
+      "A_Spider_Swing_Fly_01_Locomotion"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd5",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd5",
+     "clips": [
+      "A_Spider_Swing_Fly_02_Locomotion"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd6",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd6",
+     "clips": [
+      "Armature|superhero-animation6"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd2",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd2",
+     "clips": [
+      "A_Spider_Swing_Fly_04_Locomotion"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd15",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd15",
+     "clips": [
+      "JumpAfterSwing"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd16",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd16",
+     "clips": [
+      "s20_Armature|s20_Armature"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Spm_Whirlwind",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.Spm_Whirlwind",
+     "clips": [
+      "Spm_Whirlwind"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Spm_WindMill",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.Spm_WindMill",
+     "clips": [
+      "Spm_WindMill"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd7",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd7",
+     "clips": [
+      "SwingEnd7"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd12",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd12",
+     "clips": [
+      "SwingEnd8"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd8",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd8",
+     "clips": [
+      "SwingEnd9"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd10R",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd10R",
+     "clips": [
+      "SwingEnd10"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd11R",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd11R",
+     "clips": [
+      "SwingEnd11"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd9R",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd9R",
+     "clips": [
+      "SwingEnd13"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd13R",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd13R",
+     "clips": [
+      "SwingEnd14"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SwingEnd14",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.SwingEnd14",
+     "clips": [
+      "SwingFail3"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "TrickLeft",
+     "fullPath": "Base Layer.Locomotion.Swing.SwingExit.TrickLeft",
+     "clips": [
+      "TrickLeft"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_BackAir",
+     "fullPath": "Base Layer.Locomotion.WallRun.Jmp_BackAir",
+     "clips": [
+      "Jmp_BackAir_Keep"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_left",
+     "fullPath": "Base Layer.Locomotion.WallRun.Jmp_left",
+     "clips": [
+      "RightWall"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_right",
+     "fullPath": "Base Layer.Locomotion.WallRun.Jmp_right",
+     "clips": [
+      "SwingFail3 2"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_Web_Hold",
+     "fullPath": "Base Layer.Locomotion.WallRun.Jmp_Web_Hold",
+     "clips": [
+      "Armature|superhero-BuildingUp"
+     ],
+     "loop": false,
+     "speed": 1.100000023841858,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_Up",
+     "fullPath": "Base Layer.Locomotion.WallRun.Jmp_Up",
+     "clips": [
+      "A_Spider_Jump_v2_Fly"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "WallCrawl",
+     "fullPath": "Base Layer.Locomotion.WallRun.WallCrawl",
+     "clips": [
+      "WallCrawlIdle",
+      "WallCrawl"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jmp_Up_Crawl",
+     "fullPath": "Base Layer.Locomotion.WallRun.Jmp_Up_Crawl",
+     "clips": [
+      "A_Spider_Jump_v2_Fly 1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "WallRun",
+     "fullPath": "Base Layer.Locomotion.WallRun.WallRun",
+     "clips": [
+      "A_Spider@Wall_Jump_Hold_L_Idle",
+      "Wall_Vertical_Dash_Loop - Modified",
+      "Wall_Run_Lf_InPlace",
+      "Wall_Run_Rt_InPlace",
+      "Esc_Slide_Loop - Modified",
+      "Esc_Slide_Loop - Modified - DL",
+      "Esc_Slide_Loop - Modified - DR",
+      "Wall_Vertical_Dash_Loop - UR - Modified - Modified",
+      "Wall_Vertical_Dash_Loop - UL - Modified - Modified"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Air_Back",
+     "fullPath": "Base Layer.Locomotion.WallRun.Air_Back",
+     "clips": [
+      "Wall_Climb_Enter"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Ziping",
+     "fullPath": "Base Layer.Locomotion.Zip.Ziping",
+     "clips": [
+      "Zip"
+     ],
+     "loop": false,
+     "speed": 1.7999999523162842,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "ZipPoseLoop",
+     "fullPath": "Base Layer.Locomotion.Zip.ZipPoseLoop",
+     "clips": [
+      "ZipMove1"
+     ],
+     "loop": false,
+     "speed": 0.5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "ZipLand",
+     "fullPath": "Base Layer.Locomotion.Zip.ZipLand",
+     "clips": [
+      "ZipLand- Modified"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "ZipPoseLoop 1",
+     "fullPath": "Base Layer.Locomotion.Zip.ZipPoseLoop 1",
+     "clips": [
+      "ZipMove2"
+     ],
+     "loop": false,
+     "speed": 0.5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "A_Spider_VerticalSwirl",
+     "fullPath": "Base Layer.Locomotion.Zip.A_Spider_VerticalSwirl",
+     "clips": [
+      "A_Spider_VerticalSwirl"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "A_Spider_FlyPose_Straight",
+     "fullPath": "Base Layer.Locomotion.Zip.A_Spider_FlyPose_Straight",
+     "clips": [
+      "A_Spider_FlyPose_Straight"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "ZipPoint",
+     "fullPath": "Base Layer.Locomotion.Zip.ZipPoint",
+     "clips": [
+      "ZipPoint_C"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirZip",
+     "fullPath": "Base Layer.Locomotion.Zip.AirZip",
+     "clips": [
+      "Fall_Zip"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirZip_FallReverse",
+     "fullPath": "Base Layer.Locomotion.Zip.AirZip_FallReverse",
+     "clips": [
+      "Fall_Zip_DiveReverse"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "A_Spider_VerticalSwirl 0",
+     "fullPath": "Base Layer.Locomotion.Zip.A_Spider_VerticalSwirl 0",
+     "clips": [
+      "A_Spider_VerticalSwirl"
+     ],
+     "loop": false,
+     "speed": 1.2999999523162842,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "A_Spider_VerticalSwirl 0 0",
+     "fullPath": "Base Layer.Locomotion.Zip.A_Spider_VerticalSwirl 0 0",
+     "clips": [
+      "A_Spider_VerticalSwirl 1"
+     ],
+     "loop": false,
+     "speed": 1.2999999523162842,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "WebZipAttack",
+     "fullPath": "Base Layer.Combat.WebZipAttack",
+     "clips": [
+      "WebZipAttack - Modified"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "WebZipAttack2",
+     "fullPath": "Base Layer.Combat.WebZipAttack2",
+     "clips": [
+      "Armature|superhero-animation11"
+     ],
+     "loop": false,
+     "speed": 1.2000000476837158,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Wall_B",
+     "fullPath": "Base Layer.Damage.Damage_Wall_B",
+     "clips": [
+      "Damage_WallBound"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "DetectFromBack",
+     "fullPath": "Base Layer.Reaction.DetectFromBack",
+     "clips": [
+      "M_jump"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "Dive",
+     "fromClips": [
+      "jump_a_end_01_rm"
+     ],
+     "to": "InWater",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Land",
+     "fromClips": [
+      "Land_Base_Wait_Root"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.625,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jumping",
+     "fromClips": [
+      "Jump_Front"
+     ],
+     "to": "Land",
+     "dur": 0.1,
+     "exitTime": 0.944,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      },
+      {
+       "param": "Forward",
+       "mode": "Equals",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "Jumping",
+     "fromClips": [
+      "Jump_Front"
+     ],
+     "to": "RunLand",
+     "dur": 0.1,
+     "exitTime": 0.799,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      },
+      {
+       "param": "Forward",
+       "mode": "Less",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "Jumping",
+     "fromClips": [
+      "Jump_Front"
+     ],
+     "to": "FreeFall",
+     "dur": 0.25,
+     "exitTime": 0.6,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "JumpHeight",
+       "mode": "Equals",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Wall_LLand",
+     "fromClips": [
+      "Land"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 1,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "RunLand",
+     "fromClips": [
+      "Land_Roll_Move_Root"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.779,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_FrontAir_A_Keep",
+     "fromClips": [
+      "Jmp_FrontAir_A_Keep"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "JumpBoost",
+     "fromClips": [
+      "JumpBooset"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FallLoop",
+     "fromClips": [
+      "Armature|superhero-animation8.1",
+      "fallinfRight - Modified",
+      "fallinfLeft- Modified"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.1,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      },
+      {
+       "param": "InWater",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "DiveReverse",
+     "fromClips": [
+      "DiveReverse"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.9,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      },
+      {
+       "param": "InWater",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "FreeFall",
+     "fromClips": [
+      "Armature|superhero-animation7"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.1,
+     "exitTime": 0.469,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      },
+      {
+       "param": "InWater",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "FreeFall",
+     "fromClips": [
+      "Armature|superhero-animation7"
+     ],
+     "to": "FallLoop",
+     "dur": 0.025,
+     "exitTime": 0.329,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FreefallKite",
+     "fromClips": [
+      "Freefall"
+     ],
+     "to": "FreeFall",
+     "dur": 0.25,
+     "exitTime": 0.3,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FreefallKite",
+     "fromClips": [
+      "Freefall"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.938,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "EdgeDive",
+     "fromClips": [
+      "EdgeDive"
+     ],
+     "to": "FreefallKite",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Fall",
+     "fromClips": [
+      "Jmp_Base_B_Keep - Modified",
+      "Jmp_Base_B_Keep_Left - Modified",
+      "Jmp_Base_B_Keep_Right - Modified"
+     ],
+     "to": "FreeFall",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "JumpHeight",
+       "mode": "Equals",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "CornerJump",
+     "fromClips": [
+      "CornerJump"
+     ],
+     "to": "DiveReverse",
+     "dur": 0.25,
+     "exitTime": 0.918,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Air_ToDive",
+     "fromClips": [
+      "Air_ToDive"
+     ],
+     "to": "Dive_Dn_ToWaterIdle",
+     "dur": 0.25,
+     "exitTime": 0.722,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Air_ToDive",
+     "fromClips": [
+      "Air_ToDive"
+     ],
+     "to": "#30015",
+     "dur": 0.25,
+     "exitTime": 0.722,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Dive_Dn_ToWaterIdle",
+     "fromClips": [
+      "Dive_Dn_ToWaterIdle"
+     ],
+     "to": "Swiming",
+     "dur": 0.25,
+     "exitTime": 0.899,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dive_Dn_ToWaterIdle",
+     "fromClips": [
+      "Dive_Dn_ToWaterIdle"
+     ],
+     "to": "#30015",
+     "dur": 0.25,
+     "exitTime": 0.899,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd3",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 3
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd4",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 4
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd6",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 6
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd2",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 2
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing",
+     "fromClips": [
+      "SwingStart",
+      "70",
+      "Mid - Modified",
+      "100 - Modified",
+      "End - Modified"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd2",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 2
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd3",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 3
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd4",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 4
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd6",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 6
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing1",
+     "fromClips": [
+      "Armature|superhero-animation10"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.605,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 20
+      },
+      {
+       "param": "VerticalVelocity",
+       "mode": "Less",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing2",
+     "fromClips": [
+      "Armature|superhero-animation12"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 20
+      },
+      {
+       "param": "VerticalVelocity",
+       "mode": "Less",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd2",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 2
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd3",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 3
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd4",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 4
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd6",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 6
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing3",
+     "fromClips": [
+      "A_Spider_SwingFrontPose03_01",
+      "A_Spider_SwingFrontPose03_02",
+      "A_Spider_SwingFrontPose03_03",
+      "A_Spider_SwingFrontPose03_04",
+      "A_Spider_SwingFrontPose03_05",
+      "A_Spider_SwingFrontPose03_06"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 20
+      },
+      {
+       "param": "VerticalVelocity",
+       "mode": "Less",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd3",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 3
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd4",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 4
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd6",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 6
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd2",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 2
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing4",
+     "fromClips": [
+      "A_Spider_SwingFrontPose_01",
+      "A_Spider_SwingFrontPose_02",
+      "A_Spider_SwingFrontPose_03",
+      "A_Spider_SwingFrontPose_04",
+      "A_Spider_SwingFrontPose_05",
+      "A_Spider_SwingFrontPose_06"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 20
+      },
+      {
+       "param": "VerticalVelocity",
+       "mode": "Less",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd2",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 2
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd3",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 3
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd4",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 4
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd6",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 6
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 5",
+     "fromClips": [
+      "NewSwing4_Fix"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 20
+      },
+      {
+       "param": "VerticalVelocity",
+       "mode": "Less",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd2",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 2
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd3",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 3
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd4",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 4
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd6",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 6
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing6",
+     "fromClips": [
+      "Swing3"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.888,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 20
+      },
+      {
+       "param": "VerticalVelocity",
+       "mode": "Less",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd2",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 2
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd3",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 3
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd4",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 4
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd6",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 6
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing 7",
+     "fromClips": [
+      "Swing6"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.901,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 20
+      },
+      {
+       "param": "VerticalVelocity",
+       "mode": "Less",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd2",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 2
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd3",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 3
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd4",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 4
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd6",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 6
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing8",
+     "fromClips": [
+      "Swing7"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.91,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 20
+      },
+      {
+       "param": "VerticalVelocity",
+       "mode": "Less",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd2",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 2
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd3",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 3
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd4",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 4
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd6",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 6
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing9",
+     "fromClips": [
+      "Swing8"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.945,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing11R",
+     "fromClips": [
+      "Swing8FallReverse"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.937,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 20
+      },
+      {
+       "param": "VerticalVelocity",
+       "mode": "Less",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "from": "Swing11R",
+     "fromClips": [
+      "Swing8FallReverse"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.937,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 0
+      },
+      {
+       "param": "VerticalVelocity",
+       "mode": "Less",
+       "threshold": 20
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 20
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd1",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 1
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd2",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 2
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd3",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 3
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd4",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 4
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd5",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 5
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd6",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 6
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd7",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 7
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd8",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 8
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd9R",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 9
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd10R",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 10
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd11R",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 11
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd12",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 12
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd13R",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 13
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd14",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 14
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd15",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 15
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "SwingEnd16",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      },
+      {
+       "param": "SwingStateIndex",
+       "mode": "ExitTime",
+       "threshold": 16
+      },
+      {
+       "param": "Velocity",
+       "mode": "Less",
+       "threshold": 30
+      }
+     ]
+    },
+    {
+     "from": "Swing10Rout",
+     "fromClips": [
+      "Swing9"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.927,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Swing",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd0",
+     "fromClips": [
+      "SwingEnd1"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.559,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd0",
+     "fromClips": [
+      "SwingEnd1"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.559,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd1",
+     "fromClips": [
+      "A_Spider_Swing_Fly_03_Locomotion"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.554,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd1",
+     "fromClips": [
+      "A_Spider_Swing_Fly_03_Locomotion"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.797,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd3",
+     "fromClips": [
+      "Armature|superhero-animation1"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.522,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd3",
+     "fromClips": [
+      "Armature|superhero-animation1"
+     ],
+     "to": "FreeFall",
+     "dur": 0.25,
+     "exitTime": 0.803,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd4",
+     "fromClips": [
+      "A_Spider_Swing_Fly_01_Locomotion"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.503,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd4",
+     "fromClips": [
+      "A_Spider_Swing_Fly_01_Locomotion"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd5",
+     "fromClips": [
+      "A_Spider_Swing_Fly_02_Locomotion"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.826,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd5",
+     "fromClips": [
+      "A_Spider_Swing_Fly_02_Locomotion"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.826,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd6",
+     "fromClips": [
+      "Armature|superhero-animation6"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.745,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd6",
+     "fromClips": [
+      "Armature|superhero-animation6"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.745,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd2",
+     "fromClips": [
+      "A_Spider_Swing_Fly_04_Locomotion"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd2",
+     "fromClips": [
+      "A_Spider_Swing_Fly_04_Locomotion"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd15",
+     "fromClips": [
+      "JumpAfterSwing"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd15",
+     "fromClips": [
+      "JumpAfterSwing"
+     ],
+     "to": "FreefallKite",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd16",
+     "fromClips": [
+      "s20_Armature|s20_Armature"
+     ],
+     "to": "FallLoop",
+     "dur": 0.25,
+     "exitTime": 0.744,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd16",
+     "fromClips": [
+      "s20_Armature|s20_Armature"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.856,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd7",
+     "fromClips": [
+      "SwingEnd7"
+     ],
+     "to": "Fall",
+     "dur": 0.25,
+     "exitTime": 0.837,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd7",
+     "fromClips": [
+      "SwingEnd7"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.837,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd12",
+     "fromClips": [
+      "SwingEnd8"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd12",
+     "fromClips": [
+      "SwingEnd8"
+     ],
+     "to": "FreeFall",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd8",
+     "fromClips": [
+      "SwingEnd9"
+     ],
+     "to": "FallLoop",
+     "dur": 0.25,
+     "exitTime": 0.938,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd8",
+     "fromClips": [
+      "SwingEnd9"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.938,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd10R",
+     "fromClips": [
+      "SwingEnd10"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd10R",
+     "fromClips": [
+      "SwingEnd10"
+     ],
+     "to": "DiveReverse",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd11R",
+     "fromClips": [
+      "SwingEnd11"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.92,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd11R",
+     "fromClips": [
+      "SwingEnd11"
+     ],
+     "to": "DiveReverse",
+     "dur": 0.25,
+     "exitTime": 0.92,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd9R",
+     "fromClips": [
+      "SwingEnd13"
+     ],
+     "to": "DiveReverse",
+     "dur": 0.25,
+     "exitTime": 0.92,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "ReverseFall",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd9R",
+     "fromClips": [
+      "SwingEnd13"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.92,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd13R",
+     "fromClips": [
+      "SwingEnd14"
+     ],
+     "to": "DiveReverse",
+     "dur": 0.25,
+     "exitTime": 0.938,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd13R",
+     "fromClips": [
+      "SwingEnd14"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.938,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SwingEnd14",
+     "fromClips": [
+      "SwingFail3"
+     ],
+     "to": "FreeFall",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SwingEnd14",
+     "fromClips": [
+      "SwingFail3"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Jmp_BackAir",
+     "fromClips": [
+      "Jmp_BackAir_Keep"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.1,
+     "exitTime": 0.85,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Jmp_BackAir",
+     "fromClips": [
+      "Jmp_BackAir_Keep"
+     ],
+     "to": "SwingEnd0",
+     "dur": 0.25,
+     "exitTime": 0.357,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_left",
+     "fromClips": [
+      "RightWall"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.96,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_right",
+     "fromClips": [
+      "SwingFail3 2"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.938,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_Web_Hold",
+     "fromClips": [
+      "Armature|superhero-BuildingUp"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.967,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_Web_Hold",
+     "fromClips": [
+      "Armature|superhero-BuildingUp"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Jmp_Up",
+     "fromClips": [
+      "A_Spider_Jump_v2_Fly"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_Up",
+     "fromClips": [
+      "A_Spider_Jump_v2_Fly"
+     ],
+     "to": "Wall_LLand",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "WallCrawl",
+     "fromClips": [
+      "WallCrawlIdle",
+      "WallCrawl"
+     ],
+     "to": "#30021",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "WallRuning",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Jmp_Up_Crawl",
+     "fromClips": [
+      "A_Spider_Jump_v2_Fly 1"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.559,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jmp_Up_Crawl",
+     "fromClips": [
+      "A_Spider_Jump_v2_Fly 1"
+     ],
+     "to": "Land",
+     "dur": 0.25,
+     "exitTime": 0.559,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Ziping",
+     "fromClips": [
+      "Zip"
+     ],
+     "to": "ZipPoseLoop",
+     "dur": 0.25,
+     "exitTime": 0.609,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "ZipMoveID",
+       "mode": "ExitTime",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Ziping",
+     "fromClips": [
+      "Zip"
+     ],
+     "to": "ZipPoseLoop 1",
+     "dur": 0.25,
+     "exitTime": 0.609,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "ZipMoveID",
+       "mode": "ExitTime",
+       "threshold": 1
+      }
+     ]
+    },
+    {
+     "from": "Ziping",
+     "fromClips": [
+      "Zip"
+     ],
+     "to": "A_Spider_FlyPose_Straight",
+     "dur": 0.25,
+     "exitTime": 0.609,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "ZipMoveID",
+       "mode": "ExitTime",
+       "threshold": 2
+      }
+     ]
+    },
+    {
+     "from": "Ziping",
+     "fromClips": [
+      "Zip"
+     ],
+     "to": "A_Spider_VerticalSwirl",
+     "dur": 0.25,
+     "exitTime": 0.609,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "ZipMoveID",
+       "mode": "ExitTime",
+       "threshold": 3
+      }
+     ]
+    },
+    {
+     "from": "ZipPoseLoop",
+     "fromClips": [
+      "ZipMove1"
+     ],
+     "to": "ZipPoint",
+     "dur": 0.25,
+     "exitTime": 0.554,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "WebZipTargetReached",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "ZipLand",
+     "fromClips": [
+      "ZipLand- Modified"
+     ],
+     "to": "#30023",
+     "dur": 0.1,
+     "exitTime": 0.1,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Forward",
+       "mode": "Less",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "ZipPoseLoop 1",
+     "fromClips": [
+      "ZipMove2"
+     ],
+     "to": "ZipPoint",
+     "dur": 0.25,
+     "exitTime": 0.561,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "WebZipTargetReached",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "A_Spider_VerticalSwirl",
+     "fromClips": [
+      "A_Spider_VerticalSwirl"
+     ],
+     "to": "ZipPoint",
+     "dur": 0.25,
+     "exitTime": 0.833,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "WebZipTargetReached",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "A_Spider_FlyPose_Straight",
+     "fromClips": [
+      "A_Spider_FlyPose_Straight"
+     ],
+     "to": "ZipPoint",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "WebZipTargetReached",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "ZipPoint",
+     "fromClips": [
+      "ZipPoint_C"
+     ],
+     "to": "ZipLand",
+     "dur": 0.25,
+     "exitTime": 0.444,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirZip",
+     "fromClips": [
+      "Fall_Zip"
+     ],
+     "to": "A_Spider_VerticalSwirl 0",
+     "dur": 0.468,
+     "exitTime": 0.311,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirZip_FallReverse",
+     "fromClips": [
+      "Fall_Zip_DiveReverse"
+     ],
+     "to": "A_Spider_VerticalSwirl 0 0",
+     "dur": 0.25,
+     "exitTime": 0.481,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "A_Spider_VerticalSwirl 0",
+     "fromClips": [
+      "A_Spider_VerticalSwirl"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 1,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "A_Spider_VerticalSwirl 0 0",
+     "fromClips": [
+      "A_Spider_VerticalSwirl 1"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 1,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "WebZipAttack",
+     "fromClips": [
+      "WebZipAttack - Modified"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.851,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "WebZipAttack",
+     "fromClips": [
+      "WebZipAttack - Modified"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.601,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "WebZipAttack2",
+     "fromClips": [
+      "Armature|superhero-animation11"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.897,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Wall_B",
+     "fromClips": [
+      "Damage_WallBound"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "DetectFromBack",
+     "fromClips": [
+      "M_jump"
+     ],
+     "to": "#30031",
+     "dur": 0.25,
+     "exitTime": 0.898,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  },
+  "Quick": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    },
+    {
+     "name": "SuperHeroLanding",
+     "type": "Trigger"
+    },
+    {
+     "name": "RootMotion",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "Fly"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Land",
+     "fullPath": "Base Layer.Locomotion.Jump.Land",
+     "clips": [
+      "MM_Land"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jump",
+     "fullPath": "Base Layer.Locomotion.Jump.Jump",
+     "clips": [
+      "GLTF_created_0|C003_Jump_02",
+      "GLTF_created_0_C003_Fall_02"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SuperHeroLanding",
+     "fullPath": "Base Layer.Locomotion.Fly.SuperHeroLanding",
+     "clips": [
+      "A_SuperheroLanding_A"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "Land",
+     "fromClips": [
+      "MM_Land"
+     ],
+     "to": "#30007",
+     "dur": 0.25,
+     "exitTime": 0.306,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jump",
+     "fromClips": [
+      "GLTF_created_0|C003_Jump_02",
+      "GLTF_created_0_C003_Fall_02"
+     ],
+     "to": "Land",
+     "dur": 0.25,
+     "exitTime": 0.719,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SuperHeroLanding",
+     "fromClips": [
+      "A_SuperheroLanding_A"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  },
+  "StarGuardian": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    },
+    {
+     "name": "SuperHeroLanding",
+     "type": "Trigger"
+    },
+    {
+     "name": "TimelineActive",
+     "type": "Trigger"
+    },
+    {
+     "name": "AnimationSpeed",
+     "type": "Float"
+    },
+    {
+     "name": "RootMotion",
+     "type": "Trigger"
+    },
+    {
+     "name": "CameraTurn",
+     "type": "Float"
+    },
+    {
+     "name": "CameraUp",
+     "type": "Float"
+    },
+    {
+     "name": "AirDamage",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "GrabOneHand",
+    "GrabTwoHand",
+    "Fly",
+    "Additive"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Land",
+     "fullPath": "Base Layer.Locomotion.Jump.Land",
+     "clips": [
+      "MM_Land"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jump",
+     "fullPath": "Base Layer.Locomotion.Jump.Jump",
+     "clips": [
+      "GLTF_created_0|C003_Jump_02",
+      "GLTF_created_0_C003_Fall_02"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SuperHeroLanding",
+     "fullPath": "Base Layer.Locomotion.Fly.SuperHeroLanding",
+     "clips": [
+      "A_SuperheroLanding_A"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "Land",
+     "fromClips": [
+      "MM_Land"
+     ],
+     "to": "#30007",
+     "dur": 0.25,
+     "exitTime": 0.306,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jump",
+     "fromClips": [
+      "GLTF_created_0|C003_Jump_02",
+      "GLTF_created_0_C003_Fall_02"
+     ],
+     "to": "Land",
+     "dur": 0.25,
+     "exitTime": 0.719,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "SuperHeroLanding",
+     "fromClips": [
+      "A_SuperheroLanding_A"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  },
+  "GreenMonster": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "Fly"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Land",
+     "fullPath": "Base Layer.Locomotion.Jump.Land",
+     "clips": [
+      "SK_1035_1035001_Jump_Land_C"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jump",
+     "fullPath": "Base Layer.Locomotion.Jump.Jump",
+     "clips": [
+      "SK_1035_1035001_Jump_Start_F_C",
+      "SK_1035_1035001_Jump_Falling_B_C"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Wall_B",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Wall_B",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SuperHeroLanding",
+     "fullPath": "Base Layer.Locomotion.Fly.SuperHeroLanding",
+     "clips": [
+      "A_SuperheroLanding_A"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "Land",
+     "fromClips": [
+      "SK_1035_1035001_Jump_Land_C"
+     ],
+     "to": "#30007",
+     "dur": 0.25,
+     "exitTime": 0.306,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jump",
+     "fromClips": [
+      "SK_1035_1035001_Jump_Start_F_C",
+      "SK_1035_1035001_Jump_Falling_B_C"
+     ],
+     "to": "Land",
+     "dur": 0.25,
+     "exitTime": 0.719,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Damage_Wall_B",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SuperHeroLanding",
+     "fromClips": [
+      "A_SuperheroLanding_A"
+     ],
+     "to": "#30015",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  },
+  "Thugs": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "Fly"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Land",
+     "fullPath": "Base Layer.Locomotion.Jump.Land",
+     "clips": [
+      "MM_Land"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Jump",
+     "fullPath": "Base Layer.Locomotion.Jump.Jump",
+     "clips": [
+      "Armature.051_HighJump2 5",
+      "Armature.018_FreeFall 5"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Wall",
+     "fullPath": "Base Layer.Locomotion.Damage.Damage_Wall",
+     "clips": [
+      "Damage_Wall_B"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Wall_B",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Wall_B",
+     "clips": [
+      "Damage_WallBound"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "SuperHeroLanding",
+     "fullPath": "Base Layer.Locomotion.Fly.SuperHeroLanding",
+     "clips": [
+      "A_SuperheroLanding_A"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "Land",
+     "fromClips": [
+      "MM_Land"
+     ],
+     "to": "#30007",
+     "dur": 0.25,
+     "exitTime": 0.306,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Jump",
+     "fromClips": [
+      "Armature.051_HighJump2 5",
+      "Armature.018_FreeFall 5"
+     ],
+     "to": "Land",
+     "dur": 0.25,
+     "exitTime": 0.719,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Damage_Wall",
+     "fromClips": [
+      "Damage_Wall_B"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Wall_B",
+     "fromClips": [
+      "Damage_WallBound"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "SuperHeroLanding",
+     "fromClips": [
+      "A_SuperheroLanding_A"
+     ],
+     "to": "#30015",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  }
+ },
+ "endClips": [
+  "A_Spider_Swing_Fly_01_Locomotion",
+  "A_Spider_Swing_Fly_02_Locomotion",
+  "A_Spider_Swing_Fly_03_Locomotion",
+  "A_Spider_Swing_Fly_04_Locomotion",
+  "Armature|superhero-animation1",
+  "Armature|superhero-animation6",
+  "JumpAfterSwing",
+  "SwingEnd1",
+  "SwingEnd10",
+  "SwingEnd11",
+  "SwingEnd13",
+  "SwingEnd14",
+  "SwingEnd7",
+  "SwingEnd8",
+  "SwingEnd9",
+  "SwingFail3",
+  "ZipLand- Modified",
+  "s20_Armature|s20_Armature"
+ ],
+ "label": "RECREATION",
+ "source": "AnimatorController state\u2192clip\u2192transition bindings (unity-asset-reader), same build 1.1.0 (10)",
+ "summary": {
+  "WebCrawler": {
+   "states": 74,
+   "edges": 282,
+   "clips": [
+    "100 - Modified",
+    "70",
+    "A_Spider@Wall_Jump_Hold_L_Idle",
+    "A_Spider_FlyPose_Straight",
+    "A_Spider_Jump_v2_Fly",
+    "A_Spider_Jump_v2_Fly 1",
+    "A_Spider_SwingFrontPose03_01",
+    "A_Spider_SwingFrontPose03_02",
+    "A_Spider_SwingFrontPose03_03",
+    "A_Spider_SwingFrontPose03_04",
+    "A_Spider_SwingFrontPose03_05",
+    "A_Spider_SwingFrontPose03_06",
+    "A_Spider_SwingFrontPose_01",
+    "A_Spider_SwingFrontPose_02",
+    "A_Spider_SwingFrontPose_03",
+    "A_Spider_SwingFrontPose_04",
+    "A_Spider_SwingFrontPose_05",
+    "A_Spider_SwingFrontPose_06",
+    "A_Spider_Swing_Fly_01_Locomotion",
+    "A_Spider_Swing_Fly_02_Locomotion",
+    "A_Spider_Swing_Fly_03_Locomotion",
+    "A_Spider_Swing_Fly_04_Locomotion",
+    "A_Spider_VerticalSwirl",
+    "A_Spider_VerticalSwirl 1",
+    "Air_ToDive",
+    "Armature|superhero-BuildingUp",
+    "Armature|superhero-animation1",
+    "Armature|superhero-animation10",
+    "Armature|superhero-animation11",
+    "Armature|superhero-animation12",
+    "Armature|superhero-animation6",
+    "Armature|superhero-animation7",
+    "Armature|superhero-animation8.1",
+    "ChillTrick",
+    "CornerJump",
+    "Damage_WallBound",
+    "DiveReverse",
+    "Dive_Dn_ToWaterIdle",
+    "EdgeDive",
+    "End - Modified",
+    "Esc_Slide_Loop - Modified",
+    "Esc_Slide_Loop - Modified - DL",
+    "Esc_Slide_Loop - Modified - DR",
+    "Fall_Zip",
+    "Fall_Zip_DiveReverse",
+    "Freefall",
+    "Jmp_BackAir_Keep",
+    "Jmp_Base_B_Keep - Modified",
+    "Jmp_Base_B_Keep_Left - Modified",
+    "Jmp_Base_B_Keep_Right - Modified",
+    "Jmp_FrontAir_A_Keep",
+    "JumpAfterSwing",
+    "JumpBooset",
+    "Jump_Front",
+    "Land",
+    "Land_Base_Wait_Root",
+    "Land_Roll_Move_Root",
+    "M_jump",
+    "Mid - Modified",
+    "NewSwing4_Fix",
+    "RightWall",
+    "Spm_Whirlwind",
+    "Spm_WindMill",
+    "Swing3",
+    "Swing6",
+    "Swing7",
+    "Swing8",
+    "Swing8FallReverse",
+    "Swing9",
+    "SwingChill",
+    "SwingEnd1",
+    "SwingEnd10",
+    "SwingEnd11",
+    "SwingEnd13",
+    "SwingEnd14",
+    "SwingEnd7",
+    "SwingEnd8",
+    "SwingEnd9",
+    "SwingFail3",
+    "SwingFail3 2",
+    "SwingStart",
+    "TrickLeft",
+    "WallCrawl",
+    "WallCrawlIdle",
+    "Wall_Climb_Enter",
+    "Wall_Run_Lf_InPlace",
+    "Wall_Run_Rt_InPlace",
+    "Wall_Vertical_Dash_Loop - Modified",
+    "Wall_Vertical_Dash_Loop - UL - Modified - Modified",
+    "Wall_Vertical_Dash_Loop - UR - Modified - Modified",
+    "WebZipAttack - Modified",
+    "Zip",
+    "ZipLand- Modified",
+    "ZipMove1",
+    "ZipMove2",
+    "ZipPoint_C",
+    "fallinfLeft- Modified",
+    "fallinfRight - Modified",
+    "jump_a_end_01_rm",
+    "s20_Armature|s20_Armature"
+   ]
+  },
+  "Quick": {
+   "states": 3,
+   "edges": 3,
+   "clips": [
+    "A_SuperheroLanding_A",
+    "GLTF_created_0_C003_Fall_02",
+    "GLTF_created_0|C003_Jump_02",
+    "MM_Land"
+   ]
+  },
+  "StarGuardian": {
+   "states": 3,
+   "edges": 3,
+   "clips": [
+    "A_SuperheroLanding_A",
+    "GLTF_created_0_C003_Fall_02",
+    "GLTF_created_0|C003_Jump_02",
+    "MM_Land"
+   ]
+  },
+  "GreenMonster": {
+   "states": 4,
+   "edges": 4,
+   "clips": [
+    "A_SuperheroLanding_A",
+    "SK_1035_1035001_Jump_Falling_B_C",
+    "SK_1035_1035001_Jump_Land_C",
+    "SK_1035_1035001_Jump_Start_F_C",
+    "SK_1035_1035001_LieDownStart"
+   ]
+  },
+  "Thugs": {
+   "states": 5,
+   "edges": 5,
+   "clips": [
+    "A_SuperheroLanding_A",
+    "Armature.018_FreeFall 5",
+    "Armature.051_HighJump2 5",
+    "Damage_WallBound",
+    "Damage_Wall_B",
+    "MM_Land"
+   ]
+  }
+ }
+}

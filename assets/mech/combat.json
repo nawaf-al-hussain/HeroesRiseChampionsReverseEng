@@ -1,0 +1,5035 @@
+{
+ "controllers": {
+  "WebCrawler": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "CanMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AngleDeltaRad",
+     "type": "Float"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "Swim",
+     "type": "Trigger"
+    },
+    {
+     "name": "Diving",
+     "type": "Trigger"
+    },
+    {
+     "name": "AnimationSpeed",
+     "type": "Float"
+    },
+    {
+     "name": "Swing",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingState",
+     "type": "Trigger"
+    },
+    {
+     "name": "MirrorSwing",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingStateIndex",
+     "type": "Bool"
+    },
+    {
+     "name": "Fall",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingValue",
+     "type": "Float"
+    },
+    {
+     "name": "WallRuning",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallRunState",
+     "type": "Trigger"
+    },
+    {
+     "name": "Velocity",
+     "type": "Float"
+    },
+    {
+     "name": "VerticalVelocity",
+     "type": "Float"
+    },
+    {
+     "name": "WebZiping",
+     "type": "Trigger"
+    },
+    {
+     "name": "WebZipTargetReached",
+     "type": "Trigger"
+    },
+    {
+     "name": "ZipMoveID",
+     "type": "Bool"
+    },
+    {
+     "name": "JumpBoost",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpBoosting",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "WebZipAttack",
+     "type": "Trigger"
+    },
+    {
+     "name": "SwingID",
+     "type": "Bool"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "AirAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "GuardHit",
+     "type": "Trigger"
+    },
+    {
+     "name": "RootMotion",
+     "type": "Trigger"
+    },
+    {
+     "name": "ZipLand",
+     "type": "Trigger"
+    },
+    {
+     "name": "InWater",
+     "type": "Trigger"
+    },
+    {
+     "name": "InWaterDive",
+     "type": "Trigger"
+    },
+    {
+     "name": "ReverseFall",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallRunJump",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallRunJumpBack",
+     "type": "Trigger"
+    },
+    {
+     "name": "EdgeDive",
+     "type": "Trigger"
+    },
+    {
+     "name": "FallReverse",
+     "type": "Trigger"
+    },
+    {
+     "name": "AirZip",
+     "type": "Trigger"
+    },
+    {
+     "name": "WallCrawlSpeed",
+     "type": "Float"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "GrabOneHand",
+    "GrabTwoHand",
+    "Additive"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AttackComboDamage",
+     "fullPath": "Base Layer.AttackComboDamage",
+     "clips": [
+      "Damage_Rapid_Combo_ALL_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AttackCombo",
+     "fullPath": "Base Layer.AttackCombo",
+     "clips": [
+      "Attack_Rapid_Combo_ALL_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack1",
+     "fullPath": "Base Layer.Combat.Attack1",
+     "clips": [
+      "Attack_4combo_1_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack2",
+     "fullPath": "Base Layer.Combat.Attack2",
+     "clips": [
+      "Attack_4combo_2_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3",
+     "fullPath": "Base Layer.Combat.Attack3",
+     "clips": [
+      "Attack_4combo_3_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack4",
+     "fullPath": "Base Layer.Combat.Attack4",
+     "clips": [
+      "Attack_4combo_4_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack6",
+     "fullPath": "Base Layer.Combat.Attack6",
+     "clips": [
+      "Dash_Attack_B_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Idle",
+     "fullPath": "Base Layer.Combat.Idle",
+     "clips": [
+      "Idle"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "WebZipAttack",
+     "fullPath": "Base Layer.Combat.WebZipAttack",
+     "clips": [
+      "WebZipAttack - Modified"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "WebZipAttack2",
+     "fullPath": "Base Layer.Combat.WebZipAttack2",
+     "clips": [
+      "Armature|superhero-animation11"
+     ],
+     "loop": false,
+     "speed": 1.2000000476837158,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "WebShoots",
+     "fullPath": "Base Layer.Combat.WebShoots",
+     "clips": [
+      "WebShoots"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Guard",
+     "fullPath": "Base Layer.Combat.Guard",
+     "clips": [
+      "09_Frank_Moves_Guard"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Guard_Hit",
+     "fullPath": "Base Layer.Combat.Guard_Hit",
+     "clips": [
+      "10_Frank_Moves_Guard_Hit"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dodge",
+     "fullPath": "Base Layer.Combat.Dodge",
+     "clips": [
+      "Armature|superhero-animation13"
+     ],
+     "loop": false,
+     "speed": 1.5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack5",
+     "fullPath": "Base Layer.Combat.Attack5",
+     "clips": [
+      "A_Spider_DashAttack01Attack"
+     ],
+     "loop": false,
+     "speed": 0.699999988079071,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack7",
+     "fullPath": "Base Layer.Combat.Attack7",
+     "clips": [
+      "A_Spider_BaseCombo_03_01_Leg"
+     ],
+     "loop": false,
+     "speed": 0.699999988079071,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirAttack1",
+     "fullPath": "Base Layer.Combat.AirCombo.AirAttack1",
+     "clips": [
+      "AirLaunch"
+     ],
+     "loop": false,
+     "speed": 0.699999988079071,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirAttack2",
+     "fullPath": "Base Layer.Combat.AirCombo.AirAttack2",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirAttack3",
+     "fullPath": "Base Layer.Combat.AirCombo.AirAttack3",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirAttack4",
+     "fullPath": "Base Layer.Combat.AirCombo.AirAttack4",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Front",
+     "fullPath": "Base Layer.Damage.Front",
+     "clips": [
+      "Damage_Strong_F2"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "BackSpin",
+     "fullPath": "Base Layer.Damage.BackSpin",
+     "clips": [
+      "Damage_Bound03"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Getup01_P",
+     "fullPath": "Base Layer.Damage.Damage_Getup01_P",
+     "clips": [
+      "Damage_Getup01_P"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Bound01",
+     "fullPath": "Base Layer.Damage.Damage_Bound01",
+     "clips": [
+      "Damage_KnockDown_05"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Getup02_L",
+     "fullPath": "Base Layer.Damage.Damage_Getup02_L",
+     "clips": [
+      "Damage_Getup02_L"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Right",
+     "fullPath": "Base Layer.Damage.Right",
+     "clips": [
+      "Damage_Strong_L_Chest"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "RightHigh",
+     "fullPath": "Base Layer.Damage.RightHigh",
+     "clips": [
+      "Damage_High_L"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Bound05",
+     "fullPath": "Base Layer.Damage.Damage_Bound05",
+     "clips": [
+      "Damage_Bound05"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage",
+     "fullPath": "Base Layer.Damage.AirDamage",
+     "clips": [
+      "Damage_Front_High_KnockDown - Modified - Modified"
+     ],
+     "loop": false,
+     "speed": 0.6000000238418579,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage2",
+     "fullPath": "Base Layer.Damage.AirDamage2",
+     "clips": [
+      "Damage_Front_Flying_ver_A - Modified"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Bound06",
+     "fullPath": "Base Layer.Damage.Damage_Bound06",
+     "clips": [
+      "Damage_Bound06"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Wall_B",
+     "fullPath": "Base Layer.Damage.Damage_Wall_B",
+     "clips": [
+      "Damage_WallBound"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Stun",
+     "fullPath": "Base Layer.Damage.Stun",
+     "clips": [
+      "Armature|superhero-animation15"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Stun02_end_iP",
+     "fullPath": "Base Layer.Damage.Damage_Stun02_end_iP",
+     "clips": [
+      "Armature|superhero-animation16"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage",
+     "fullPath": "Base Layer.Damage.Damage",
+     "clips": [
+      "Damage_Strong_F1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "DamageBackFlip",
+     "fullPath": "Base Layer.Damage.DamageBackFlip",
+     "clips": [
+      "Damage_Bound03"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Detected",
+     "fullPath": "Base Layer.Reaction.Detected",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "DetectFromBack",
+     "fullPath": "Base Layer.Reaction.DetectFromBack",
+     "clips": [
+      "M_jump"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "LookingAround",
+     "fullPath": "Base Layer.Reaction.LookingAround",
+     "clips": [
+      "M_idle_afraid"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "NothingFound",
+     "fullPath": "Base Layer.Reaction.NothingFound",
+     "clips": [
+      "male_say_no"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "TargetLost",
+     "fullPath": "Base Layer.Reaction.TargetLost",
+     "clips": [
+      "M_idle_angry"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "WebHold",
+     "fullPath": "Base Layer.Reaction.WebHold",
+     "clips": [
+      "Damage_Mid_B"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "ReadyForAttack",
+     "fullPath": "Base Layer.Reaction.ReadyForAttack",
+     "clips": [
+      "ReadyForAttack"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "DodgeReaction",
+     "fullPath": "Base Layer.Reaction.DodgeReaction",
+     "clips": [
+      "Armature|superhero-animation18-reaction-sliding-under"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Dead",
+     "fullPath": "Base Layer.Death.Dead",
+     "clips": [
+      "Damage_Die_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "BackDeath",
+     "fullPath": "Base Layer.Death.BackDeath",
+     "clips": [
+      "KnockDown_Back_Smash"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDeath",
+     "fullPath": "Base Layer.Death.AirDeath",
+     "clips": [
+      "Damage_Air_Spin - Modified"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Action",
+     "layerIndex": 1,
+     "state": "Grab",
+     "fullPath": "Action.Grab",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "GrabOneHand",
+     "layerIndex": 2,
+     "state": "None",
+     "fullPath": "GrabOneHand.None",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "GrabOneHand",
+     "layerIndex": 2,
+     "state": "GrabP",
+     "fullPath": "GrabOneHand.GrabP",
+     "clips": [
+      "Grab"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "GrabOneHand",
+     "layerIndex": 2,
+     "state": "GrabPHold",
+     "fullPath": "GrabOneHand.GrabPHold",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "GrabOneHand",
+     "layerIndex": 2,
+     "state": "GrabThrowP",
+     "fullPath": "GrabOneHand.GrabThrowP",
+     "clips": [
+      "Throw"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "GrabTwoHand",
+     "layerIndex": 3,
+     "state": "None",
+     "fullPath": "GrabTwoHand.None",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "GrabTwoHand",
+     "layerIndex": 3,
+     "state": "Hold ",
+     "fullPath": "GrabTwoHand.Hold ",
+     "clips": [
+      "Hold - Hold - Modified"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "GrabTwoHand",
+     "layerIndex": 3,
+     "state": "Throw",
+     "fullPath": "GrabTwoHand.Throw",
+     "clips": [
+      "Throw"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "GrabTwoHand",
+     "layerIndex": 3,
+     "state": "Grab",
+     "fullPath": "GrabTwoHand.Grab",
+     "clips": [
+      "Grab - Modified"
+     ],
+     "loop": false,
+     "speed": 5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Additive",
+     "layerIndex": 4,
+     "state": "AdditiveHit",
+     "fullPath": "Additive.AdditiveHit",
+     "clips": [
+      "hit_front"
+     ],
+     "loop": true,
+     "speed": 1.5,
+     "ikOnFeet": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "AttackComboDamage",
+     "fromClips": [
+      "Damage_Rapid_Combo_ALL_Root"
+     ],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.95,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AttackCombo",
+     "fromClips": [
+      "Attack_Rapid_Combo_ALL_Root"
+     ],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.954,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack1",
+     "fromClips": [
+      "Attack_4combo_1_Root"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.625,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack2",
+     "fromClips": [
+      "Attack_4combo_2_Root"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.7,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack3",
+     "fromClips": [
+      "Attack_4combo_3_Root"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.722,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack4",
+     "fromClips": [
+      "Attack_4combo_4_Root"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.722,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack6",
+     "fromClips": [
+      "Dash_Attack_B_Root"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.712,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Idle",
+     "fromClips": [
+      "Idle"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.833,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Forward",
+       "mode": "Less",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "Idle",
+     "fromClips": [
+      "Idle"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.833,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Forward",
+       "mode": "Equals",
+       "threshold": -0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "Idle",
+     "fromClips": [
+      "Idle"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.833,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Turn",
+       "mode": "Less",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "Idle",
+     "fromClips": [
+      "Idle"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.833,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Turn",
+       "mode": "Equals",
+       "threshold": -0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "WebZipAttack",
+     "fromClips": [
+      "WebZipAttack - Modified"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.851,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "WebZipAttack",
+     "fromClips": [
+      "WebZipAttack - Modified"
+     ],
+     "to": "Jumping",
+     "dur": 0.25,
+     "exitTime": 0.601,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "OnGround",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "WebZipAttack2",
+     "fromClips": [
+      "Armature|superhero-animation11"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.897,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "WebShoots",
+     "fromClips": [
+      "WebShoots"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.25,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Guard",
+     "fromClips": [
+      "09_Frank_Moves_Guard"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Guard",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Guard_Hit",
+     "fromClips": [
+      "10_Frank_Moves_Guard_Hit"
+     ],
+     "to": "Guard",
+     "dur": 0.25,
+     "exitTime": 0.375,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Dodge",
+     "fromClips": [
+      "Armature|superhero-animation13"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.942,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Forward",
+       "mode": "Less",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "Dodge",
+     "fromClips": [
+      "Armature|superhero-animation13"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.961,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack5",
+     "fromClips": [
+      "A_Spider_DashAttack01Attack"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.5,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack7",
+     "fromClips": [
+      "A_Spider_BaseCombo_03_01_Leg"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirAttack1",
+     "fromClips": [
+      "AirLaunch"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.815,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirAttack2",
+     "fromClips": [
+      "Take 001"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.87,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirAttack3",
+     "fromClips": [
+      "Take 001"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.812,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirAttack4",
+     "fromClips": [
+      "Take 001"
+     ],
+     "to": "Idle",
+     "dur": 0.25,
+     "exitTime": 0.857,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Front",
+     "fromClips": [
+      "Damage_Strong_F2"
+     ],
+     "to": "#30029",
+     "dur": 0.25,
+     "exitTime": 0.625,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "BackSpin",
+     "fromClips": [
+      "Damage_Bound03"
+     ],
+     "to": "Damage_Getup01_P",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Getup01_P",
+     "fromClips": [
+      "Damage_Getup01_P"
+     ],
+     "to": "#30029",
+     "dur": 0.25,
+     "exitTime": 0.824,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Bound01",
+     "fromClips": [
+      "Damage_KnockDown_05"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Getup02_L",
+     "fromClips": [
+      "Damage_Getup02_L"
+     ],
+     "to": "#30029",
+     "dur": 0.25,
+     "exitTime": 0.812,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Right",
+     "fromClips": [
+      "Damage_Strong_L_Chest"
+     ],
+     "to": "#30029",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "RightHigh",
+     "fromClips": [
+      "Damage_High_L"
+     ],
+     "to": "#30029",
+     "dur": 0.25,
+     "exitTime": 0.5,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Bound05",
+     "fromClips": [
+      "Damage_Bound05"
+     ],
+     "to": "Damage_Getup01_P",
+     "dur": 0.25,
+     "exitTime": 0.727,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage",
+     "fromClips": [
+      "Damage_Front_High_KnockDown - Modified - Modified"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage2",
+     "fromClips": [
+      "Damage_Front_Flying_ver_A - Modified"
+     ],
+     "to": "AirDamage",
+     "dur": 0.25,
+     "exitTime": 0.935,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Bound06",
+     "fromClips": [
+      "Damage_Bound06"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.795,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Wall_B",
+     "fromClips": [
+      "Damage_WallBound"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Stun",
+     "fromClips": [
+      "Armature|superhero-animation15"
+     ],
+     "to": "Damage_Stun02_end_iP",
+     "dur": 0.25,
+     "exitTime": 0.812,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Stun",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Damage_Stun02_end_iP",
+     "fromClips": [
+      "Armature|superhero-animation16"
+     ],
+     "to": "#30029",
+     "dur": 0.25,
+     "exitTime": 0.8,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage",
+     "fromClips": [
+      "Damage_Strong_F1"
+     ],
+     "to": "#30029",
+     "dur": 0.25,
+     "exitTime": 0.727,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "DamageBackFlip",
+     "fromClips": [
+      "Damage_Bound03"
+     ],
+     "to": "Damage_Getup01_P",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Detected",
+     "fromClips": [
+      "Take 001"
+     ],
+     "to": "#30031",
+     "dur": 0.2,
+     "exitTime": 0.55,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "DetectFromBack",
+     "fromClips": [
+      "M_jump"
+     ],
+     "to": "#30031",
+     "dur": 0.25,
+     "exitTime": 0.898,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "LookingAround",
+     "fromClips": [
+      "M_idle_afraid"
+     ],
+     "to": "NothingFound",
+     "dur": 0.25,
+     "exitTime": 0.944,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "LookingAround",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "NothingFound",
+     "fromClips": [
+      "male_say_no"
+     ],
+     "to": "#30031",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "TargetLost",
+     "fromClips": [
+      "M_idle_angry"
+     ],
+     "to": "#30031",
+     "dur": 0.25,
+     "exitTime": 0.923,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "WebHold",
+     "fromClips": [
+      "Damage_Mid_B"
+     ],
+     "to": "#30031",
+     "dur": 0.25,
+     "exitTime": 2,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "ReadyForAttack",
+     "fromClips": [
+      "ReadyForAttack"
+     ],
+     "to": "#30031",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "DodgeReaction",
+     "fromClips": [
+      "Armature|superhero-animation18-reaction-sliding-under"
+     ],
+     "to": "#30031",
+     "dur": 0.25,
+     "exitTime": 0.934,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Grab",
+     "fromClips": [],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "GrabThrowP",
+     "fromClips": [
+      "Throw"
+     ],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.896,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Throw",
+     "fromClips": [
+      "Throw"
+     ],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Grab",
+     "fromClips": [
+      "Grab - Modified"
+     ],
+     "to": "Hold ",
+     "dur": 0.25,
+     "exitTime": 0.86,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AdditiveHit",
+     "fromClips": [
+      "hit_front"
+     ],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.625,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  },
+  "Quick": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    },
+    {
+     "name": "SuperHeroLanding",
+     "type": "Trigger"
+    },
+    {
+     "name": "RootMotion",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "Fly"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack1",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack1",
+     "clips": [
+      "GLTF_created_0_C003_N_Attack_01"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack2",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack2",
+     "clips": [
+      "GLTF_created_0_C003_N_Attack_02"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack1A",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack1A",
+     "clips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack2A",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack2A",
+     "clips": [
+      "GLTF_created_0_C003_AimPunch_Attack 1"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3A",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack3A",
+     "clips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack5",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack5",
+     "clips": [
+      "GLTF_created_0_C003_AirUpAttack"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack4",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack4",
+     "clips": [
+      "GLTF_created_0_C003_AimPunch_Attack"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack3",
+     "clips": [
+      "GLTF_created_0_C003_AirDownSpike"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage",
+     "fullPath": "Base Layer.Locomotion.Damage.Damage",
+     "clips": [
+      "Damage_Strong_F1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Death",
+     "fullPath": "Base Layer.Locomotion.Damage.Death",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Getup01_P",
+     "fullPath": "Base Layer.Locomotion.Damage.Damage_Getup01_P",
+     "clips": [
+      "Damage_Getup01_P"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "DamageBackFlip",
+     "fullPath": "Base Layer.Locomotion.Damage.DamageBackFlip",
+     "clips": [
+      "Damage_Bound03"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "LookingAround",
+     "fullPath": "Base Layer.Reaction.LookingAround",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "TargetLost",
+     "fullPath": "Base Layer.Reaction.TargetLost",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Detected",
+     "fullPath": "Base Layer.Reaction.Detected",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FireBlast",
+     "fullPath": "Base Layer.Reaction.FireBlast",
+     "clips": [
+      "Armature.045_FireTask_End"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FireBlastLoop",
+     "fullPath": "Base Layer.Reaction.FireBlastLoop",
+     "clips": [
+      "Armature.045_FireTask_Loop"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "BeamStart",
+     "fullPath": "Base Layer.AbilitiyLaser.BeamStart",
+     "clips": [
+      "attack_eyelaser_start"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "BeamLoop",
+     "fullPath": "Base Layer.AbilitiyLaser.BeamLoop",
+     "clips": [
+      "attack_eyelaser_loop"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "BeamStop",
+     "fullPath": "Base Layer.AbilitiyLaser.BeamStop",
+     "clips": [
+      "attack_eyelaser_end"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Action",
+     "layerIndex": 1,
+     "state": "Grab",
+     "fullPath": "Action.Grab",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "Attack1",
+     "fromClips": [
+      "GLTF_created_0_C003_N_Attack_01"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.769,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack2",
+     "fromClips": [
+      "GLTF_created_0_C003_N_Attack_02"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.8,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack1A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Attack1A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack2A",
+     "fromClips": [
+      "GLTF_created_0_C003_AimPunch_Attack 1"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Attack2A",
+     "fromClips": [
+      "GLTF_created_0_C003_AimPunch_Attack 1"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack3A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Attack3A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack5",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack4",
+     "fromClips": [
+      "GLTF_created_0_C003_AimPunch_Attack"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack3",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage",
+     "fromClips": [
+      "Damage_Strong_F1"
+     ],
+     "to": "#30011",
+     "dur": 0.25,
+     "exitTime": 0.792,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Getup01_P",
+     "fromClips": [
+      "Damage_Getup01_P"
+     ],
+     "to": "#30011",
+     "dur": 0.25,
+     "exitTime": 0.824,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "DamageBackFlip",
+     "fromClips": [
+      "Damage_Bound03"
+     ],
+     "to": "Damage_Getup01_P",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "LookingAround",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "TargetLost",
+     "dur": 0.25,
+     "exitTime": 0.96,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "LookingAround",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "TargetLost",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "#30017",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Detected",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "#30017",
+     "dur": 0.25,
+     "exitTime": 0.932,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FireBlast",
+     "fromClips": [
+      "Armature.045_FireTask_End"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "FireBlast",
+     "fromClips": [
+      "Armature.045_FireTask_End"
+     ],
+     "to": "#30017",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "BeamStart",
+     "fromClips": [
+      "attack_eyelaser_start"
+     ],
+     "to": "BeamLoop",
+     "dur": 0.25,
+     "exitTime": 0.583,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "BeamLoop",
+     "fromClips": [
+      "attack_eyelaser_loop"
+     ],
+     "to": "BeamStop",
+     "dur": 0.25,
+     "exitTime": 0.659,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Ability",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "BeamStop",
+     "fromClips": [
+      "attack_eyelaser_end"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.25,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "BeamStop",
+     "fromClips": [
+      "attack_eyelaser_end"
+     ],
+     "to": "#30019",
+     "dur": 0.25,
+     "exitTime": 0.25,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Grab",
+     "fromClips": [],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  },
+  "StarGuardian": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    },
+    {
+     "name": "SuperHeroLanding",
+     "type": "Trigger"
+    },
+    {
+     "name": "TimelineActive",
+     "type": "Trigger"
+    },
+    {
+     "name": "AnimationSpeed",
+     "type": "Float"
+    },
+    {
+     "name": "RootMotion",
+     "type": "Trigger"
+    },
+    {
+     "name": "CameraTurn",
+     "type": "Float"
+    },
+    {
+     "name": "CameraUp",
+     "type": "Float"
+    },
+    {
+     "name": "AirDamage",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "GrabOneHand",
+    "GrabTwoHand",
+    "Fly",
+    "Additive"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack1",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack1",
+     "clips": [
+      "GLTF_created_0_C003_N_Attack_01"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack2",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack2",
+     "clips": [
+      "GLTF_created_0_C003_N_Attack_02"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack1A",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack1A",
+     "clips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack2A",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack2A",
+     "clips": [
+      "GLTF_created_0_C003_AimPunch_Attack 1"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3A",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack3A",
+     "clips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack5",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack5",
+     "clips": [
+      "GLTF_created_0_C003_AirUpAttack"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack4",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack4",
+     "clips": [
+      "GLTF_created_0_C003_AimPunch_Attack"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack3",
+     "clips": [
+      "GLTF_created_0_C003_AirDownSpike"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage",
+     "fullPath": "Base Layer.Locomotion.Damage.Damage",
+     "clips": [
+      "Damage_Strong_F1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Death",
+     "fullPath": "Base Layer.Locomotion.Damage.Death",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AIrDamageBackFlip",
+     "fullPath": "Base Layer.Locomotion.Damage.AIrDamageBackFlip",
+     "clips": [
+      "AIrDamageBackFlip"
+     ],
+     "loop": false,
+     "speed": 0.699999988079071,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "LookingAround",
+     "fullPath": "Base Layer.Reaction.LookingAround",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "TargetLost",
+     "fullPath": "Base Layer.Reaction.TargetLost",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Detected",
+     "fullPath": "Base Layer.Reaction.Detected",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FireBlast",
+     "fullPath": "Base Layer.Reaction.FireBlast",
+     "clips": [
+      "Armature.045_FireTask_End"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "FireBlastLoop",
+     "fullPath": "Base Layer.Reaction.FireBlastLoop",
+     "clips": [
+      "Armature.045_FireTask_Loop"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Action",
+     "layerIndex": 1,
+     "state": "Grab",
+     "fullPath": "Action.Grab",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "GrabOneHand",
+     "layerIndex": 2,
+     "state": "None",
+     "fullPath": "GrabOneHand.None",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "GrabOneHand",
+     "layerIndex": 2,
+     "state": "GrabP",
+     "fullPath": "GrabOneHand.GrabP",
+     "clips": [
+      "Grab"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "GrabOneHand",
+     "layerIndex": 2,
+     "state": "GrabPHold",
+     "fullPath": "GrabOneHand.GrabPHold",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "GrabOneHand",
+     "layerIndex": 2,
+     "state": "GrabThrowP",
+     "fullPath": "GrabOneHand.GrabThrowP",
+     "clips": [
+      "Throw"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "GrabTwoHand",
+     "layerIndex": 3,
+     "state": "None",
+     "fullPath": "GrabTwoHand.None",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "GrabTwoHand",
+     "layerIndex": 3,
+     "state": "Hold ",
+     "fullPath": "GrabTwoHand.Hold ",
+     "clips": [
+      "Hold - Hold - Modified"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "GrabTwoHand",
+     "layerIndex": 3,
+     "state": "Throw",
+     "fullPath": "GrabTwoHand.Throw",
+     "clips": [
+      "Throw"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "GrabTwoHand",
+     "layerIndex": 3,
+     "state": "Grab",
+     "fullPath": "GrabTwoHand.Grab",
+     "clips": [
+      "Grab - Modified"
+     ],
+     "loop": false,
+     "speed": 5,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Additive",
+     "layerIndex": 5,
+     "state": "AdditiveHit",
+     "fullPath": "Additive.AdditiveHit",
+     "clips": [
+      "hit_front"
+     ],
+     "loop": true,
+     "speed": 1.5,
+     "ikOnFeet": true
+    }
+   ],
+   "edges": [
+    {
+     "from": "Attack1",
+     "fromClips": [
+      "GLTF_created_0_C003_N_Attack_01"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.769,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack2",
+     "fromClips": [
+      "GLTF_created_0_C003_N_Attack_02"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.8,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack1A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Attack1A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike 1"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack2A",
+     "fromClips": [
+      "GLTF_created_0_C003_AimPunch_Attack 1"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Attack2A",
+     "fromClips": [
+      "GLTF_created_0_C003_AimPunch_Attack 1"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack3A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Attack3A",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack 1"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack5",
+     "fromClips": [
+      "GLTF_created_0_C003_AirUpAttack"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack4",
+     "fromClips": [
+      "GLTF_created_0_C003_AimPunch_Attack"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack3",
+     "fromClips": [
+      "GLTF_created_0_C003_AirDownSpike"
+     ],
+     "to": "#30009",
+     "dur": 0.25,
+     "exitTime": 0.739,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage",
+     "fromClips": [
+      "Damage_Strong_F1"
+     ],
+     "to": "#30011",
+     "dur": 0.25,
+     "exitTime": 0.792,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AIrDamageBackFlip",
+     "fromClips": [
+      "AIrDamageBackFlip"
+     ],
+     "to": "Hover",
+     "dur": 0.25,
+     "exitTime": 1,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "AIrDamageBackFlip",
+     "fromClips": [
+      "AIrDamageBackFlip"
+     ],
+     "to": "#30011",
+     "dur": 0.25,
+     "exitTime": 1,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "LookingAround",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "TargetLost",
+     "dur": 0.25,
+     "exitTime": 0.96,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "LookingAround",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "TargetLost",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "#30017",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Detected",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "#30017",
+     "dur": 0.25,
+     "exitTime": 0.932,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "FireBlast",
+     "fromClips": [
+      "Armature.045_FireTask_End"
+     ],
+     "to": "Fly",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": true,
+     "conditions": [
+      {
+       "param": "IsFlying",
+       "mode": "IfNot",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "FireBlast",
+     "fromClips": [
+      "Armature.045_FireTask_End"
+     ],
+     "to": "#30017",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Grab",
+     "fromClips": [],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "GrabThrowP",
+     "fromClips": [
+      "Throw"
+     ],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.896,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Throw",
+     "fromClips": [
+      "Throw"
+     ],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Grab",
+     "fromClips": [
+      "Grab - Modified"
+     ],
+     "to": "Hold ",
+     "dur": 0.25,
+     "exitTime": 0.86,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AdditiveHit",
+     "fromClips": [
+      "hit_front"
+     ],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.625,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  },
+  "GreenMonster": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "Fly"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack1",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack1",
+     "clips": [
+      "SK_1035_1035001_103511_Attack01"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack2",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack2",
+     "clips": [
+      "SK_1035_1035001_103511_Attack02"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "CombatIdle",
+     "fullPath": "Base Layer.Locomotion.Combat.CombatIdle",
+     "clips": [
+      "SK_1035_1035001_Idle_C"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack3",
+     "clips": [
+      "SK_1035_1035001_103511_Attack03"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "StandDodge_Right",
+     "fullPath": "Base Layer.Locomotion.Combat.StandDodge_Right",
+     "clips": [
+      "SK_1035_1035001_103571_Devouring_Start"
+     ],
+     "loop": false,
+     "speed": -1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "StandDodge_Left",
+     "fullPath": "Base Layer.Locomotion.Combat.StandDodge_Left",
+     "clips": [
+      "SK_1035_1035001_103571_Devouring_Start"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage",
+     "fullPath": "Base Layer.Locomotion.Damage.Damage",
+     "clips": [
+      "SK_1035_1035001_Stop_Bwd_C"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Death",
+     "fullPath": "Base Layer.Locomotion.Damage.Death",
+     "clips": [
+      "SK_1035_1035001_Dead_B"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "KnockBack",
+     "fullPath": "Base Layer.Locomotion.Damage.KnockBack",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "KnockBack1",
+     "fullPath": "Base Layer.Locomotion.Damage.KnockBack1",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "KnockBackUp",
+     "fullPath": "Base Layer.Locomotion.Damage.KnockBackUp",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Recover",
+     "fullPath": "Base Layer.Locomotion.Damage.Recover",
+     "clips": [
+      "SK_1035_1035001_SmashRecover"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "BackSpin",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.BackSpin",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Getup01_P",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Getup01_P",
+     "clips": [
+      "SK_1035_1035001_SmashRecover"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Bound01",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Bound01",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Getup02_L",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Getup02_L",
+     "clips": [
+      "SK_1035_1035001_SmashRecover"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Right",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Right",
+     "clips": [
+      "SK_1035_1035001_Stop_Bwd_C"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "RightHigh",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.RightHigh",
+     "clips": [
+      "SK_1035_1035001_Stop_Bwd_C"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Bound05",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Bound05",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.AirDamage",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage2",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.AirDamage2",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Bound06",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Bound06",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Wall_B",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Wall_B",
+     "clips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Stun",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Stun",
+     "clips": [
+      "Armature|superhero-animation15"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Stun02_end_iP",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Stun02_end_iP",
+     "clips": [
+      "Armature|superhero-animation16"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Front",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Front",
+     "clips": [
+      "SK_1035_1035001_Stop_Bwd_C"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "LookingAround",
+     "fullPath": "Base Layer.Reaction.LookingAround",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "TargetLost",
+     "fullPath": "Base Layer.Reaction.TargetLost",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Detected",
+     "fullPath": "Base Layer.Reaction.Detected",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "ReadyForAttack",
+     "fullPath": "Base Layer.Reaction.ReadyForAttack",
+     "clips": [
+      "SK_1035_1035001_103541_Shackle"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Action",
+     "layerIndex": 1,
+     "state": "Grab",
+     "fullPath": "Action.Grab",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "Attack1",
+     "fromClips": [
+      "SK_1035_1035001_103511_Attack01"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack2",
+     "fromClips": [
+      "SK_1035_1035001_103511_Attack02"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.935,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "CombatIdle",
+     "fromClips": [
+      "SK_1035_1035001_Idle_C"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Forward",
+       "mode": "Less",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "CombatIdle",
+     "fromClips": [
+      "SK_1035_1035001_Idle_C"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Forward",
+       "mode": "Equals",
+       "threshold": -0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "CombatIdle",
+     "fromClips": [
+      "SK_1035_1035001_Idle_C"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Turn",
+       "mode": "Less",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "CombatIdle",
+     "fromClips": [
+      "SK_1035_1035001_Idle_C"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Turn",
+       "mode": "Equals",
+       "threshold": -0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "Attack3",
+     "fromClips": [
+      "SK_1035_1035001_103511_Attack03"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.826,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "StandDodge_Right",
+     "fromClips": [
+      "SK_1035_1035001_103571_Devouring_Start"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.625,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "StandDodge_Left",
+     "fromClips": [
+      "SK_1035_1035001_103571_Devouring_Start"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.625,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage",
+     "fromClips": [
+      "SK_1035_1035001_Stop_Bwd_C"
+     ],
+     "to": "#30011",
+     "dur": 0.25,
+     "exitTime": 0.792,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "KnockBack",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Recover",
+     "dur": 0.248,
+     "exitTime": 0.89,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "KnockBack1",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Recover",
+     "dur": 0.25,
+     "exitTime": 0.894,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "KnockBackUp",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Recover",
+     "dur": 0.25,
+     "exitTime": 0.894,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Recover",
+     "fromClips": [
+      "SK_1035_1035001_SmashRecover"
+     ],
+     "to": "#30011",
+     "dur": 0.25,
+     "exitTime": 0.85,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "BackSpin",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Damage_Getup01_P",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Getup01_P",
+     "fromClips": [
+      "SK_1035_1035001_SmashRecover"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.824,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Bound01",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Getup02_L",
+     "fromClips": [
+      "SK_1035_1035001_SmashRecover"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.812,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Right",
+     "fromClips": [
+      "SK_1035_1035001_Stop_Bwd_C"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "RightHigh",
+     "fromClips": [
+      "SK_1035_1035001_Stop_Bwd_C"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.5,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Bound05",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Damage_Getup01_P",
+     "dur": 0.25,
+     "exitTime": 0.727,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage2",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "AirDamage",
+     "dur": 0.25,
+     "exitTime": 0.935,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Bound06",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.795,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Wall_B",
+     "fromClips": [
+      "SK_1035_1035001_LieDownStart"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Stun",
+     "fromClips": [
+      "Armature|superhero-animation15"
+     ],
+     "to": "Damage_Stun02_end_iP",
+     "dur": 0.25,
+     "exitTime": 0.812,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Stun",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Damage_Stun02_end_iP",
+     "fromClips": [
+      "Armature|superhero-animation16"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.84,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Front",
+     "fromClips": [
+      "SK_1035_1035001_Stop_Bwd_C"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "LookingAround",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "TargetLost",
+     "dur": 0.25,
+     "exitTime": 0.96,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "LookingAround",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "TargetLost",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "#30019",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Detected",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "#30019",
+     "dur": 0.25,
+     "exitTime": 0.932,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "ReadyForAttack",
+     "fromClips": [
+      "SK_1035_1035001_103541_Shackle"
+     ],
+     "to": "#30019",
+     "dur": 0.25,
+     "exitTime": 0.812,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Grab",
+     "fromClips": [],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  },
+  "Thugs": {
+   "params": [
+    {
+     "name": "Forward",
+     "type": "Float"
+    },
+    {
+     "name": "Turn",
+     "type": "Float"
+    },
+    {
+     "name": "OnGround",
+     "type": "Trigger"
+    },
+    {
+     "name": "Action",
+     "type": "Trigger"
+    },
+    {
+     "name": "Interacting",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpHeight",
+     "type": "Float"
+    },
+    {
+     "name": "Jumping",
+     "type": "Trigger"
+    },
+    {
+     "name": "JumpForward",
+     "type": "Float"
+    },
+    {
+     "name": "AttackMode",
+     "type": "Trigger"
+    },
+    {
+     "name": "FreezeRotation",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsAttacking",
+     "type": "Trigger"
+    },
+    {
+     "name": "Strafe",
+     "type": "Trigger"
+    },
+    {
+     "name": "Reaction",
+     "type": "Trigger"
+    },
+    {
+     "name": "LookingAround",
+     "type": "Trigger"
+    },
+    {
+     "name": "DamageReceiving",
+     "type": "Trigger"
+    },
+    {
+     "name": "Death",
+     "type": "Trigger"
+    },
+    {
+     "name": "DeathStateID",
+     "type": "Bool"
+    },
+    {
+     "name": "Stun",
+     "type": "Trigger"
+    },
+    {
+     "name": "Guard",
+     "type": "Trigger"
+    },
+    {
+     "name": "IsFlying",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyUp",
+     "type": "Float"
+    },
+    {
+     "name": "Ability",
+     "type": "Trigger"
+    },
+    {
+     "name": "Hover",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStart",
+     "type": "Trigger"
+    },
+    {
+     "name": "BoostStarting",
+     "type": "Trigger"
+    },
+    {
+     "name": "StopMove",
+     "type": "Trigger"
+    },
+    {
+     "name": "FlyDodge",
+     "type": "Trigger"
+    }
+   ],
+   "layers": [
+    "Base Layer",
+    "Action",
+    "Fly"
+   ],
+   "states": [
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack1",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack1",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack2",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack2",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "CombatIdle",
+     "fullPath": "Base Layer.Locomotion.Combat.CombatIdle",
+     "clips": [
+      "Frank_RPG_Fighter_Idle"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Attack3",
+     "fullPath": "Base Layer.Locomotion.Combat.Attack3",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "StandDodge_Left",
+     "fullPath": "Base Layer.Locomotion.Combat.StandDodge_Left",
+     "clips": [
+      "TwinDaggers_Dodge_L_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "StandDodge_Right",
+     "fullPath": "Base Layer.Locomotion.Combat.StandDodge_Right",
+     "clips": [
+      "TwinDaggers_Dodge_R_Root"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage",
+     "fullPath": "Base Layer.Locomotion.Damage.Damage",
+     "clips": [
+      "Damage_Strong_F1"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Death",
+     "fullPath": "Base Layer.Locomotion.Damage.Death",
+     "clips": [
+      "Take 001"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "KnockBack",
+     "fullPath": "Base Layer.Locomotion.Damage.KnockBack",
+     "clips": [
+      "Damage_Air_Screw"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Getup02_L",
+     "fullPath": "Base Layer.Locomotion.Damage.Damage_Getup02_L",
+     "clips": [
+      "Damage_Getup02_L"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "KnockBack1",
+     "fullPath": "Base Layer.Locomotion.Damage.KnockBack1",
+     "clips": [
+      "Damage_Bound03"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Getup01_P",
+     "fullPath": "Base Layer.Locomotion.Damage.Damage_Getup01_P",
+     "clips": [
+      "Damage_Getup01_P"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Wall",
+     "fullPath": "Base Layer.Locomotion.Damage.Damage_Wall",
+     "clips": [
+      "Damage_Wall_B"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "KnockBackUp",
+     "fullPath": "Base Layer.Locomotion.Damage.KnockBackUp",
+     "clips": [
+      "Fatality02_Enemy5"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "KnockBackUpDown",
+     "fullPath": "Base Layer.Locomotion.Damage.KnockBackUpDown",
+     "clips": [
+      "Fatality03_Enemy6"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "BackSpin",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.BackSpin",
+     "clips": [
+      "Damage_Bound03"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Getup01_P",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Getup01_P",
+     "clips": [
+      "Damage_Getup01_P"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Bound01",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Bound01",
+     "clips": [
+      "Damage_KnockDown_05"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Getup02_L",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Getup02_L",
+     "clips": [
+      "Damage_Getup02_L"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Right",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Right",
+     "clips": [
+      "Damage_Strong_L_Chest"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "RightHigh",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.RightHigh",
+     "clips": [
+      "Damage_High_L"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Bound05",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Bound05",
+     "clips": [
+      "Damage_Bound05"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.AirDamage",
+     "clips": [
+      "Damage_Front_High_KnockDown - Modified - Modified"
+     ],
+     "loop": false,
+     "speed": 0.6000000238418579,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "AirDamage2",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.AirDamage2",
+     "clips": [
+      "Damage_Front_Flying_ver_A - Modified"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Bound06",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Bound06",
+     "clips": [
+      "Damage_Bound06"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Wall_B",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Wall_B",
+     "clips": [
+      "Damage_WallBound"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Stun",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Stun",
+     "clips": [
+      "Armature|superhero-animation15"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Damage_Stun02_end_iP",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Damage_Stun02_end_iP",
+     "clips": [
+      "Armature|superhero-animation16"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": false
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Front",
+     "fullPath": "Base Layer.Locomotion.Damage.SpiderDamage.Front",
+     "clips": [
+      "Damage_Strong_F2"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "LookingAround",
+     "fullPath": "Base Layer.Reaction.LookingAround",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "TargetLost",
+     "fullPath": "Base Layer.Reaction.TargetLost",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": false,
+     "speed": 1,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "Detected",
+     "fullPath": "Base Layer.Reaction.Detected",
+     "clips": [
+      "mixamo.com"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Base Layer",
+     "layerIndex": 0,
+     "state": "ReadyForAttack",
+     "fullPath": "Base Layer.Reaction.ReadyForAttack",
+     "clips": [
+      "A_Win_Power_01"
+     ],
+     "loop": false,
+     "speed": 2,
+     "ikOnFeet": true
+    },
+    {
+     "layer": "Action",
+     "layerIndex": 1,
+     "state": "Grab",
+     "fullPath": "Action.Grab",
+     "clips": [],
+     "loop": true,
+     "speed": 1,
+     "ikOnFeet": false
+    }
+   ],
+   "edges": [
+    {
+     "from": "Attack1",
+     "fromClips": [
+      "Take 001"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.861,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Attack2",
+     "fromClips": [
+      "Take 001"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.935,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "CombatIdle",
+     "fromClips": [
+      "Frank_RPG_Fighter_Idle"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Forward",
+       "mode": "Less",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "CombatIdle",
+     "fromClips": [
+      "Frank_RPG_Fighter_Idle"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Forward",
+       "mode": "Equals",
+       "threshold": -0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "CombatIdle",
+     "fromClips": [
+      "Frank_RPG_Fighter_Idle"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Turn",
+       "mode": "Less",
+       "threshold": 0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "CombatIdle",
+     "fromClips": [
+      "Frank_RPG_Fighter_Idle"
+     ],
+     "to": "Grounded",
+     "dur": 0.25,
+     "exitTime": 0.875,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Turn",
+       "mode": "Equals",
+       "threshold": -0.10000000149011612
+      }
+     ]
+    },
+    {
+     "from": "Attack3",
+     "fromClips": [
+      "Take 001"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.826,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "StandDodge_Left",
+     "fromClips": [
+      "TwinDaggers_Dodge_L_Root"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.766,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "StandDodge_Right",
+     "fromClips": [
+      "TwinDaggers_Dodge_R_Root"
+     ],
+     "to": "CombatIdle",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage",
+     "fromClips": [
+      "Damage_Strong_F1"
+     ],
+     "to": "#30011",
+     "dur": 0.25,
+     "exitTime": 0.792,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "KnockBack",
+     "fromClips": [
+      "Damage_Air_Screw"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.805,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Getup02_L",
+     "fromClips": [
+      "Damage_Getup02_L"
+     ],
+     "to": "#30011",
+     "dur": 0.25,
+     "exitTime": 0.812,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "KnockBack1",
+     "fromClips": [
+      "Damage_Bound03"
+     ],
+     "to": "Damage_Getup01_P",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Getup01_P",
+     "fromClips": [
+      "Damage_Getup01_P"
+     ],
+     "to": "#30011",
+     "dur": 0.25,
+     "exitTime": 0.824,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Wall",
+     "fromClips": [
+      "Damage_Wall_B"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "KnockBackUp",
+     "fromClips": [
+      "Fatality02_Enemy5"
+     ],
+     "to": "KnockBackUpDown",
+     "dur": 0.25,
+     "exitTime": 0.792,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "KnockBackUpDown",
+     "fromClips": [
+      "Fatality03_Enemy6"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.712,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "BackSpin",
+     "fromClips": [
+      "Damage_Bound03"
+     ],
+     "to": "Damage_Getup01_P",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Getup01_P",
+     "fromClips": [
+      "Damage_Getup01_P"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.824,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Bound01",
+     "fromClips": [
+      "Damage_KnockDown_05"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Getup02_L",
+     "fromClips": [
+      "Damage_Getup02_L"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.812,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Right",
+     "fromClips": [
+      "Damage_Strong_L_Chest"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.75,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "RightHigh",
+     "fromClips": [
+      "Damage_High_L"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.5,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Bound05",
+     "fromClips": [
+      "Damage_Bound05"
+     ],
+     "to": "Damage_Getup01_P",
+     "dur": 0.25,
+     "exitTime": 0.727,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage",
+     "fromClips": [
+      "Damage_Front_High_KnockDown - Modified - Modified"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "AirDamage2",
+     "fromClips": [
+      "Damage_Front_Flying_ver_A - Modified"
+     ],
+     "to": "AirDamage",
+     "dur": 0.25,
+     "exitTime": 0.935,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Bound06",
+     "fromClips": [
+      "Damage_Bound06"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.795,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Damage_Wall_B",
+     "fromClips": [
+      "Damage_WallBound"
+     ],
+     "to": "Damage_Getup02_L",
+     "dur": 0.25,
+     "exitTime": 0.786,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Stun",
+     "fromClips": [
+      "Armature|superhero-animation15"
+     ],
+     "to": "Damage_Stun02_end_iP",
+     "dur": 0.25,
+     "exitTime": 0.812,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "Stun",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "Damage_Stun02_end_iP",
+     "fromClips": [
+      "Armature|superhero-animation16"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.84,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Front",
+     "fromClips": [
+      "Damage_Strong_F2"
+     ],
+     "to": "#30013",
+     "dur": 0.25,
+     "exitTime": 0.773,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "LookingAround",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "TargetLost",
+     "dur": 0.25,
+     "exitTime": 0.96,
+     "hasExitTime": false,
+     "conditions": [
+      {
+       "param": "LookingAround",
+       "mode": "Greater",
+       "threshold": 0
+      }
+     ]
+    },
+    {
+     "from": "TargetLost",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "#30019",
+     "dur": 0.25,
+     "exitTime": 0.821,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Detected",
+     "fromClips": [
+      "mixamo.com"
+     ],
+     "to": "#30019",
+     "dur": 0.25,
+     "exitTime": 0.932,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "ReadyForAttack",
+     "fromClips": [
+      "A_Win_Power_01"
+     ],
+     "to": "#30019",
+     "dur": 0.25,
+     "exitTime": 0.732,
+     "hasExitTime": true,
+     "conditions": []
+    },
+    {
+     "from": "Grab",
+     "fromClips": [],
+     "to": "#30001",
+     "dur": 0.25,
+     "exitTime": 0.844,
+     "hasExitTime": true,
+     "conditions": []
+    }
+   ]
+  }
+ },
+ "endClips": [
+  "A_Spider_BaseCombo_03_01_Leg",
+  "A_Spider_DashAttack01Attack",
+  "AirLaunch",
+  "Armature|superhero-animation11",
+  "Attack_4combo_1_Root",
+  "Attack_4combo_2_Root",
+  "Attack_4combo_3_Root",
+  "Attack_4combo_4_Root",
+  "Dash_Attack_B_Root",
+  "GLTF_created_0_C003_AimPunch_Attack",
+  "GLTF_created_0_C003_AimPunch_Attack 1",
+  "GLTF_created_0_C003_AirDownSpike",
+  "GLTF_created_0_C003_AirDownSpike 1",
+  "GLTF_created_0_C003_AirUpAttack",
+  "GLTF_created_0_C003_AirUpAttack 1",
+  "GLTF_created_0_C003_N_Attack_01",
+  "GLTF_created_0_C003_N_Attack_02",
+  "SK_1035_1035001_103511_Attack01",
+  "SK_1035_1035001_103511_Attack02",
+  "SK_1035_1035001_103511_Attack03",
+  "Take 001"
+ ],
+ "label": "RECREATION",
+ "source": "AnimatorController state\u2192clip\u2192transition bindings (unity-asset-reader), same build 1.1.0 (10)",
+ "summary": {
+  "WebCrawler": {
+   "states": 57,
+   "edges": 54,
+   "clips": [
+    "09_Frank_Moves_Guard",
+    "10_Frank_Moves_Guard_Hit",
+    "A_Spider_BaseCombo_03_01_Leg",
+    "A_Spider_DashAttack01Attack",
+    "AirLaunch",
+    "Armature|superhero-animation11",
+    "Armature|superhero-animation13",
+    "Armature|superhero-animation15",
+    "Armature|superhero-animation16",
+    "Armature|superhero-animation18-reaction-sliding-under",
+    "Attack_4combo_1_Root",
+    "Attack_4combo_2_Root",
+    "Attack_4combo_3_Root",
+    "Attack_4combo_4_Root",
+    "Attack_Rapid_Combo_ALL_Root",
+    "Damage_Air_Spin - Modified",
+    "Damage_Bound03",
+    "Damage_Bound05",
+    "Damage_Bound06",
+    "Damage_Die_Root",
+    "Damage_Front_Flying_ver_A - Modified",
+    "Damage_Front_High_KnockDown - Modified - Modified",
+    "Damage_Getup01_P",
+    "Damage_Getup02_L",
+    "Damage_High_L",
+    "Damage_KnockDown_05",
+    "Damage_Mid_B",
+    "Damage_Rapid_Combo_ALL_Root",
+    "Damage_Strong_F1",
+    "Damage_Strong_F2",
+    "Damage_Strong_L_Chest",
+    "Damage_WallBound",
+    "Dash_Attack_B_Root",
+    "Grab",
+    "Grab - Modified",
+    "Hold - Hold - Modified",
+    "Idle",
+    "KnockDown_Back_Smash",
+    "M_idle_afraid",
+    "M_idle_angry",
+    "M_jump",
+    "ReadyForAttack",
+    "Take 001",
+    "Throw",
+    "WebShoots",
+    "WebZipAttack - Modified",
+    "hit_front",
+    "male_say_no"
+   ]
+  },
+  "Quick": {
+   "states": 21,
+   "edges": 24,
+   "clips": [
+    "Armature.045_FireTask_End",
+    "Armature.045_FireTask_Loop",
+    "Damage_Bound03",
+    "Damage_Getup01_P",
+    "Damage_Strong_F1",
+    "GLTF_created_0_C003_AimPunch_Attack",
+    "GLTF_created_0_C003_AimPunch_Attack 1",
+    "GLTF_created_0_C003_AirDownSpike",
+    "GLTF_created_0_C003_AirDownSpike 1",
+    "GLTF_created_0_C003_AirUpAttack",
+    "GLTF_created_0_C003_AirUpAttack 1",
+    "GLTF_created_0_C003_N_Attack_01",
+    "GLTF_created_0_C003_N_Attack_02",
+    "Take 001",
+    "attack_eyelaser_end",
+    "attack_eyelaser_loop",
+    "attack_eyelaser_start",
+    "mixamo.com"
+   ]
+  },
+  "StarGuardian": {
+   "states": 26,
+   "edges": 24,
+   "clips": [
+    "AIrDamageBackFlip",
+    "Armature.045_FireTask_End",
+    "Armature.045_FireTask_Loop",
+    "Damage_Strong_F1",
+    "GLTF_created_0_C003_AimPunch_Attack",
+    "GLTF_created_0_C003_AimPunch_Attack 1",
+    "GLTF_created_0_C003_AirDownSpike",
+    "GLTF_created_0_C003_AirDownSpike 1",
+    "GLTF_created_0_C003_AirUpAttack",
+    "GLTF_created_0_C003_AirUpAttack 1",
+    "GLTF_created_0_C003_N_Attack_01",
+    "GLTF_created_0_C003_N_Attack_02",
+    "Grab",
+    "Grab - Modified",
+    "Hold - Hold - Modified",
+    "Take 001",
+    "Throw",
+    "hit_front",
+    "mixamo.com"
+   ]
+  },
+  "GreenMonster": {
+   "states": 31,
+   "edges": 33,
+   "clips": [
+    "Armature|superhero-animation15",
+    "Armature|superhero-animation16",
+    "SK_1035_1035001_103511_Attack01",
+    "SK_1035_1035001_103511_Attack02",
+    "SK_1035_1035001_103511_Attack03",
+    "SK_1035_1035001_103541_Shackle",
+    "SK_1035_1035001_103571_Devouring_Start",
+    "SK_1035_1035001_Dead_B",
+    "SK_1035_1035001_Idle_C",
+    "SK_1035_1035001_LieDownStart",
+    "SK_1035_1035001_SmashRecover",
+    "SK_1035_1035001_Stop_Bwd_C",
+    "mixamo.com"
+   ]
+  },
+  "Thugs": {
+   "states": 34,
+   "edges": 36,
+   "clips": [
+    "A_Win_Power_01",
+    "Armature|superhero-animation15",
+    "Armature|superhero-animation16",
+    "Damage_Air_Screw",
+    "Damage_Bound03",
+    "Damage_Bound05",
+    "Damage_Bound06",
+    "Damage_Front_Flying_ver_A - Modified",
+    "Damage_Front_High_KnockDown - Modified - Modified",
+    "Damage_Getup01_P",
+    "Damage_Getup02_L",
+    "Damage_High_L",
+    "Damage_KnockDown_05",
+    "Damage_Strong_F1",
+    "Damage_Strong_F2",
+    "Damage_Strong_L_Chest",
+    "Damage_WallBound",
+    "Damage_Wall_B",
+    "Fatality02_Enemy5",
+    "Fatality03_Enemy6",
+    "Frank_RPG_Fighter_Idle",
+    "Take 001",
+    "TwinDaggers_Dodge_L_Root",
+    "TwinDaggers_Dodge_R_Root",
+    "mixamo.com"
+   ]
+  }
+ }
+}

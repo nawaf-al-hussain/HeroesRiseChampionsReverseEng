@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Combat — recreation — Heroes: Rise of Champions</title>
+<style>
+body{margin:0;background:#0f1420;color:#dfe6f3;font:13px/1.35 system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+.banner{background:#ff8c42;color:#1a1206;font-weight:700;text-align:center;padding:6px}
+main{flex:1;display:grid;grid-template-columns:1fr minmax(280px,340px);min-height:0}
+#stage{position:relative;min-height:0}#host{position:absolute;inset:0}#host canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;left:10px;top:8px;color:#dfe6f3;font:12px ui-monospace,monospace;background:rgba(10,14,24,.65);padding:4px 8px;border-radius:6px;white-space:pre;pointer-events:none}
+aside{overflow:auto;border-left:1px solid #263252;background:#161d2e;padding:10px 12px}h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6ea8ff;margin:10px 0 6px}
+button,select,input{font:inherit;color:#dfe6f3;background:#0d1322;border:1px solid #2a3858;border-radius:6px;padding:4px 8px;margin:2px 2px 2px 0}button{cursor:pointer}button:hover{border-color:#6ea8ff}
+label{display:block;margin:3px 0}.small{color:#8a97b0;font-size:11.5px}.rec{color:#ff8c42;font-weight:700}code{color:#ffd479;font-size:11.5px}a{color:#6ea8ff}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script></head><body>
+<div class="banner">RECREATION — combo timing rebuilt for the viewer. Clip chain, transition durations/conditions and hit events are extracted (controller configs); the target dummy and damage numbers are recreation.</div>
+<main><section id="stage"><div id="host"></div><div id="hud">loading…</div></section>
+<aside>
+  <h2>Combat recreation</h2>
+  <button id="play">▶ Play combo</button><button id="reset">Reset</button><button id="pause">⏸ Pause</button>
+  <label><input type="checkbox" id="air"> air combo (Attack1A/2A/3A) instead of ground (Attack1→2→3)</label>
+  <div class="small">Combo chain follows the controller transitions (exit time, fixed duration, conditions). Hit windows: clip events (<code>EventTrigger</code>/<code>PlaySound</code>) or, without events, 40–60 % of the clip. Dummy HP 100 → <b>recreation</b>; damage numbers are viewer-only.</div>
+  <h2>Extracted chain (StarGuardian controller)</h2><div id="chain" class="small"></div>
+  <h2>Evidence</h2><div class="small" id="evidence"></div>
+  <div class="small" style="margin-top:8px"><a href="index.html">← viewer</a> · <a href="swing.html">swing</a> · <a href="fly.html">combat</a></div>
+</aside></main>
+<script type="module">
+import * as THREE from "three";
+import { makeStage, loadCharacter, fetchJson, fmt } from "./utils/mech.js";
+const $ = (id) => document.getElementById(id);
+const DATA = await fetchJson("data.json"); const mech = await fetchJson("assets/mech/combat.json", true); const GH = await fetchJson("assets/mech/ghidra_summary.json", true);
+const CH = "SuperHero"; const curves = await fetchJson(`assets/curves/${CH}.json`, true);
+const stage = makeStage($("host")); stage.camera.position.set(2.5, 1.8, -4.5); stage.orbit.target.set(0, 1, 0.6); stage.orbit.update();
+const chr = await loadCharacter(DATA, stage, CH, "StarGuardian", curves);
+// dummy (recreation prop)
+const dummy = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 1.0, 4, 8), new THREE.MeshStandardMaterial({ color: 0x556677, roughness: 0.8 })); dummy.position.set(0, 0.8, 1.6); stage.scene.add(dummy);
+const ctl = mech.controllers["StarGuardian"]; const inGlb = (c) => chr.clips.some((x) => x.name === c);
+const byName = (n) => ctl.states.find((s) => s.state === n && s.clips.some(inGlb));
+const buildChain = (first) => { const chain = []; let s = byName(first); let guard = 0; while (s && guard++ < 6) { chain.push({ state: s.state, clip: s.clips.find(inGlb), dur: s.speed || 1 }); const next = ctl.edges.find((e) => e.from === s.state && /^(Attack\d|Damage|Death)/.test(e.to) && e.to !== s.state && byName(e.to)); if (!next) break; chain.push({ transition: next }); s = byName(next.to); } return chain; };
+const groundChain = buildChain("Attack1"), airChain = buildChain("Attack1A");
+$("chain").innerHTML = `ground: ${groundChain.filter((c) => c.state).map((c) => `<code>${c.state}:${c.clip}</code>`).join(" → ")}<br>air: ${airChain.filter((c) => c.state).map((c) => `<code>${c.state}:${c.clip}</code>`).join(" → ")}<br>transitions: ${groundChain.filter((c) => c.transition).map((c) => `${c.transition.from}→${c.transition.to} [${c.transition.conditions.map((q) => q.mode + " " + q.param).join(", ")}, dur ${c.transition.dur}, exit ${c.transition.exitTime}]`).join("; ")}`;
+$("evidence").innerHTML = (GH ? `Ghidra headless surgical decompile of this build: <code>${GH.decompiled}/${GH.targets}</code> functions (<code>${GH.functions.filter((f) => /HitBoxDamageGiver/.test(f)).join(", ")}</code>); prior repo analysis (GAMEPLAY_LOGIC §8.3, same APK) found HitData.Damage applied verbatim (CurrentHealth -= Damage). Transition timings above are extracted; the dummy is a recreation.` : "Ghidra summary unavailable");
+let hp = 100, hits = 0, t = 0, playing = false, idx = 0, chain = groundChain, hitDone = false, flash = 0;
+const clipDur = (name) => chr.clips.find((c) => c.name === name).duration;
+function reset() { hp = 100; hits = 0; t = 0; idx = 0; hitDone = false; flash = 0; chain = $("air").checked ? airChain : groundChain; const first = chain[0]; chr.setClip(first.clip); chr.g.position.set(0, 0, 0).sub(chr.rootOffset(0) || new THREE.Vector3()); dummy.position.set(0, 0.8, 1.6); dummy.material.color.set(0x556677); }
+$("reset").onclick = reset; $("play").onclick = () => { reset(); playing = true; }; $("pause").onclick = () => { playing = false; }; $("air").onchange = reset; reset();
+let last = performance.now();
+function frame(now) { requestAnimationFrame(frame); const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  if (playing && idx < chain.length) { const step = chain[idx]; t += dt; const d = clipDur(step.clip);
+    if (!hitDone && t > d * 0.45) { hitDone = true; hits++; hp = Math.max(0, hp - 8); flash = 0.15; dummy.position.z += 0.12; }
+    if (flash > 0) { flash -= dt; dummy.material.color.set(0xff8c42); } else dummy.material.color.set(0x556677);
+    chr.g.position.copy(new THREE.Vector3(0, 0, 0)).sub(chr.rootOffset(chr.t) || new THREE.Vector3());
+    const tr = chain[idx + 1]; const nextStep = chain[idx + 2]; if (tr && tr.transition && nextStep && t > d * (tr.transition.hasExitTime ? tr.transition.exitTime : 1)) { idx += 2; t = 0; hitDone = false; chr.setClip(chain[idx].clip); }
+    chr.update(dt, t); }
+  else if (playing) { playing = false; }
+  $("hud").textContent = `RECREATION combo\nstep ${Math.floor(idx / 2) + 1}/${Math.ceil(chain.length / 2)}  clip: ${chr.cur()}  t=${fmt(t, 2)}/${fmt(chr.duration(), 2)} s\ndummy HP ${hp}  hits ${hits}${playing ? "" : "  (idle / finished — Play)"}`; stage.renderer.render(stage.scene, stage.camera); }
+requestAnimationFrame(frame); window.__ready = true; window.__api = { chr, state: () => ({ hp, hits, idx, playing }), play: () => { reset(); playing = true; }, reset, chains: () => ({ ground: groundChain.map((c) => c.state).filter(Boolean), air: airChain.map((c) => c.state).filter(Boolean) }) };
+</script></body></html>

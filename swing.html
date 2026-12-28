@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swing — recreation — Heroes: Rise of Champions</title>
+<style>
+body{margin:0;background:#0f1420;color:#dfe6f3;font:13px/1.35 system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+.banner{background:#ff8c42;color:#1a1206;font-weight:700;text-align:center;padding:6px}
+main{flex:1;display:grid;grid-template-columns:1fr minmax(280px,340px);min-height:0}
+#stage{position:relative;min-height:0}#host{position:absolute;inset:0}#host canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;left:10px;top:8px;color:#dfe6f3;font:12px ui-monospace,monospace;background:rgba(10,14,24,.65);padding:4px 8px;border-radius:6px;white-space:pre;pointer-events:none}
+aside{overflow:auto;border-left:1px solid #263252;background:#161d2e;padding:10px 12px}h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6ea8ff;margin:10px 0 6px}
+button,select,input{font:inherit;color:#dfe6f3;background:#0d1322;border:1px solid #2a3858;border-radius:6px;padding:4px 8px;margin:2px 2px 2px 0}button{cursor:pointer}button:hover{border-color:#6ea8ff}
+label{display:block;margin:3px 0}.small{color:#8a97b0;font-size:11.5px}.rec{color:#ff8c42;font-weight:700}code{color:#ffd479;font-size:11.5px}
+.tl{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}.tl span{border:1px solid #2a3858;border-radius:4px;padding:1px 6px;font-size:11px}.tl span.on{border-color:#ff8c42;color:#ff8c42}
+a{color:#6ea8ff}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script></head>
+<body>
+<div class="banner">RECREATION — rebuilt math, not extracted game footage. Clip chaining is extracted (controller configs); physics is a recreation.</div>
+<main><section id="stage"><div id="host"></div><div id="hud">loading…</div></section>
+<aside>
+  <h2>Swing recreation</h2>
+  <button id="play">▶ Play</button><button id="reset">Reset</button><button id="pause">⏸ Pause</button>
+  <label>rope length <input type="range" id="len" min="8" max="85" step="1" value="40" style="width:160px"> <span id="lenv"></span></label>
+  <label>pump input (W/S) <input type="range" id="pump" min="-1" max="1" step="0.05" value="0.6" style="width:160px"> <span id="pumpv"></span></label>
+  <label>release at angle <input type="range" id="rel" min="0" max="90" step="1" value="55" style="width:160px"> <span id="relv"></span>°</label>
+  <div class="small">Recreated physics: gravity 9.81 m/s², tangential pump acceleration (gain 2.2), no rope stretch; release boost = v × 1.15. Constants are <b>recreation</b> values.</div>
+  <h2>Extracted clip chain (controller configs)</h2><div id="chain" class="small"></div>
+  <h2>End-clip chaining</h2><div id="ends" class="tl"></div>
+  <h2>Evidence</h2><div class="small" id="evidence"></div>
+  <div class="small" style="margin-top:8px"><a href="index.html">← viewer</a> · <a href="fly.html">fly</a> · <a href="combat.html">combat</a></div>
+</aside></main>
+<script type="module">
+import * as THREE from "three";
+import { makeStage, loadCharacter, fetchJson, fmt } from "./utils/mech.js";
+const $ = (id) => document.getElementById(id);
+const DATA = await fetchJson("data.json"); const mech = await fetchJson("assets/mech/swing.json", true); const GH = await fetchJson("assets/mech/ghidra_summary.json", true);
+const CH = "WebCrawler"; const curves = await fetchJson(`assets/curves/${CH}.json`, true);
+const stage = makeStage($("host")); stage.camera.position.set(0, 25, 60); stage.orbit.target.set(0, 20, 0); stage.orbit.update();
+const chr = await loadCharacter(DATA, stage, CH, "WebCrawler", curves);
+// anchor + rope (recreation geometry)
+const anchor = new THREE.Vector3(0, 48, 0); const anchorMesh = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff8c42 })); anchorMesh.position.copy(anchor); stage.scene.add(anchorMesh);
+const ropeGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]); const rope = new THREE.Line(ropeGeo, new THREE.LineBasicMaterial({ color: 0xffffff })); stage.scene.add(rope);
+// extracted chain (from controller configs, never hardcoded)
+const ctl = mech.controllers["WebCrawler"]; const swingStates = ctl.states.filter((s) => /swing/i.test(s.state) || s.clips.some((c) => /^Swing\d|^NewSwing|^SwingChill/.test(c)));
+const swingClips = [...new Set(swingStates.flatMap((s) => s.clips))].filter((c) => chr.clips.some((x) => x.name === c));
+const endEdges = ctl.edges.filter((e) => /SwingEnd|JumpAfterSwing|ZipLand/.test(e.to) && /^Swing|^NewSwing/.test(e.from)); const endClips = [...new Set(endEdges.map((e) => mech.controllers && (ctl.states.find((s) => s.state === e.to) || {}).clips || []).flat())].filter((c) => chr.clips.some((x) => x.name === c));
+$("chain").innerHTML = `states: ${swingStates.length} (${swingStates.map((s) => s.state).slice(0, 18).join(", ")}…)<br>clips: ${swingClips.join(", ")}<br>end transitions: ${endEdges.length}`;
+const tl = $("ends"); let chosenEnd = endClips[0]; endClips.forEach((c, i) => { const b = document.createElement("span"); b.textContent = c; if (i === 0) b.className = "on"; b.onclick = () => { chosenEnd = c; [...tl.children].forEach((x) => x.className = ""); b.className = "on"; }; tl.appendChild(b); });
+$("evidence").innerHTML = (GH ? `Ghidra headless surgical decompile of this build: <code>${GH.decompiled}/${GH.targets}</code> functions exported (<code>${GH.functions.filter((f) => /SwingMechanics/.test(f)).join(", ")}</code>); GetDynamicSwingForce reads SwingForce (+0x48) and AimSource (+0xd0); FixedUpdate drives the frame loop; StartSwing/StopSwing gate the rope. Exact equations are <span class="rec">not reconstructed</span> — the physics here is a labeled recreation.` : "Ghidra summary unavailable (optional JSON)") + `<br>Clip chaining and end-clip lists: extracted AnimatorController bindings (same build).`;
+// recreation state
+let playing = false, L = 40, theta = 0.9, omega = 0, t = 0, phase = "swing", vel = new THREE.Vector3(), pos = new THREE.Vector3(), released = false;
+function reset() { L = parseFloat($("len").value); theta = 0.9; omega = 0; t = 0; released = false; phase = "swing"; chr.setClip(swingClips.find((c) => /^Swing\d/.test(c)) || swingClips[0]); chr.update(0.001, 0); stage.camera.position.set(0, 25, 60); stage.orbit.target.set(0, 20, 0); stage.orbit.update(); }
+$("reset").onclick = reset; $("play").onclick = () => { playing = true; }; $("pause").onclick = () => { playing = false; };
+const sync = () => { $("lenv").textContent = $("len").value + " m"; $("pumpv").textContent = $("pump").value; $("relv").textContent = $("rel").value; }; ["len", "pump", "rel"].forEach((id) => { $(id).oninput = sync; }); sync();
+reset();
+const G = 9.81;
+let last = performance.now();
+function frame(now) { requestAnimationFrame(frame); const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  if (playing) { t += dt;
+    if (phase === "swing") { const pump = parseFloat($("pump").value) * 2.2; omega += (-G / L * Math.sin(theta) + pump * Math.cos(theta)) * dt; theta += omega * dt;
+      const p = new THREE.Vector3(L * Math.sin(theta), -L * Math.cos(theta), 0).add(anchor); vel.copy(p).sub(pos).divideScalar(Math.max(dt, 1e-3)); pos.copy(p);
+      if (Math.abs(theta) >= parseFloat($("rel").value) * Math.PI / 180 && omega < 0 && released === false) { phase = "fly"; released = true; }
+      if (phase === "swing") { chr.g.position.copy(pos).add(new THREE.Vector3(0, -1.0, 0)).sub(chr.rootOffset(chr.t) || new THREE.Vector3()); rope.geometry.setFromPoints([anchor, pos]); rope.visible = true; } }
+    if (phase === "fly") { vel.y -= G * dt; pos.addScaledVector(vel.clone().multiplyScalar(1.15), dt); chr.g.position.copy(pos).add(new THREE.Vector3(0, -1.0, 0)).sub(chr.rootOffset(chr.t) || new THREE.Vector3()); rope.visible = false;
+      chr.setClip(chosenEnd); if (pos.y < 1.0) { phase = "land"; chr.setClip(swingClips.find((c) => /Land/.test(c)) || chosenEnd); } }
+    if (phase === "land") { pos.y = Math.max(0, pos.y - 2 * dt); chr.g.position.copy(pos).add(new THREE.Vector3(0, -1.0, 0)).sub(chr.rootOffset(chr.t) || new THREE.Vector3()); }
+    chr.update(dt, t); }
+  stage.orbit.target.copy(pos).lerp(anchor, 0.12); stage.camera.position.copy(stage.orbit.target).add(new THREE.Vector3(6, 4, 16)); stage.orbit.update();
+  $("hud").textContent = `RECREATION swing\nphase ${phase}  θ=${fmt(theta * 180 / Math.PI, 1)}°  |v|=${fmt(vel.length(), 1)} m/s\nL=${L} m  t=${fmt(t, 2)} s\nclip: ${chr.cur()}`;
+  stage.renderer.render(stage.scene, stage.camera); }
+requestAnimationFrame(frame); window.__ready = true; window.__api = { chr, state: () => ({ phase, theta, t, pos: pos.toArray() }), play: () => { playing = true; }, reset };
+</script></body></html>

@@ -1,0 +1,30 @@
+{
+ "method": "Ghidra 12.2 headless (JDK 25), -noanalysis import of libil2cpp.so (image base 0x100000), DisassembleCommand flow + createFunction + decompileFunction per named address; addresses from Il2CppDumper script.json of this build (SuperHeroSimulator.*)",
+ "targets": 22,
+ "decompiled": 22,
+ "functions": [
+  "FlyAbility_CheckInput",
+  "FlyAbility_HandleBoostDamage",
+  "FlyAbility_FlyEffects",
+  "FlyAbility_FlyBoostEffects",
+  "FlyAbility_FlyDodgeHandler",
+  "FlyAbility_Activate",
+  "SwingMechanics_WebZipStart",
+  "SwingMechanics_WebZipMove",
+  "SwingMechanics_WebZipEnd",
+  "SwingMechanics_StartAirZip",
+  "SwingMechanics_StopSwing",
+  "SwingMechanics_AirZipBoost",
+  "SwingMechanics_StartDive",
+  "SwingMechanics_FixedUpdate",
+  "SwingMechanics_ApplySwingAssistRotation",
+  "SwingMechanics_GetDynamicSwingForce",
+  "SwingMechanics_ApplySwingAssist",
+  "SwingMechanics_StartSwing",
+  "SwingMechanics_GetBlendedAssistForward",
+  "HitBoxDamageGiver_ActivateDamage",
+  "HitBoxDamageGiver_SetDamageActive",
+  "HitBoxDamageGiver_RefreshHitData"
+ ],
+ "note": "Raw IL2CPP decompilations with unresolved func_0x calls; exported as technical evidence only."
+}
