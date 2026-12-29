@@ -26,3 +26,4 @@ Authored playback places the hips on `hs·(RootT(t) − RootT(0))` with `hs` = A
 - hrc-v3 — first gh-pages build: 7 champion GLBs, 352-clip catalog, suit swap, hips←RootT ordering, IK evidence-gated (disabled), 3 recreation pages, Ghidra surgical exports (22 functions), publish gate PASS (138 files, 112.2 MB, 0 glTF errors).
 
 - hrc-v3a — Pages enabled on a public repository (first legacy build errored, rebuild stalled; re-pushed to trigger a clean build).
+- hrc-v4-split1 — split deploy phase 1: three champions (SuperHero, StarGuardianFemale, BoltRigged) to get the first Pages build through; crawler GLBs follow.
