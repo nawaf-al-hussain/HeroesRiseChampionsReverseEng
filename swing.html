@@ -33,9 +33,9 @@ import * as THREE from "three";
 import { makeStage, loadCharacter, fetchJson, fmt } from "./utils/mech.js";
 const $ = (id) => document.getElementById(id);
 const DATA = await fetchJson("data.json"); const mech = await fetchJson("assets/mech/swing.json", true); const GH = await fetchJson("assets/mech/ghidra_summary.json", true);
-const CH = "WebCrawler"; const curves = await fetchJson(`assets/curves/${CH}.json`, true);
+const CH = DATA.champions.some((c) => c.id === "WebCrawler") ? "WebCrawler" : "SuperHero"; const SKIN = CH === "WebCrawler" ? "WebCrawler" : "StarGuardian"; const curves = await fetchJson(`assets/curves/${CH}.json`, true);
 const stage = makeStage($("host")); stage.camera.position.set(0, 25, 60); stage.orbit.target.set(0, 20, 0); stage.orbit.update();
-const chr = await loadCharacter(DATA, stage, CH, "WebCrawler", curves);
+const chr = await loadCharacter(DATA, stage, CH, SKIN, curves);
 // anchor + rope (recreation geometry)
 const anchor = new THREE.Vector3(0, 48, 0); const anchorMesh = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff8c42 })); anchorMesh.position.copy(anchor); stage.scene.add(anchorMesh);
 const ropeGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]); const rope = new THREE.Line(ropeGeo, new THREE.LineBasicMaterial({ color: 0xffffff })); stage.scene.add(rope);
